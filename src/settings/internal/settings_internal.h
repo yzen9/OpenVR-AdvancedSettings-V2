@@ -18,6 +18,7 @@ enum class SettingCategory
     ChaperoneProfiles,
     Rotation,
     SteamVR,
+    Interface,
 };
 
 struct QtInfo
@@ -60,6 +61,8 @@ struct QtInfo
         return "rotationSettings";
     case SettingCategory::SteamVR:
         return "steamVRSettings";
+    case SettingCategory::Interface:
+        return "interfaceSettings";
     }
     return "no-value";
 }

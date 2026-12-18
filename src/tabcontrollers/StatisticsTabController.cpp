@@ -15,19 +15,23 @@ void StatisticsTabController::eventLoopTick(
     float leftSpeed,
     float rightSpeed )
 {
-    vr::Compositor_CumulativeStats pStats;
-    vr::VRCompositor()->GetCumulativeStats(
-        &pStats, sizeof( vr::Compositor_CumulativeStats ) );
-    if ( pStats.m_nPid != m_cumStats.m_nPid )
+    // The compositor counters are only shown in the dashboard, querying them
+    // on every frame while it is closed was wasted IPC.
+    if ( parent->isDashboardVisible() || parent->isDesktopMode() )
     {
+        vr::Compositor_CumulativeStats pStats{};
+        vr::VRCompositor()->GetCumulativeStats(
+            &pStats, sizeof( vr::Compositor_CumulativeStats ) );
+        if ( pStats.m_nPid != m_cumStats.m_nPid )
+        {
+            m_droppedFramesOffset = 0;
+            m_reprojectedFramesOffset = 0;
+            m_timedOutOffset = 0;
+            m_totalRatioPresentedOffset = 0;
+            m_totalRatioReprojectedOffset = 0;
+        }
         m_cumStats = pStats;
-        m_droppedFramesOffset = 0;
-        m_reprojectedFramesOffset = 0;
-        m_timedOutOffset = 0;
-        m_totalRatioPresentedOffset = 0;
-        m_totalRatioReprojectedOffset = 0;
     }
-    m_cumStats = pStats;
 
     auto& m = devicePoses->mDeviceToAbsoluteTracking.m;
 

@@ -33,6 +33,7 @@ struct CommandLineOptions
     // Unset means Qt picks its platform default.
     const std::optional<QSGRendererInterface::GraphicsApi> graphicsApi
         = std::nullopt;
+    const bool safeMode = false;
 };
 
 // Manages the programs control flow and main settings.
@@ -97,6 +98,11 @@ constexpr auto k_forceRemoveManifestDescription
 constexpr auto k_resetSettings = "reset-steamvr-settings";
 constexpr auto k_resetSettingsDescription
     = "Resets all SteamVR values that can be modified in OVRAS to defaults.";
+
+constexpr auto k_safeMode = "safe-mode";
+constexpr auto k_safeModeDescription
+    = "Starts without applying anything automatically (chaperone profile, "
+      "global profile, per-app bindings) so a bad configuration can be fixed.";
 
 constexpr auto k_graphicsApi = "graphics";
 #ifdef _WIN32

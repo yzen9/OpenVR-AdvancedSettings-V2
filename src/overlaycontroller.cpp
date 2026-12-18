@@ -110,9 +110,10 @@ int verifyCustomTickRate( const int tickRate )
 
 OverlayController::OverlayController( bool desktopMode,
                                       bool noSound,
-                                      QQmlEngine& qmlEngine )
+                                      QQmlEngine& qmlEngine,
+                                      bool safeMode )
     : QObject(), m_desktopMode( desktopMode ), m_noSound( noSound ),
-      m_qmlEngine( qmlEngine ),
+      m_safeMode( safeMode ), m_qmlEngine( qmlEngine ),
       m_verifiedCustomTickRateMs( verifyCustomTickRate( settings::getSetting(
           settings::IntSetting::APPLICATION_customTickRateMs ) ) ),
       m_actions(), m_alarm()
@@ -171,6 +172,11 @@ OverlayController::OverlayController( bool desktopMode,
     }
 
     // Init controllers
+    // Diagnostics first: it decides Safe Mode and records whether the last
+    // session crashed before anything else touches the settings.
+    m_diagnosticsTabController.initStage1( m_safeMode );
+    m_safeMode = m_diagnosticsTabController.safeModeActive();
+    m_themeController.initStage1();
     m_steamVRTabController.initStage1();
     m_chaperoneTabController.initStage1();
     m_moveCenterTabController.initStage1();
@@ -328,6 +334,50 @@ OverlayController::OverlayController( bool desktopMode,
             QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
             return obj;
         } );
+    qmlRegisterSingletonType<ThemeController>(
+        qmlSingletonImportName,
+        1,
+        0,
+        "Theme",
+        []( QQmlEngine*, QJSEngine* )
+        {
+            QObject* obj = &( objectAddress->m_themeController );
+            QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
+            return obj;
+        } );
+    qmlRegisterSingletonType<PerformanceTabController>(
+        qmlSingletonImportName,
+        1,
+        0,
+        "PerformanceTabController",
+        []( QQmlEngine*, QJSEngine* )
+        {
+            QObject* obj = &( objectAddress->m_performanceTabController );
+            QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
+            return obj;
+        } );
+    qmlRegisterSingletonType<DiagnosticsTabController>(
+        qmlSingletonImportName,
+        1,
+        0,
+        "DiagnosticsTabController",
+        []( QQmlEngine*, QJSEngine* )
+        {
+            QObject* obj = &( objectAddress->m_diagnosticsTabController );
+            QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
+            return obj;
+        } );
+    qmlRegisterSingletonType<ProfilesTabController>(
+        qmlSingletonImportName,
+        1,
+        0,
+        "ProfilesTabController",
+        []( QQmlEngine*, QJSEngine* )
+        {
+            QObject* obj = &( objectAddress->m_profilesTabController );
+            QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
+            return obj;
+        } );
     qmlRegisterSingletonType<alarm_clock::VrAlarm>(
         qmlSingletonImportName,
         1,
@@ -464,9 +514,8 @@ void OverlayController::SetWidget( QQuickItem* quickItem,
                 + std::string( vr::VROverlay()->GetOverlayErrorNameFromEnum(
                     overlayError ) ) ) );
         }
-        //TODO fine-tuning size 1450 is a tad too large
-        // current is 1450 width
-        vr::VROverlay()->SetOverlayWidthInMeters( m_ulOverlayHandle, 2.8f );
+        // Width and opacity come from the Visuals & Overlay settings.
+        m_themeController.setOverlayHandle( m_ulOverlayHandle );
         vr::VROverlay()->SetOverlayInputMethod(
             m_ulOverlayHandle, vr::VROverlayInputMethod_Mouse );
         vr::VROverlay()->SetOverlayFlag(
@@ -558,6 +607,14 @@ void OverlayController::SetWidget( QQuickItem* quickItem,
         QRhi* rhi = this->rhi();
 
         qInfo() << "Started with" << rhi->backendName();
+        {
+            const auto info = rhi->driverInfo();
+            const auto gpu = QString::fromUtf8( info.deviceName );
+            qInfo() << "GPU:" << gpu;
+            m_performanceTabController.setGpuName( gpu );
+            m_diagnosticsTabController.setGraphicsBackend(
+                QString::fromUtf8( rhi->backendName() ) );
+        }
 
         m_pFBTexture.reset( rhi->newTexture(
             QRhiTexture::RGBA8,
@@ -629,8 +686,16 @@ void OverlayController::SetWidget( QQuickItem* quickItem,
     m_moveCenterTabController.initStage2( this );
     m_rotationTabController.initStage2( this );
     m_videoTabController.initStage2();
+    m_performanceTabController.initStage2( this );
+    m_diagnosticsTabController.initStage2( this );
+    m_profilesTabController.initStage2( this, m_safeMode );
 
-    if ( autoApplyChaperoneEnabled() )
+    if ( m_safeMode )
+    {
+        qWarning() << "Safe mode: chaperone auto-apply and per-app bindings "
+                      "are skipped.";
+    }
+    else if ( autoApplyChaperoneEnabled() )
     {
         m_chaperoneTabController.reloadChaperoneProfiles();
         auto chapindex
@@ -1370,7 +1435,9 @@ void OverlayController::OnTimeoutPumpEvents()
 
 void OverlayController::mainEventLoop()
 {
-    if ( !vr::VRSystem() )
+    // SteamVR may be shutting down or restarting; every interface used below
+    // must exist before this tick touches it.
+    if ( !vr::VRSystem() || !vr::VRCompositor() || !vr::VROverlay() )
         return;
 
     m_actions.UpdateStates();
@@ -1534,9 +1601,46 @@ void OverlayController::mainEventLoop()
             m_incomingReset = true;
         }
         break;
+        case vr::VREvent_TrackedDeviceActivated:
+        case vr::VREvent_TrackedDeviceDeactivated:
+        case vr::VREvent_TrackedDeviceRoleChanged:
+        case vr::VREvent_TrackedDeviceUpdated:
+        {
+            m_diagnosticsTabController.handleDeviceEvent( vrEvent );
+            if ( vrEvent.trackedDeviceIndex == vr::k_unTrackedDeviceIndex_Hmd )
+            {
+                m_performanceTabController.handleDisplayEvent();
+            }
+        }
+        break;
+        case vr::VREvent_PropertyChanged:
+        {
+            if ( vrEvent.trackedDeviceIndex == vr::k_unTrackedDeviceIndex_Hmd
+                 && vrEvent.data.property.prop
+                        == vr::Prop_DisplayFrequency_Float )
+            {
+                m_performanceTabController.handleDisplayEvent();
+            }
+        }
+        break;
+        case vr::VREvent_Compositor_DisplayModeNotSupported:
+        {
+            qWarning() << "SteamVR reports the requested display mode is not "
+                          "supported.";
+            emit m_performanceTabController.notify(
+                tr( "The headset doesn't support the requested refresh "
+                    "rate." ),
+                3 );
+            m_performanceTabController.handleDisplayEvent();
+        }
+        break;
         case vr::VREvent_Input_ActionManifestReloaded:
         {
-            if ( m_steamVRTabController.perAppBindEnabled() )
+            if ( m_safeMode )
+            {
+                qInfo() << "Safe mode: per-app bindings not re-applied.";
+            }
+            else if ( m_steamVRTabController.perAppBindEnabled() )
             {
                 m_steamVRTabController.applyAllCustomBindings();
             }
@@ -1594,9 +1698,12 @@ void OverlayController::mainEventLoop()
     m_rotationTabController.eventLoopTick( devicePoses );
 
     m_alarm.eventLoopTick();
+    m_diagnosticsTabController.eventLoopTick();
 
     if ( vr::VROverlay()->IsDashboardVisible() || m_desktopMode )
     {
+        m_performanceTabController.dashboardLoopTick();
+        m_diagnosticsTabController.dashboardLoopTick();
         m_settingsTabController.dashboardLoopTick();
         m_steamVRTabController.dashboardLoopTick();
         m_fixFloorTabController.dashboardLoopTick( devicePoses );

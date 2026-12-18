@@ -446,7 +446,24 @@ private:
         BoolSettingValue{ BoolSetting::STEAMVR_perappBindEnabled,
                           SettingCategory::SteamVR,
                           QtInfo{ "perappBindEnabled" },
-                          false }
+                          false },
+
+        BoolSettingValue{ BoolSetting::INTERFACE_animationsEnabled,
+                          SettingCategory::Interface,
+                          QtInfo{ "animationsEnabled" },
+                          true },
+        BoolSettingValue{ BoolSetting::INTERFACE_notificationsEnabled,
+                          SettingCategory::Interface,
+                          QtInfo{ "notificationsEnabled" },
+                          true },
+        BoolSettingValue{ BoolSetting::APPLICATION_safeModeNextStart,
+                          SettingCategory::Application,
+                          QtInfo{ "safeModeNextStart" },
+                          false },
+        BoolSettingValue{ BoolSetting::APPLICATION_autoBackupEnabled,
+                          SettingCategory::Application,
+                          QtInfo{ "autoBackupEnabled" },
+                          true },
     };
 
     constexpr static auto doubleSettingSize
@@ -553,6 +570,28 @@ private:
             SettingCategory::Rotation,
             QtInfo{ "autoturnViewRatchettingPercent" },
             0.05 },
+
+        DoubleSettingValue{ DoubleSetting::INTERFACE_cornerRadius,
+                            SettingCategory::Interface,
+                            QtInfo{ "cornerRadius" },
+                            14.0 },
+        DoubleSettingValue{ DoubleSetting::INTERFACE_textScale,
+                            SettingCategory::Interface,
+                            QtInfo{ "textScale" },
+                            1.0 },
+        DoubleSettingValue{ DoubleSetting::INTERFACE_elementScale,
+                            SettingCategory::Interface,
+                            QtInfo{ "elementScale" },
+                            1.0 },
+        // Matches the overlay width V1 always used.
+        DoubleSettingValue{ DoubleSetting::INTERFACE_overlayWidth,
+                            SettingCategory::Interface,
+                            QtInfo{ "overlayWidth" },
+                            2.8 },
+        DoubleSettingValue{ DoubleSetting::INTERFACE_overlayAlpha,
+                            SettingCategory::Interface,
+                            QtInfo{ "overlayAlpha" },
+                            1.0 },
     };
 
     constexpr static auto stringSettingsSize
@@ -617,6 +656,15 @@ private:
                             SettingCategory::Playspace,
                             QtInfo{ "customDragDevice" },
                             "" },
+
+        StringSettingValue{ StringSetting::INTERFACE_accentColor,
+                            SettingCategory::Interface,
+                            QtInfo{ "accentColor" },
+                            "#3d9bff" },
+        StringSettingValue{ StringSetting::PROFILES_activeProfile,
+                            SettingCategory::Application,
+                            QtInfo{ "activeGlobalProfile" },
+                            "" },
     };
 
     constexpr static auto intSettingsSize
@@ -668,6 +716,27 @@ private:
                          SettingCategory::Rotation,
                          QtInfo{ "autoturnMode" },
                          1 },
+
+        IntSettingValue{ IntSetting::INTERFACE_themeMode,
+                         SettingCategory::Interface,
+                         QtInfo{ "themeMode" },
+                         0 },
+        IntSettingValue{ IntSetting::INTERFACE_surfaceTint,
+                         SettingCategory::Interface,
+                         QtInfo{ "surfaceTint" },
+                         0 },
+        IntSettingValue{ IntSetting::INTERFACE_cardStyle,
+                         SettingCategory::Interface,
+                         QtInfo{ "cardStyle" },
+                         0 },
+        IntSettingValue{ IntSetting::INTERFACE_density,
+                         SettingCategory::Interface,
+                         QtInfo{ "density" },
+                         1 },
+        IntSettingValue{ IntSetting::INTERFACE_indicatorStyle,
+                         SettingCategory::Interface,
+                         QtInfo{ "indicatorStyle" },
+                         0 },
 
     };
 };

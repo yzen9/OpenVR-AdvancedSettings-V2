@@ -49,6 +49,7 @@ set(SRCS
     src/overlaycontroller.cpp
     src/settings/settings.cpp
     src/settings/settings_object.cpp
+    src/settings/settings_maintenance.cpp
     src/tabcontrollers/AudioTabController.cpp
     src/tabcontrollers/ChaperoneTabController.cpp
     src/tabcontrollers/FixFloorTabController.cpp
@@ -59,6 +60,10 @@ set(SRCS
     src/tabcontrollers/SteamVRTabController.cpp
     src/tabcontrollers/UtilitiesTabController.cpp
     src/tabcontrollers/VideoTabController.cpp
+    src/tabcontrollers/ThemeController.cpp
+    src/tabcontrollers/PerformanceTabController.cpp
+    src/tabcontrollers/DiagnosticsTabController.cpp
+    src/tabcontrollers/ProfilesTabController.cpp
     src/utils/ChaperoneUtils.cpp
     src/utils/crash_handler.cpp
     src/utils/FrameRateUtils.cpp
@@ -68,6 +73,7 @@ set(SRCS
     src/utils/sound_player.cpp
     src/utils/translations.cpp
     src/utils/update_rate.cpp
+    src/utils/log_buffer.cpp
 )
 
 set(HEADERS
@@ -109,6 +115,10 @@ set(HEADERS
     src/tabcontrollers/SteamVRTabController.h
     src/tabcontrollers/UtilitiesTabController.h
     src/tabcontrollers/VideoTabController.h
+    src/tabcontrollers/ThemeController.h
+    src/tabcontrollers/PerformanceTabController.h
+    src/tabcontrollers/DiagnosticsTabController.h
+    src/tabcontrollers/ProfilesTabController.h
     src/utils/ChaperoneUtils.h
     src/utils/crash_handler.h
     src/utils/FrameRateUtils.h
@@ -118,6 +128,7 @@ set(HEADERS
     src/utils/sound_player.h
     src/utils/translations.h
     src/utils/update_rate.h
+    src/utils/log_buffer.h
     src/utils/Matrix.h
     src/quaternion/quaternion.h
     )

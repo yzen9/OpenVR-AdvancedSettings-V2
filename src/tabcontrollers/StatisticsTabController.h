@@ -25,7 +25,7 @@ class StatisticsTabController : public QObject
     Q_PROPERTY( float totalReprojectedRatio READ totalReprojectedRatio )
 
 private:
-    OverlayController* parent;
+    OverlayController* parent = nullptr;
 
     bool rotationResetFlag = false;
     float rotationOffset = 0.0f;
@@ -42,7 +42,7 @@ private:
     float m_leftControllerMaxSpeed = 0.0f;
     float m_rightControllerMaxSpeed = 0.0f;
 
-    vr::Compositor_CumulativeStats m_cumStats;
+    vr::Compositor_CumulativeStats m_cumStats{};
     unsigned m_presentedFramesOffset = 0;
     unsigned m_droppedFramesOffset = 0;
     unsigned m_reprojectedFramesOffset = 0;

@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include <vector>
+#include <cstddef>
 
 namespace settings
 {
@@ -67,7 +69,13 @@ enum class BoolSetting
     ROTATION_autoturnShowNotification,
     // LAST_ENUMERATOR must always be set to the last value
     STEAMVR_perappBindEnabled,
-    LAST_ENUMERATOR = STEAMVR_perappBindEnabled,
+
+    // V2 interface and application settings
+    INTERFACE_animationsEnabled,
+    INTERFACE_notificationsEnabled,
+    APPLICATION_safeModeNextStart,
+    APPLICATION_autoBackupEnabled,
+    LAST_ENUMERATOR = APPLICATION_autoBackupEnabled,
 };
 
 enum class DoubleSetting
@@ -98,8 +106,14 @@ enum class DoubleSetting
     ROTATION_autoturnMinCordTangle,
     ROTATION_autoturnVestibularMotionRadius,
     ROTATION_autoturnViewRatchettingPercent,
+
+    INTERFACE_cornerRadius,
+    INTERFACE_textScale,
+    INTERFACE_elementScale,
+    INTERFACE_overlayWidth,
+    INTERFACE_overlayAlpha,
     // LAST_ENUMERATOR must always be set to the last value
-    LAST_ENUMERATOR = ROTATION_autoturnViewRatchettingPercent,
+    LAST_ENUMERATOR = INTERFACE_overlayAlpha,
 };
 
 enum class StringSetting
@@ -120,8 +134,11 @@ enum class StringSetting
     PLAYSPACE_rightDragDevice,
     PLAYSPACE_customDragDevice,
 
+    INTERFACE_accentColor,
+    PROFILES_activeProfile,
+
     // LAST_ENUMERATOR must always be set to the last value
-    LAST_ENUMERATOR = PLAYSPACE_customDragDevice,
+    LAST_ENUMERATOR = PROFILES_activeProfile,
 };
 
 enum class IntSetting
@@ -141,7 +158,13 @@ enum class IntSetting
     ROTATION_autoturnLinearTurnSpeed,
     // LAST_ENUMERATOR must always be set to the last value
     ROTATION_autoturnMode,
-    LAST_ENUMERATOR = ROTATION_autoturnMode,
+
+    INTERFACE_themeMode,
+    INTERFACE_surfaceTint,
+    INTERFACE_cardStyle,
+    INTERFACE_density,
+    INTERFACE_indicatorStyle,
+    LAST_ENUMERATOR = INTERFACE_indicatorStyle,
 };
 
 std::string initializeAndGetSettingsPath();
@@ -163,5 +186,41 @@ void setSetting( const IntSetting setting, const int value );
 
 [[nodiscard]] std::string getSetting( const StringSetting setting );
 void setSetting( const StringSetting setting, const std::string value );
+
+// ---------------------------------------------------------------------------
+// V2 settings maintenance (settings_maintenance.cpp)
+//
+// Backups are full copies of the settings file in a "backups" folder next to
+// it. Restores and category resets are staged and applied at the next start,
+// before any setting is read, so the running app can never overwrite them.
+// ---------------------------------------------------------------------------
+struct BackupInfo
+{
+    std::string fileName;
+    std::string fullPath;
+    long long sizeBytes = 0;
+    long long modifiedMsecsSinceEpoch = 0;
+};
+
+[[nodiscard]] std::string backupDirectory();
+// Writes the current settings to disk, then copies them into the backup
+// folder. Returns the new backup's file name, or an empty string on failure.
+std::string createBackup( const std::string& reason );
+[[nodiscard]] std::vector<BackupInfo> listBackups();
+bool deleteBackup( const std::string& fileName );
+// Keeps the newest maxCount automatic backups.
+void pruneBackups( std::size_t maxCount );
+// Creates an automatic backup when the newest one is older than maxAgeHours.
+void autoBackupIfDue( int maxAgeHours, std::size_t maxCount );
+
+bool stageRestore( const std::string& backupFileName );
+bool stageCategoryReset( const std::string& qtGroupName );
+void cancelPendingOperations();
+[[nodiscard]] bool hasPendingOperations();
+[[nodiscard]] std::string pendingOperationsSummary();
+// Set when the previous settings file was unreadable and a backup was used.
+[[nodiscard]] bool recoveredFromCorruption();
+// The QSettings groups that a category reset may target.
+[[nodiscard]] std::vector<std::string> resettableGroups();
 
 } // namespace settings

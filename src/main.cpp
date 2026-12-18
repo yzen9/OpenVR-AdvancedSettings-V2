@@ -89,7 +89,8 @@ int main( int argc, char* argv[] )
         std::unique_ptr<advsettings::OverlayController> controller(
             new advsettings::OverlayController( commandLineArgs.desktopMode,
                                                 commandLineArgs.forceNoSound,
-                                                qmlEngine ) );
+                                                qmlEngine,
+                                                commandLineArgs.safeMode ) );
         //const auto url
         //    = QUrl( ":/qt/qml/AdvancedSettings/qml/common/mainwidget.qml" );
         QQmlComponent component(

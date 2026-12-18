@@ -40,6 +40,10 @@
 #include "tabcontrollers/UtilitiesTabController.h"
 #include "tabcontrollers/VideoTabController.h"
 #include "tabcontrollers/RotationTabController.h"
+#include "tabcontrollers/ThemeController.h"
+#include "tabcontrollers/PerformanceTabController.h"
+#include "tabcontrollers/DiagnosticsTabController.h"
+#include "tabcontrollers/ProfilesTabController.h"
 
 #include "openvr/ivrinput.h"
 
@@ -125,6 +129,7 @@ private:
 
     bool m_desktopMode;
     bool m_noSound;
+    bool m_safeMode = false;
     QQmlEngine& m_qmlEngine;
     bool m_newVersionDetected = false;
     int m_remoteVersionMajor = -1;
@@ -174,6 +179,11 @@ public:
     UtilitiesTabController m_utilitiesTabController;
     VideoTabController m_videoTabController;
     RotationTabController m_rotationTabController;
+    // V2
+    ThemeController m_themeController;
+    PerformanceTabController m_performanceTabController;
+    DiagnosticsTabController m_diagnosticsTabController;
+    ProfilesTabController m_profilesTabController;
     bool m_incomingReset = false;
     uint64_t m_currentUniverseId = 0;
 
@@ -205,7 +215,10 @@ public:
 #if QT_CONFIG( vulkan )
     void TransitionVulkanTextureForOpenVR( QRhiTexture& tex );
 #endif
-    OverlayController( bool desktopMode, bool noSound, QQmlEngine& qmlEngine );
+    OverlayController( bool desktopMode,
+                       bool noSound,
+                       QQmlEngine& qmlEngine,
+                       bool safeMode = false );
     virtual ~OverlayController();
 
     void Shutdown();
@@ -237,6 +250,11 @@ public:
     bool isDesktopMode()
     {
         return m_desktopMode;
+    }
+
+    bool isSafeMode() const
+    {
+        return m_safeMode;
     }
 
     bool isPreviousShutdownSafe();

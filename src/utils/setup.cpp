@@ -1,4 +1,5 @@
 #include "setup.h"
+#include "log_buffer.h"
 #include "../settings/internal/settings_internal.h"
 #include "../application_strings.h"
 #include "crash_handler.h"
@@ -68,6 +69,7 @@ void mainQtMessageHandler( QtMsgType type,
     // qDebug() output is only logged when built with debugSymbolsAndLogs.
     if ( type == QtDebugMsg && !debugLoggingEnabled )
         return;
+    log_buffer::record( type, msg );
     const QString timestamp
         = QDateTime::currentDateTime().toString( "yyyy-MM-dd hh:mm:ss.zzz" );
     // Format: [Level] yyyy-MM-dd hh:mm:ss.zzz message
@@ -124,6 +126,9 @@ CommandLineOptions returnCommandLineParser( const MyQApplication& application )
         k_graphicsApi, k_graphicsApiDescription, k_graphicsApiValueName );
     parser.addOption( graphicsApi );
 
+    QCommandLineOption safeMode( k_safeMode, k_safeModeDescription );
+    parser.addOption( safeMode );
+
     parser.process( application );
 
     const bool desktopModeEnabled = parser.isSet( desktopMode );
@@ -176,7 +181,8 @@ CommandLineOptions returnCommandLineParser( const MyQApplication& application )
                                               forceInstallManifestEnabled,
                                               forceRemoveManifestEnabled,
                                               resetSettingsEnabled,
-                                              graphicsApiValue };
+                                              graphicsApiValue,
+                                              parser.isSet( safeMode ) };
 
     qInfo() << "Command line arguments processed.";
 
