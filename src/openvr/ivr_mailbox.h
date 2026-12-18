@@ -5,6 +5,12 @@
 // Undocumented SteamVR interface, not in openvr.h. The slot order and arguments
 // come from reverse engineering vrclient_x64.dll, the method names are guesses.
 // Do not reorder the methods: they are called by vtable slot.
+// SteamVR calls these interfaces by vtable slot: a virtual destructor would
+// add slots and break the layout, so the warning is silenced, not "fixed".
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic push
+#    pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
+#endif
 namespace vr
 {
 typedef uint64_t VRMailboxHandle_t;
@@ -40,3 +46,7 @@ public:
 
 static const char* const IVRMailbox_Version = "IVRMailbox_002";
 } // namespace vr
+
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic pop
+#endif

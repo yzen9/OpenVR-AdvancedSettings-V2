@@ -330,7 +330,8 @@ qt_add_translations(AdvancedSettings
     RESOURCE_PREFIX /i18n
 )
 
-target_include_directories(AdvancedSettings PUBLIC
+# Third-party headers are system includes so their warnings don't drown ours
+target_include_directories(AdvancedSettings SYSTEM PUBLIC
     third-party/openvr/headers
     ${Vulkan_INCLUDE_DIR}
 )
@@ -528,7 +529,7 @@ if (UNIX AND NOT APPLE)
     add_dependencies(AdvancedSettingsDeploy AdvancedSettings)
 endif ()
 
-target_include_directories(AdvancedSettings PRIVATE
+target_include_directories(AdvancedSettings SYSTEM PRIVATE
         third-party/openvr/headers
         third-party/policyconfig
 )
@@ -867,7 +868,7 @@ if (OVRAS_UI_PREVIEW)
         BASE "src/res"
         FILES ${ResourcesRC}
     )
-    target_include_directories(ovras_ui_preview PRIVATE
+    target_include_directories(ovras_ui_preview SYSTEM PRIVATE
         third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
     target_compile_definitions(ovras_ui_preview PRIVATE
         OVRAS_SOURCE_DIR=\"${CMAKE_SOURCE_DIR}\"
@@ -891,7 +892,7 @@ if (OVRAS_BUILD_TESTS)
         src/settings/settings.cpp
         src/settings/settings_maintenance.cpp
     )
-    target_include_directories(tst_v2logic PRIVATE
+    target_include_directories(tst_v2logic SYSTEM PRIVATE
         third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
     target_compile_definitions(tst_v2logic PRIVATE
         APPLICATION_VERSION=\"${PROJECT_VERSION}\"

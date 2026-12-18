@@ -57,9 +57,21 @@ jobs:
 
       - uses: lukka/get-cmake@v4.5.1
 
-      - uses: ilammy/msvc-dev-cmd@v1.13.0
-        with:
-          arch: x64
+      # MSVC x64 environment (cl, link, dumpbin, signtool) from vcvarsall,
+      # without a Node-based action.
+      - name: MSVC environment
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" `
+                  -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+                  -property installationPath
+          if (-not $vs) { throw "Visual Studio with the C++ x64 tools was not found" }
+          $vcvars = Join-Path $vs "VC\Auxiliary\Build\vcvarsall.bat"
+          cmd /c "`"$vcvars`" x64 >nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') {
+              "$($Matches[1])=$($Matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            }
+          }
 
       - name: Install Vulkan SDK
         uses: jakoch/install-vulkan-sdk-action@v1.8.1
@@ -162,7 +174,7 @@ jobs:
         run: .github/scripts/sign-windows.ps1 -Files "out/${{ steps.ver.outputs.name }}/AdvancedSettings.exe"
 
       # Fails on missing files or on any DLL the package imports that is
-      # neither shipped nor part of Windows. dumpbin comes from msvc-dev-cmd.
+      # neither shipped nor part of Windows. dumpbin comes from the MSVC environment.
       - name: Check package
         shell: bash
         run: bash .github/scripts/check-package-windows.sh "out/${{ steps.ver.outputs.name }}"

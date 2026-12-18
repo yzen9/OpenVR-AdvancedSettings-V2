@@ -1,4 +1,11 @@
 #pragma once
+// The SPA/PipeWire macros (SPA_POD_*, spa_pod_builder_add...) are GNU statement
+// expressions by design; the warning is about their headers, not this code.
+#if defined( __clang__ )
+#    pragma clang diagnostic push
+#    pragma clang diagnostic ignored                                           \
+        "-Wgnu-statement-expression-from-macro-expansion"
+#endif
 #include <pipewire/pipewire.h>
 #include <pipewire/impl.h>
 #include <pipewire/extensions/metadata.h>
@@ -1411,3 +1418,7 @@ void initializePipewire()
     qDebug() << "initializePipewire finished.";
 }
 } // namespace advsettings
+
+#if defined( __clang__ )
+#    pragma clang diagnostic pop
+#endif

@@ -75,7 +75,7 @@ SettingsGroupBox {
                     if (val <= 0.0) {
                         val = 0.0;
                     }
-                    ChaperoneTabController.chaperoneDimHeight = val.toFixed(2)
+                    ChaperoneTabController.chaperoneDimHeight = Number(val).toFixed(2)
                 }
             }
             MySlider {

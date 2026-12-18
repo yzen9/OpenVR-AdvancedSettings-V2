@@ -72,7 +72,7 @@ TabPage {
     }
 
     function linkNames(key) {
-        linkRevision // dependency
+        void linkRevision // re-evaluated when the page is shown
         var names = [qsTr("Not linked")]
         var i, n
         if (key === "videoProfile") {

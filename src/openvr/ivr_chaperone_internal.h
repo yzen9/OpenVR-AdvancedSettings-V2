@@ -2,6 +2,12 @@
 
 // Undocumented SteamVR interface, not in openvr.h
 //RE'd do not change order, as we are calling based on vtable position.
+// SteamVR calls these interfaces by vtable slot: a virtual destructor would
+// add slots and break the layout, so the warning is silenced, not "fixed".
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic push
+#    pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
+#endif
 namespace vr
 {
 class IVRChaperoneInternal
@@ -33,3 +39,7 @@ public:
 static const char* const IVRChaperoneInternal_Version
     = "IVRChaperoneInternal_XXX";
 } // namespace vr
+
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic pop
+#endif

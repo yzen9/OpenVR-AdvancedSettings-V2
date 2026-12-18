@@ -390,7 +390,10 @@ void setUpLogging()
     trimLogFile( logPath );
 #ifdef _WIN32
     //This is to prevent issues with JP/CN etc.
-    f = _wfopen( logPath.toStdWString().c_str(), L"a" );
+    if ( _wfopen_s( &f, logPath.toStdWString().c_str(), L"a" ) != 0 )
+    {
+        f = nullptr;
+    }
 #else
     f = fopen( QFile::encodeName( logPath ).constData(), "a" );
 #endif

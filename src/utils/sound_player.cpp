@@ -28,11 +28,11 @@ void SoundWorker::init( double volume )
 {
     m_activationSoundEffect = createSoundEffect(
         this, "qrc:/qt/qml/AdvancedSettings/sounds/click.wav" );
-    m_activationSoundEffect->setVolume( volume );
+    m_activationSoundEffect->setVolume( static_cast<float>( volume ) );
 
     m_focusChangedSoundEffect = createSoundEffect(
         this, "qrc:/qt/qml/AdvancedSettings/sounds/focus.wav" );
-    m_focusChangedSoundEffect->setVolume( volume );
+    m_focusChangedSoundEffect->setVolume( static_cast<float>( volume ) );
 
     m_alarm01SoundEffect = createSoundEffect(
         this, "qrc:/qt/qml/AdvancedSettings/sounds/alarm01.wav" );
@@ -71,14 +71,14 @@ void SoundWorker::playAlarm01( bool loop )
 
 void SoundWorker::setVolume( double volume )
 {
-    m_activationSoundEffect->setVolume( volume );
-    m_focusChangedSoundEffect->setVolume( volume );
+    m_activationSoundEffect->setVolume( static_cast<float>( volume ) );
+    m_focusChangedSoundEffect->setVolume( static_cast<float>( volume ) );
     // MAYBE chaperone warning volume
 }
 
 void SoundWorker::setAlarm01Volume( double volume )
 {
-    m_alarm01SoundEffect->setVolume( volume );
+    m_alarm01SoundEffect->setVolume( static_cast<float>( volume ) );
 }
 
 void SoundWorker::cancelAlarm01()

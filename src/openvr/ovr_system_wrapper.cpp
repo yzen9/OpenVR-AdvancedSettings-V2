@@ -9,6 +9,8 @@ SystemError handleTrackedPropertyErrors( vr::TrackedDeviceProperty tdp,
                                          vr::ETrackedPropertyError error,
                                          std::string customErrorMsg )
 {
+    // Kept for callers; the message is no longer logged here.
+    static_cast<void>( customErrorMsg );
     if ( error != vr::TrackedProp_Success )
     {
         //Can Add back, but this is used to pass the error up as such

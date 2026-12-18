@@ -26,12 +26,13 @@ Flickable {
     }
 
     ScrollBar.vertical: ScrollBar {
+        id: verticalBar
         policy: page.interactive ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
         width: 14
         contentItem: Rectangle {
             implicitWidth: 6
             radius: 3
-            color: parent.pressed ? Theme.textMuted : Theme.withAlpha(Theme.textMuted, 0.45)
+            color: verticalBar.pressed ? Theme.textMuted : Theme.withAlpha(Theme.textMuted, 0.45)
         }
     }
 }

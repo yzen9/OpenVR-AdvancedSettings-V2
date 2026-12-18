@@ -899,8 +899,13 @@ bool SteamVRTabController::saveBind( std::string appID,
     QString absPath = directory.absolutePath() + "/" + Fn;
 
     QFile bindFile( absPath );
-    bindFile.open( QIODevice::ReadWrite | QIODevice::Truncate
-                   | QIODevice::Text );
+    if ( !bindFile.open( QIODevice::ReadWrite | QIODevice::Truncate
+                         | QIODevice::Text ) )
+    {
+        qWarning() << "Could not open binding file for writing:"
+                   << absPath.toStdString() << bindFile.errorString();
+        return false;
+    }
     const QByteArray qba
         = QJsonDocument( binds ).toJson( QJsonDocument::Compact );
     bindFile.write( qba );
@@ -1187,7 +1192,7 @@ void SteamVRTabController::applyAllCustomBindings()
             }
         }
     }
-    foreach ( std::string appID, appIDs )
+    for ( const auto& appID : appIDs )
     {
         applyBindingReq( appID );
     }

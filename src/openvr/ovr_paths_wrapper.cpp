@@ -42,6 +42,12 @@ namespace
         bool bValueChanged;
     };
 
+// SteamVR calls these interfaces by vtable slot: a virtual destructor would
+// add slots and break the layout, so the warning is silenced, not "fixed".
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic push
+#    pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
+#endif
     class IVRPaths
     {
     public:
@@ -62,6 +68,9 @@ namespace
                             uint32_t unBufferSize,
                             uint32_t* punBufferSizeUsed ) = 0;
     };
+#if defined( __GNUC__ )
+#    pragma GCC diagnostic pop
+#endif
 
     constexpr auto k_pathsInterfaceVersion = "IVRPaths_002";
     // Root container vrclient passes to ReadPathBatch for the chaperone paths

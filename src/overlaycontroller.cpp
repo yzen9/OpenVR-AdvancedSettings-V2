@@ -956,13 +956,13 @@ bool OverlayController::pollNextEvent( vr::VROverlayHandle_t ulOverlayHandle,
 
 QPointF OverlayController::getMousePositionForEvent( vr::VREvent_Mouse_t mouse )
 {
-    float y = m_window.height() - mouse.y;
+    const float y = static_cast<float>( m_window.height() ) - mouse.y;
     //10/15/26 I think that this isn't required my testing shows inverting of
     //mouse when not necessary #ifdef __linux__
     //    float h = static_cast<float>( m_window.height() );
     //    y = h - y;
     //#endif
-    return { mouse.x, y };
+    return { static_cast<qreal>( mouse.x ), static_cast<qreal>( y ) };
 }
 
 // Mouse events must go through QGuiApplication's input pipeline rather than
