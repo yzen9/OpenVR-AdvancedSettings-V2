@@ -9,6 +9,15 @@ Adds an overlay to the OpenVR dashboard that allows access to advanced settings 
 
 **Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](docs/v2.md) for the details and [the release notes](docs/release-notes.md) for every change since 6.2.4.
 
+## Contact
+
+Version 2 is maintained by **Yzen**.
+
+* Discord: [Yzen](https://discord.com/users/958384042288496640)
+* Other networks: [guns.lol/yzenvrc](https://guns.lol/yzenvrc)
+
+Bug reports and suggestions are welcome in the [issues](https://github.com/yzen9/OpenVR-AdvancedSettings-V2/issues).
+
 ## Version 2 screenshots
 
 | | |
@@ -40,6 +49,7 @@ The version 6 screenshot below shows the overlay in the headset.
 
 ![Example Screenshot](docs/screenshots/InVRScreenshot.png)
 
+* [Contact](#contact)
 * [Version 2 screenshots](#version-2-screenshots)
 * [Download](#download)
 * [Features](#features)
