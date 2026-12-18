@@ -151,6 +151,16 @@ jobs:
           "{0}  {1}" -f $sig.Status, $sig.SignerCertificate.Subject
           if ($sig.Status -ne 'Valid') { Write-Error "AdvancedSettings.exe is not validly signed"; exit 1 }
 
+      # Without Azure Artifact Signing, sign with the WINDOWS_CERT_PFX secret
+      # or a self-signed "Yzen" certificate (see the script).
+      - name: Sign exe (certificate)
+        if: github.event_name != 'pull_request' && vars.AZURE_SIGNING_ACCOUNT == ''
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: .github/scripts/sign-windows.ps1 -Files "out/${{ steps.ver.outputs.name }}/AdvancedSettings.exe"
+
       # Fails on missing files or on any DLL the package imports that is
       # neither shipped nor part of Windows. dumpbin comes from msvc-dev-cmd.
       - name: Check package
@@ -178,6 +188,13 @@ jobs:
                   installer\windows\AdvancedSettings.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem out\installer
+
+      - name: Sign installer
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+        run: .github/scripts/sign-windows.ps1 -Files (Get-ChildItem out\installer\*.exe).FullName
 
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -324,7 +341,8 @@ jobs:
             elif [[ "$d" == *-windows-* ]]; then
               zip -qr "../release/$d.zip" "$d"
             else
-              cp "$d"/*.tar.gz "$d"/*.deb ../release/
+              # upload-artifact keeps paths relative to the common folder
+              find "$d" -type f \( -name '*.tar.gz' -o -name '*.deb' \) -exec cp {} ../release/ \;
             fi
           done
           ls -l ../release

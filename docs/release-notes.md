@@ -13,8 +13,9 @@ Full documentation: [docs/v2.md](v2.md).
 | Linux arm64 | `openvr-advancedsettings_2.0.0_arm64.deb` | `AdvancedSettings-2.0.0-linux-arm64.tar.gz` |
 
 There is no 32-bit Windows build because SteamVR only runs on 64-bit Windows.
-The Windows installer is not code-signed yet, so SmartScreen may ask for
-confirmation.
+`AdvancedSettings.exe` and the installer are signed with a certificate in the
+name of Yzen. As long as it is not issued by a certificate authority, Windows
+shows the publisher but SmartScreen may still ask for confirmation.
 
 ## Interface
 

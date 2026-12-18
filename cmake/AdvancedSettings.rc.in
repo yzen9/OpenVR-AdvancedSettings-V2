@@ -19,7 +19,9 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
+            VALUE "CompanyName", "Yzen\0"
             VALUE "FileDescription", "OpenVR Advanced Settings\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Yzen. Based on OpenVR Advanced Settings by its contributors. GPL-3.0.\0"
             VALUE "FileVersion", "@PROJECT_VERSION@.0\0"
             VALUE "OriginalFilename", "AdvancedSettings.exe\0"
             VALUE "ProductName", "AdvancedSettings\0"
