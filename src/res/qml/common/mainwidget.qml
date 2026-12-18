@@ -46,7 +46,7 @@ Rectangle {
     property var navModel: [
         { key: "dashboard", text: qsTr("Dashboard"), icon: "dashboard", page: dashboardTab },
         { key: "performance", text: qsTr("Performance"), icon: "performance", page: performanceTab },
-        { key: "visuals", text: qsTr("Visuals & Overlay"), icon: "visuals", page: visualsTab },
+        { key: "visuals", text: qsTr("Visuals"), icon: "visuals", page: visualsTab },
         { key: "diagnostics", text: qsTr("Diagnostics"), icon: "diagnostics", page: diagnosticsTab },
         { key: "playspace", text: qsTr("Playspace"), icon: "playspace", page: playspaceTab, separator: true },
         { key: "audio", text: qsTr("Audio"), icon: "audio", page: audioTab },
@@ -107,7 +107,7 @@ Rectangle {
     // ------------------------------------------------------------ nav rail
     Rectangle {
         id: navRail
-        width: 264
+        width: 232
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
@@ -126,61 +126,24 @@ Rectangle {
             anchors.bottomMargin: 18
             spacing: 0
 
-            // Brand
-            RowLayout {
+            // Product name
+            ColumnLayout {
                 Layout.leftMargin: 22
                 Layout.rightMargin: 18
-                Layout.bottomMargin: 22
-                spacing: 12
-                Rectangle {
-                    Layout.preferredWidth: 42
-                    Layout.preferredHeight: 42
-                    radius: Theme.radiusSmall + 2
-                    gradient: Gradient {
-                        orientation: Gradient.Vertical
-                        GradientStop { position: 0.0; color: Theme.accentHover }
-                        GradientStop { position: 1.0; color: Theme.mix(Theme.accent, "#000000", 0.25) }
-                    }
-                    Icon {
-                        anchors.centerIn: parent
-                        name: "headset"
-                        color: Theme.onAccent
-                        size: 26
-                    }
-                }
-                ColumnLayout {
+                Layout.bottomMargin: 20
+                spacing: 1
+                Text {
                     Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        Layout.fillWidth: true
-                        text: "Advanced Settings"
-                        color: Theme.textStrong
-                        font.pointSize: Theme.fontBody - 2
-                        font.weight: Font.Bold
-                        elide: Text.ElideRight
-                    }
-                    RowLayout {
-                        spacing: 6
-                        Text {
-                            text: "OpenVR"
-                            color: Theme.textMuted
-                            font.pointSize: Theme.fontCaption
-                        }
-                        Rectangle {
-                            implicitWidth: v2Label.implicitWidth + 10
-                            implicitHeight: v2Label.implicitHeight + 2
-                            radius: 4
-                            color: Theme.accentSoft
-                            Text {
-                                id: v2Label
-                                anchors.centerIn: parent
-                                text: "V2"
-                                color: Theme.accent
-                                font.pointSize: Theme.fontCaption - 1
-                                font.weight: Font.Bold
-                            }
-                        }
-                    }
+                    text: "Advanced Settings"
+                    color: Theme.textStrong
+                    font.pointSize: Theme.fontSubtitle
+                    font.weight: Font.DemiBold
+                    elide: Text.ElideRight
+                }
+                Text {
+                    text: qsTr("for OpenVR")
+                    color: Theme.textMuted
+                    font.pointSize: Theme.fontCaption
                 }
             }
 
@@ -196,10 +159,10 @@ Rectangle {
                     Rectangle {
                         visible: navEntry.modelData.separator === true
                         Layout.fillWidth: true
-                        Layout.leftMargin: 24
-                        Layout.rightMargin: 24
-                        Layout.topMargin: 8
-                        Layout.bottomMargin: 8
+                        Layout.leftMargin: 22
+                        Layout.rightMargin: 22
+                        Layout.topMargin: 6
+                        Layout.bottomMargin: 6
                         Layout.preferredHeight: 1
                         color: Theme.divider
                     }
@@ -209,33 +172,25 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.leftMargin: 12
                         Layout.rightMargin: 12
-                        Layout.preferredHeight: Math.round(50 * Theme.elementScale)
+                        Layout.preferredHeight: Math.round(42 * Theme.elementScale)
                         hoverEnabled: true
                         readonly property bool selected: navEntry.index === root.currentNavIndex
                         leftPadding: 14
                         rightPadding: 12
 
                         background: Rectangle {
-                            radius: Theme.radiusSmall + 2
-                            color: navButton.selected ? Theme.accentSoft
+                            radius: Theme.radiusSmall
+                            color: navButton.selected ? Theme.controlHover
                                  : (navButton.hovered || navButton.activeFocus) ? Theme.hover : "transparent"
-                            Behavior on color { ColorAnimation { duration: Theme.durationFast } }
-                            Rectangle {
-                                visible: navButton.selected
-                                x: -12
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: 4
-                                height: parent.height * 0.56
-                                radius: 2
-                                color: Theme.accent
-                            }
+                            border.width: navButton.visualFocus ? 2 : 0
+                            border.color: Theme.accent
                         }
 
                         contentItem: RowLayout {
-                            spacing: 14
+                            spacing: 12
                             Icon {
                                 name: navEntry.modelData.icon
-                                size: 23
+                                size: 18
                                 color: navButton.selected ? Theme.accent : Theme.textSecondary
                             }
                             Text {
@@ -251,9 +206,9 @@ Rectangle {
                             Rectangle {
                                 visible: navEntry.modelData.key === "diagnostics"
                                          && DiagnosticsTabController.healthLevel > 0
-                                Layout.preferredWidth: 9
-                                Layout.preferredHeight: 9
-                                radius: 4.5
+                                Layout.preferredWidth: 7
+                                Layout.preferredHeight: 7
+                                radius: 3.5
                                 color: DiagnosticsTabController.healthLevel > 1 ? Theme.danger : Theme.warning
                             }
                         }
@@ -272,65 +227,59 @@ Rectangle {
 
             Item { Layout.fillHeight: true }
 
-            // Runtime status footer
+            // Runtime status
             Rectangle {
                 Layout.fillWidth: true
-                Layout.leftMargin: 14
-                Layout.rightMargin: 14
-                implicitHeight: footerColumn.implicitHeight + 24
-                radius: Theme.radius
-                color: Theme.surfaceAlt
-                border.width: 1
-                border.color: Theme.divider
-
-                ColumnLayout {
-                    id: footerColumn
-                    anchors.fill: parent
-                    anchors.margins: 12
+                Layout.preferredHeight: 1
+                Layout.bottomMargin: 14
+                color: Theme.divider
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 22
+                Layout.rightMargin: 18
+                spacing: 6
+                RowLayout {
                     spacing: 8
-                    RowLayout {
-                        spacing: 8
-                        Rectangle {
-                            Layout.preferredWidth: 10
-                            Layout.preferredHeight: 10
-                            radius: 5
-                            color: DiagnosticsTabController.steamVRConnected
-                                   ? (DiagnosticsTabController.hmdConnected ? Theme.success : Theme.warning)
-                                   : Theme.danger
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            text: !DiagnosticsTabController.steamVRConnected ? qsTr("SteamVR not running")
-                                : DiagnosticsTabController.hmdConnected ? qsTr("SteamVR running")
-                                : qsTr("Headset not detected")
-                            color: Theme.text
-                            font.pointSize: Theme.fontCaption + 1
-                            font.weight: Font.DemiBold
-                            elide: Text.ElideRight
-                        }
+                    Icon {
+                        name: "brandSteam"
+                        size: 16
+                        color: Theme.textSecondary
                     }
                     Text {
                         Layout.fillWidth: true
-                        visible: PerformanceTabController.hmdModel.length > 0
-                        text: PerformanceTabController.hmdModel
-                              + (PerformanceTabController.refreshRate > 0
-                                 ? "  ·  " + Math.round(PerformanceTabController.refreshRate) + " Hz" : "")
-                        color: Theme.textMuted
-                        font.pointSize: Theme.fontCaption
+                        text: !DiagnosticsTabController.steamVRConnected ? qsTr("SteamVR not running")
+                            : DiagnosticsTabController.hmdConnected ? qsTr("SteamVR running")
+                            : qsTr("Headset not detected")
+                        color: DiagnosticsTabController.steamVRConnected && DiagnosticsTabController.hmdConnected
+                               ? Theme.text : Theme.warning
+                        font.pointSize: Theme.fontCaption + 0.5
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                     }
-                    StatusPill {
-                        visible: DiagnosticsTabController.safeModeActive
-                        status: "warn"
-                        compact: true
-                        text: qsTr("Safe Mode")
-                    }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    visible: PerformanceTabController.hmdModel.length > 0
+                    text: PerformanceTabController.hmdModel
+                          + (PerformanceTabController.refreshRate > 0
+                             ? ", " + Math.round(PerformanceTabController.refreshRate) + " Hz" : "")
+                    color: Theme.textMuted
+                    font.pointSize: Theme.fontCaption
+                    elide: Text.ElideRight
+                }
+                Text {
+                    visible: DiagnosticsTabController.safeModeActive
+                    text: qsTr("Safe Mode")
+                    color: Theme.warning
+                    font.pointSize: Theme.fontCaption
+                    font.weight: Font.Medium
                 }
             }
 
             Text {
-                Layout.leftMargin: 26
-                Layout.topMargin: 10
+                Layout.leftMargin: 22
+                Layout.topMargin: 8
                 text: "v" + applicationVersion
                 color: Theme.textDisabled
                 font.pointSize: Theme.fontCaption - 1

@@ -223,8 +223,10 @@ set(QML_FILERC
     src/res/qml/v2/ControllersTab.qml
     src/res/qml/v2/DashboardTab.qml
     src/res/qml/v2/DiagnosticsTab.qml
+    src/res/qml/v2/Disclosure.qml
     src/res/qml/v2/Icon.qml
     src/res/qml/v2/InfoButton.qml
+    src/res/qml/v2/KeyValueRow.qml
     src/res/qml/v2/PerformanceTab.qml
     src/res/qml/v2/PlayspaceTab.qml
     src/res/qml/v2/ProfilesTab.qml
@@ -241,6 +243,7 @@ set(QML_FILERC
     src/res/qml/v2/Toggle.qml
     src/res/qml/v2/VisualsTab.qml
     src/res/qml/v2/icons.js
+    src/res/qml/v2/hardware.js
 )
 
 set(ResourcesRC
@@ -411,12 +414,21 @@ add_custom_command(TARGET AdvancedSettings POST_BUILD
         "${CMAKE_SOURCE_DIR}/third-party/material-symbols/LICENSE-MATERIAL-SYMBOLS" "${COPY_DEST_DIR}/LICENSE-MATERIAL-SYMBOLS"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/third-party/noto-sans-cjk/LICENSE-NOTO-SANS-CJK" "${COPY_DEST_DIR}/LICENSE-NOTO-SANS-CJK"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/third-party/inter/LICENSE-INTER" "${COPY_DEST_DIR}/LICENSE-INTER"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "${COPY_DEST_DIR}/THIRD_PARTY_NOTICES.md"
         #COMMAND ${CMAKE_COMMAND} -E copy_if_different
         #"${CMAKE_SOURCE_DIR}/third-party/magic_enum/LICENSE" "${COPY_DEST_DIR}/LICENSE-MAGIC-ENUM"
 )
 
-# fontsCopy, CJK fallback fonts loaded at runtime by src/utils/translations.cpp
+# fontsCopy: Inter (interface font) and the CJK fallback fonts, loaded at
+# runtime by src/utils/translations.cpp
 set(CJK_FONT_FILES
+    "${CMAKE_SOURCE_DIR}/third-party/inter/Inter-Regular.ttf"
+    "${CMAKE_SOURCE_DIR}/third-party/inter/Inter-Medium.ttf"
+    "${CMAKE_SOURCE_DIR}/third-party/inter/Inter-SemiBold.ttf"
+    "${CMAKE_SOURCE_DIR}/third-party/inter/Inter-Bold.ttf"
     "${CMAKE_SOURCE_DIR}/third-party/noto-sans-cjk/NotoSansJP-Regular.otf"
     "${CMAKE_SOURCE_DIR}/third-party/noto-sans-cjk/NotoSansSC-Regular.otf"
     "${CMAKE_SOURCE_DIR}/third-party/noto-sans-cjk/NotoSansTC-Regular.otf"
@@ -698,6 +710,8 @@ install(FILES
         "${CMAKE_SOURCE_DIR}/LICENSE"
         "${CMAKE_SOURCE_DIR}/third-party/material-symbols/LICENSE-MATERIAL-SYMBOLS"
         "${CMAKE_SOURCE_DIR}/third-party/noto-sans-cjk/LICENSE-NOTO-SANS-CJK"
+        "${CMAKE_SOURCE_DIR}/third-party/inter/LICENSE-INTER"
+        "${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md"
         DESTINATION ${LICENSE_INSTALL_DIR}
 )
 install(FILES
@@ -856,6 +870,7 @@ if (OVRAS_UI_PREVIEW)
     target_include_directories(ovras_ui_preview PRIVATE
         third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
     target_compile_definitions(ovras_ui_preview PRIVATE
+        OVRAS_SOURCE_DIR=\"${CMAKE_SOURCE_DIR}\"
         APPLICATION_VERSION=\"${PROJECT_VERSION}\"
         APPLICATION_COMMIT=\"${OVRAS_GIT_COMMIT}\")
     target_link_libraries(ovras_ui_preview PRIVATE

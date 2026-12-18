@@ -11,11 +11,16 @@ import ".."
 // SteamVR input options and the keyboard/media utilities.
 TabPage {
     id: controllersTab
-    title: qsTr("Controllers & Input")
-    subtitle: DiagnosticsTabController.controllerCount > 0
-              ? qsTr("%n controller(s), %1 tracker(s) connected", "", DiagnosticsTabController.controllerCount)
-                .arg(DiagnosticsTabController.trackerCount)
-              : qsTr("Controllers, trackers, bindings and input utilities")
+    title: qsTr("Controllers")
+    subtitle: {
+        var c = DiagnosticsTabController.controllerCount
+        var t = DiagnosticsTabController.trackerCount
+        if (c === 0 && t === 0) return qsTr("Controllers, trackers, bindings and input utilities")
+        var cs = c === 1 ? qsTr("1 controller") : qsTr("%1 controllers").arg(c)
+        if (t === 0) return qsTr("%1 connected").arg(cs)
+        var ts = t === 1 ? qsTr("1 tracker") : qsTr("%1 trackers").arg(t)
+        return qsTr("%1 and %2 connected").arg(cs).arg(ts)
+    }
     tabs: [qsTr("Devices"), qsTr("SteamVR input"), qsTr("Utilities")]
 
     function trackingText(dev) {

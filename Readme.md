@@ -313,7 +313,7 @@ The application (`AdvancedSettings.exe`) can be run with the following optional 
 
 `"--reset-steamvr-settings"`: Resets the SteamVR settings we adjust to Steam's Default Values.
 
-`"--safe-mode"`: Starts without applying the automatic chaperone profile and per-game bindings, for troubleshooting. Safe Mode can also be scheduled for the next start from Stability & Diagnostics.
+`"--safe-mode"`: Starts without applying the automatic chaperone profile and per-game bindings, for troubleshooting. Safe Mode can also be scheduled for the next start from Diagnostics > Backups & recovery.
 
 ## INI File Options
 
@@ -708,6 +708,8 @@ Each Language has a .ts file in translations, as well as Action names in the act
 
 This software is released under GPL 3.0, and other third-party Licenses
 
-Icons are [Material Symbols](https://fonts.google.com/icons) by Google, used under the [Apache License 2.0](third-party/material-symbols/LICENSE-MATERIAL-SYMBOLS).
+The V2 interface icons are [Uicons by Flaticon](https://www.flaticon.com/uicons), used under the Flaticon License with attribution. Brand logos come from [Simple Icons](https://simpleicons.org) (CC0 1.0) and remain trademarks of their owners. The interface typeface is [Inter](https://github.com/rsms/inter), used under the [SIL Open Font License 1.1](third-party/inter/LICENSE-INTER). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full list.
+
+Icons of the pages inherited from version 6 are [Material Symbols](https://fonts.google.com/icons) by Google, used under the [Apache License 2.0](third-party/material-symbols/LICENSE-MATERIAL-SYMBOLS).
 
 Japanese and Chinese text uses [Noto Sans CJK](https://github.com/notofonts/noto-cjk) by Google and Adobe, used under the [SIL Open Font License 1.1](third-party/noto-sans-cjk/LICENSE-NOTO-SANS-CJK).

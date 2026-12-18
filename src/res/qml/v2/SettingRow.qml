@@ -10,6 +10,7 @@ Item {
     property string description: ""
     property string details: ""
     property string iconName: ""
+    property color iconColor: Theme.textSecondary
     property bool divider: true
     property bool dimmed: false
     default property alias control: controlHolder.data
@@ -41,15 +42,15 @@ Item {
             Icon {
                 visible: row.iconName.length > 0
                 name: row.iconName
-                size: 22
-                color: Theme.textSecondary
+                size: 18
+                color: row.iconColor
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
                 // Leaves the control its full width, long labels elide instead.
                 Layout.maximumWidth: Math.max(80, layout.width - controlHolder.implicitWidth
-                                              - (row.iconName.length > 0 ? 36 : 0) - 14)
+                                              - (row.iconName.length > 0 ? 32 : 0) - 14)
                 spacing: 2
                 // Plain item: the label keeps its natural width and only
                 // elides when the row is really too narrow.
@@ -60,7 +61,7 @@ Item {
                         id: labelText
                         width: Math.min(implicitWidth, parent.width - (info.visible ? info.width + 6 : 0))
                         text: row.label
-                        color: Theme.text
+                        color: row.enabled ? Theme.text : Theme.textDisabled
                         font.pointSize: Theme.fontBody
                         elide: Text.ElideRight
                     }
@@ -93,7 +94,7 @@ Item {
         Rectangle {
             visible: row.detailsOpen
             Layout.fillWidth: true
-            Layout.leftMargin: row.iconName.length > 0 ? 36 : 0
+            Layout.leftMargin: row.iconName.length > 0 ? 32 : 0
             implicitHeight: detailsText.implicitHeight + 20
             radius: Theme.radiusSmall
             color: Theme.withAlpha(Theme.accent, 0.08)

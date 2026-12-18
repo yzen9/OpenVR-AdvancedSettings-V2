@@ -24,23 +24,24 @@ CheckBox {
     implicitHeight: Math.max(Theme.controlHeight - 8, 32)
 
     indicator: Rectangle {
-        implicitWidth: 52
-        implicitHeight: 30
+        implicitWidth: 46
+        implicitHeight: 26
         x: myToggle.width - width - myToggle.rightPadding
         y: myToggle.height / 2 - height / 2
         radius: implicitHeight / 2
         color: !myToggle.enabled ? Theme.withAlpha(Theme.track, 0.6)
              : myToggle.checked ? myToggle.onColor
              : ((myToggle.activeFocus || myToggle.hovered) ? Theme.controlHover : Theme.track)
-        border.width: (myToggle.activeFocus || myToggle.hovered) && myToggle.checked ? 2 : 0
-        border.color: Theme.withAlpha(Theme.textStrong, 0.35)
+        // Keyboard focus ring; pointer hover only changes the fill.
+        border.width: myToggle.visualFocus ? 2 : 0
+        border.color: Theme.textStrong
         Behavior on color { ColorAnimation { duration: Theme.durationFast } }
 
         Rectangle {
             id: thumb
-            width: 24
-            height: 24
-            radius: 12
+            width: 20
+            height: 20
+            radius: 10
             color: !myToggle.enabled ? Theme.textDisabled
                  : myToggle.checked ? Theme.onAccent : (Theme.isLight ? "white" : Theme.text)
             y: (parent.height - height) / 2

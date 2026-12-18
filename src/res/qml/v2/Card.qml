@@ -2,18 +2,20 @@ import QtQuick
 import QtQuick.Layouts
 import ovras.advsettings
 
-// V2 card: groups related settings under an optional header. The accent
-// indicator marks cards whose feature is currently active.
+// Panel grouping related settings or readings under a short heading.
+// Kept plain on purpose: a surface, a hairline border and the content.
 Item {
     id: card
     property string title: ""
     property string subtitle: ""
+    // Kept for callers; headings carry no icon in the V2 design system.
     property string iconName: ""
+    // Kept for callers; panels don't advertise state with decoration.
     property bool active: false
     property real padding: Theme.cardPadding
     property real contentSpacing: 0
     property color fillColor: Theme.card
-    // Items shown at the right of the header (buttons, pills).
+    // Items shown at the right of the heading (buttons).
     property alias headerTrailing: trailingRow.data
     default property alias content: body.data
 
@@ -21,36 +23,12 @@ Item {
     implicitWidth: 320
     implicitHeight: column.implicitHeight + padding * 2
 
-    // Elevated style: a soft offset layer instead of a blur, free to draw.
     Rectangle {
-        visible: Theme.cardStyle === 0 && Theme.shadow.a > 0
-        anchors.fill: panel
-        anchors.topMargin: 3
-        anchors.bottomMargin: -3
-        radius: panel.radius
-        color: Theme.shadow
-    }
-
-    Rectangle {
-        id: panel
         anchors.fill: parent
         radius: Theme.radius
         color: card.fillColor
-        border.width: Theme.cardStyle === 2 ? 0 : 1
-        border.color: card.active && Theme.indicatorStyle === 1
-                      ? Theme.withAlpha(Theme.accent, 0.55) : Theme.cardBorder
-        Behavior on border.color { ColorAnimation { duration: Theme.durationNormal } }
-    }
-
-    // Accent bar indicator.
-    Rectangle {
-        visible: card.active && Theme.indicatorStyle === 0
-        x: 0
-        y: card.padding
-        width: 3
-        height: Math.min(44, card.height - card.padding * 2)
-        radius: 1.5
-        color: Theme.accent
+        border.width: Theme.cardBorder.a > 0 ? 1 : 0
+        border.color: Theme.cardBorder
     }
 
     ColumnLayout {
@@ -63,26 +41,12 @@ Item {
             id: header
             visible: card.title.length > 0 || trailingRow.children.length > 0
             Layout.fillWidth: true
-            spacing: 14
-
-            Rectangle {
-                visible: card.iconName.length > 0
-                Layout.preferredWidth: 40
-                Layout.preferredHeight: 40
-                Layout.alignment: Qt.AlignTop
-                radius: Theme.radiusSmall
-                color: card.active ? Theme.accentSoft : Theme.withAlpha(Theme.icon, 0.07)
-                Icon {
-                    anchors.centerIn: parent
-                    name: card.iconName
-                    size: 22
-                    color: card.active ? Theme.accent : Theme.textSecondary
-                }
-            }
+            spacing: 12
 
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 2
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 3
                 Text {
                     Layout.fillWidth: true
                     text: card.title

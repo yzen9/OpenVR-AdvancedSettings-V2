@@ -1943,6 +1943,12 @@ QUrl OverlayController::getVRRuntimePathUrl()
     return m_runtimePathUrl;
 }
 
+QUrl OverlayController::thirdPartyNoticesUrl() const
+{
+    return QUrl::fromLocalFile( QCoreApplication::applicationDirPath()
+                                + "/THIRD_PARTY_NOTICES.md" );
+}
+
 bool OverlayController::soundDisabled()
 {
     return m_noSound;

@@ -55,7 +55,7 @@ Rectangle {
                     text: tabPage.title
                     color: Theme.textStrong
                     font.pointSize: Theme.fontHeadline
-                    font.weight: Font.Bold
+                    font.weight: Font.DemiBold
                 }
                 Text {
                     Layout.fillWidth: true
@@ -72,15 +72,29 @@ Rectangle {
             }
         }
 
-        SegmentedControl {
+        // Sub-navigation: text tabs on a hairline.
+        Item {
             visible: tabPage.tabs.length > 1
+            Layout.fillWidth: true
             Layout.leftMargin: Theme.pageMargin
-            Layout.topMargin: 18
-            model: tabPage.tabs
-            currentIndex: tabPage.currentTab
-            onActivated: function(index) { tabPage.currentTab = index }
+            Layout.rightMargin: Theme.pageMargin
+            Layout.topMargin: 14
+            implicitHeight: subTabs.implicitHeight
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: Theme.divider
+            }
+            SegmentedControl {
+                id: subTabs
+                style: "tabs"
+                model: tabPage.tabs
+                currentIndex: tabPage.currentTab
+                onActivated: function(index) { tabPage.currentTab = index }
+            }
         }
-        Item { Layout.preferredHeight: 18 }
+        Item { Layout.preferredHeight: tabPage.tabs.length > 1 ? 20 : 16 }
             }
         }
 

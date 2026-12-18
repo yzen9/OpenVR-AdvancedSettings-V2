@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import ovras.advsettings
+import "hardware.js" as Hardware
 import "../common"
 import ".."
 
@@ -9,7 +10,7 @@ import ".."
 // warning/error log, reports, backups, resets and Safe Mode.
 TabPage {
     id: diag
-    title: qsTr("Stability & Diagnostics")
+    title: qsTr("Diagnostics")
     subtitle: DiagnosticsTabController.steamVRConnected
               ? qsTr("SteamVR %1 · %2").arg(DiagnosticsTabController.runtimeVersion)
                                        .arg(DiagnosticsTabController.graphicsBackend)
@@ -40,8 +41,11 @@ TabPage {
             title: DiagnosticsTabController.healthLevel === 2 ? qsTr("Problems need your attention")
                  : DiagnosticsTabController.healthLevel === 1 ? qsTr("Some settings deserve a look")
                  : qsTr("Everything looks healthy")
-            text: qsTr("Checks run automatically every few seconds. %1 warning(s) and %2 error(s) were logged this session.")
-                  .arg(DiagnosticsTabController.sessionWarnings).arg(DiagnosticsTabController.sessionErrors)
+            text: qsTr("Checks run every few seconds. This session logged %1 and %2.")
+                  .arg(DiagnosticsTabController.sessionWarnings === 1 ? qsTr("1 warning")
+                       : qsTr("%1 warnings").arg(DiagnosticsTabController.sessionWarnings))
+                  .arg(DiagnosticsTabController.sessionErrors === 1 ? qsTr("1 error")
+                       : qsTr("%1 errors").arg(DiagnosticsTabController.sessionErrors))
             MyPushButton {
                 text: qsTr("Check now")
                 iconName: "refresh"
@@ -79,7 +83,7 @@ TabPage {
                     MyPushButton {
                         visible: modelData.action.length > 0
                         text: qsTr("Fix")
-                        kind: "ghost"
+                        kind: "link"
                         iconName: "chevronRight"
                         onClicked: diag.runAction(modelData.action)
                     }
@@ -99,36 +103,25 @@ TabPage {
             title: qsTr("Environment")
             subtitle: qsTr("Included in diagnostic reports")
             iconName: "info"
-            SettingRow {
+            KeyValueRow {
                 divider: false
                 label: qsTr("SteamVR")
-                Text {
-                    text: DiagnosticsTabController.steamVRConnected
-                          ? DiagnosticsTabController.runtimeVersion : qsTr("Not running")
-                    color: Theme.textSecondary
-                    font.pointSize: Theme.fontBody - 1
-                }
+                value: DiagnosticsTabController.steamVRConnected
+                       ? DiagnosticsTabController.runtimeVersion : qsTr("Not running")
             }
-            SettingRow {
+            KeyValueRow {
                 label: qsTr("Graphics backend")
-                Text {
-                    text: DiagnosticsTabController.graphicsBackend.length > 0
-                          ? DiagnosticsTabController.graphicsBackend : "–"
-                    color: Theme.textSecondary
-                    font.pointSize: Theme.fontBody - 1
-                }
+                value: DiagnosticsTabController.graphicsBackend.length > 0
+                       ? DiagnosticsTabController.graphicsBackend : qsTr("Not reported")
             }
-            SettingRow {
+            KeyValueRow {
                 label: qsTr("Application version")
-                Text {
-                    text: OverlayController.getVersionString()
-                    color: Theme.textSecondary
-                    font.pointSize: Theme.fontBody - 1
-                }
+                value: OverlayController.getVersionString().length > 0
+                       ? OverlayController.getVersionString() : qsTr("Not reported")
             }
-            SettingRow {
+            KeyValueRow {
                 label: qsTr("Settings file")
-                description: DiagnosticsTabController.settingsFilePath
+                value: DiagnosticsTabController.settingsFilePath
             }
             SettingRow {
                 label: qsTr("Last report")
@@ -146,31 +139,25 @@ TabPage {
 
     // =============================================================== devices
     ScrollPage {
-        GridLayout {
+        RowLayout {
             Layout.fillWidth: true
-            columns: 4
-            columnSpacing: Theme.spacing
-            rowSpacing: Theme.spacing
-            StatTile {
-                label: qsTr("Headset")
-                iconName: "headset"
-                value: DiagnosticsTabController.hmdConnected ? qsTr("OK") : qsTr("Missing")
-                status: DiagnosticsTabController.hmdConnected ? "ok" : "error"
-            }
-            StatTile {
-                label: qsTr("Controllers")
-                iconName: "controller"
-                value: DiagnosticsTabController.controllerCount
-            }
-            StatTile {
-                label: qsTr("Trackers")
-                iconName: "tracker"
-                value: DiagnosticsTabController.trackerCount
-            }
-            StatTile {
-                label: qsTr("Base stations")
-                iconName: "basestation"
-                value: DiagnosticsTabController.baseStationCount
+            spacing: 0
+            Repeater {
+                model: [
+                    { label: qsTr("Headset"), value: DiagnosticsTabController.hmdConnected ? qsTr("Connected") : qsTr("Not found"),
+                      status: DiagnosticsTabController.hmdConnected ? "" : "error" },
+                    { label: qsTr("Controllers"), value: String(DiagnosticsTabController.controllerCount), status: "" },
+                    { label: qsTr("Trackers"), value: String(DiagnosticsTabController.trackerCount), status: "" },
+                    { label: qsTr("Base stations"), value: String(DiagnosticsTabController.baseStationCount), status: "" }
+                ]
+                delegate: StatTile {
+                    required property var modelData
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    label: modelData.label
+                    value: modelData.value
+                    status: modelData.status
+                }
             }
         }
 
@@ -188,19 +175,20 @@ TabPage {
                             : modelData.type === "tracker" ? "tracker"
                             : modelData.type === "basestation" ? "basestation" : "controller"
                     label: modelData.name
-                    description: (modelData.serial.length > 0 ? modelData.serial + " · " : "")
-                                 + (modelData.connected ? modelData.tracking : qsTr("disconnected"))
+                    description: modelData.serial
+                    iconColor: Hardware.needsAttention(modelData) ? Theme.warning : Theme.icon
                     BatteryIndicator {
                         visible: modelData.battery >= 0
                         level: modelData.battery
                         charging: modelData.charging
                     }
-                    StatusPill {
-                        compact: true
-                        status: !modelData.connected ? "error"
-                              : (modelData.tracking === "ok" || modelData.type === "basestation") ? "ok" : "warn"
-                        text: !modelData.connected ? qsTr("Offline")
-                            : (modelData.tracking === "ok" || modelData.type === "basestation") ? qsTr("OK") : qsTr("Check")
+                    Text {
+                        Layout.preferredWidth: 150
+                        horizontalAlignment: Text.AlignRight
+                        text: Hardware.trackingText(modelData, qsTr)
+                        color: !modelData.connected ? Theme.error
+                             : Hardware.needsAttention(modelData) ? Theme.warning : Theme.textSecondary
+                        font.pointSize: Theme.fontBody - 1
                     }
                 }
             }

@@ -381,7 +381,7 @@ private slots:
         QCOMPARE( ThemeController::parseAccent( " #22D3EE " ),
                   QColor( "#22d3ee" ) );
         QCOMPARE( ThemeController::parseAccent( "not a color" ),
-                  QColor( "#3d9bff" ) );
+                  QColor( "#3b8eea" ) );
         // Transparent accents would make controls invisible.
         QCOMPARE( ThemeController::parseAccent( "#00ff0000" ).alpha(), 255 );
     }

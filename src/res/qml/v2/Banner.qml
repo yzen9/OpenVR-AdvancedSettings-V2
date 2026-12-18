@@ -8,7 +8,7 @@ Rectangle {
     // "info", "ok", "warn", "error", "accent"
     property string tone: "info"
     property string iconName: tone === "ok" ? "success" : tone === "warn" ? "alert"
-                            : tone === "error" ? "error" : tone === "accent" ? "sparkle" : "info"
+                            : tone === "error" ? "error" : "info"
     property string title: ""
     property string text: ""
     default property alias actions: actionRow.data
@@ -21,9 +21,9 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: layout.implicitHeight + 28
     radius: Theme.radius
-    color: Theme.withAlpha(toneColor, Theme.isLight ? 0.09 : 0.11)
+    color: Theme.mix(Theme.card, toneColor, Theme.isLight ? 0.06 : 0.07)
     border.width: 1
-    border.color: Theme.withAlpha(toneColor, 0.35)
+    border.color: Theme.mix(Theme.cardBorder, toneColor, 0.3)
 
     RowLayout {
         id: layout
@@ -38,7 +38,7 @@ Rectangle {
             Layout.alignment: Qt.AlignTop
             name: banner.iconName
             color: banner.toneColor
-            size: 24
+            size: 20
         }
         ColumnLayout {
             Layout.fillWidth: true

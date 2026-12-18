@@ -10,7 +10,7 @@ import ".."
 TabPage {
     id: settingsTab
     title: qsTr("Settings")
-    subtitle: qsTr("Advanced Settings %1").arg(OverlayController.getVersionString())
+    subtitle: qsTr("Language, startup, backups and application behavior")
     tabs: [qsTr("General"), qsTr("Advanced")]
 
     ScrollPage {
@@ -104,9 +104,11 @@ TabPage {
                             text: qsTr("Update available")
                         }
                         Text {
-                            text: OverlayController.getVersionString()
+                            text: OverlayController.getVersionString().length > 0
+                                  ? OverlayController.getVersionString() : qsTr("Development build")
                             color: Theme.textSecondary
                             font.pointSize: Theme.fontBody - 1
+                            font.features: { "tnum": 1 }
                         }
                     }
                     SettingRow {
@@ -130,19 +132,50 @@ TabPage {
                         spacing: 10
                         MyPushButton {
                             text: "Discord"
-                            iconName: "external"
+                            iconName: "brandDiscord"
                             onClicked: Qt.openUrlExternally(root.discordUrl)
                         }
                         MyPushButton {
                             text: "YouTube"
-                            iconName: "external"
+                            iconName: "brandYoutube"
                             onClicked: Qt.openUrlExternally("https://www.youtube.com/@OVRAdvancedSettings")
                         }
                         MyPushButton {
                             text: "GitHub"
-                            iconName: "external"
+                            iconName: "brandGithub"
                             onClicked: Qt.openUrlExternally("https://github.com/OpenVR-Advanced-Settings/OpenVR-AdvancedSettings")
                         }
+                    }
+
+                    // Credits required by the licenses of bundled resources,
+                    // see THIRD_PARTY_NOTICES.md next to the executable.
+                    Text {
+                        Layout.fillWidth: true
+                        Layout.topMargin: 16
+                        text: qsTr("Credits")
+                        color: Theme.textSecondary
+                        font.pointSize: Theme.fontCaption
+                        font.weight: Font.DemiBold
+                    }
+                    KeyValueRow {
+                        divider: false
+                        label: qsTr("Interface icons")
+                        value: "Uicons by Flaticon"
+                    }
+                    KeyValueRow {
+                        label: qsTr("Brand logos")
+                        value: qsTr("Simple Icons, CC0")
+                    }
+                    KeyValueRow {
+                        label: qsTr("Typeface")
+                        value: qsTr("Inter, SIL Open Font License")
+                    }
+                    MyPushButton {
+                        Layout.topMargin: 4
+                        kind: "link"
+                        text: qsTr("Third-party notices")
+                        iconName: "chevronRight"
+                        onClicked: Qt.openUrlExternally(OverlayController.thirdPartyNoticesUrl())
                     }
                 }
 
@@ -160,7 +193,7 @@ TabPage {
                         }
                         MyPushButton {
                             text: qsTr("Keyboard utilities")
-                            kind: "ghost"
+                            kind: "link"
                             iconName: "chevronRight"
                             onClicked: root.showTab("controllers", 2)
                         }
@@ -192,7 +225,7 @@ TabPage {
                     label: qsTr("Backups, restore and reset")
                     MyPushButton {
                         text: qsTr("Open")
-                        kind: "ghost"
+                        kind: "link"
                         iconName: "chevronRight"
                         onClicked: root.showTab("diagnostics", 3)
                     }

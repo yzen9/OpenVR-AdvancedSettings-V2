@@ -11,15 +11,15 @@ Button {
     property color swatch: "transparent"
     hoverEnabled: true
     implicitHeight: Theme.controlHeight - 4
-    leftPadding: 16
-    rightPadding: 16
+    leftPadding: 14
+    rightPadding: 14
     background: Rectangle {
-        radius: height / 2
+        radius: Theme.radiusSmall
         color: chip.selected ? Theme.accentSoft
              : chip.down ? Theme.controlPressed
              : (chip.hovered || chip.activeFocus) ? Theme.controlHover : Theme.control
-        border.width: chip.selected ? 1.5 : 0
-        border.color: Theme.accent
+        border.width: chip.selected || chip.visualFocus ? 1 : 0
+        border.color: chip.visualFocus && !chip.selected ? Theme.textStrong : Theme.accent
         Behavior on color { ColorAnimation { duration: Theme.durationFast } }
     }
     contentItem: RowLayout {
@@ -34,7 +34,7 @@ Button {
         Icon {
             visible: chip.iconName.length > 0
             name: chip.iconName
-            size: 18
+            size: 16
             color: chip.selected ? Theme.accent : Theme.textSecondary
         }
         Text {
