@@ -483,13 +483,40 @@ TabPage {
                     }
                 }
             }
-            Text {
+            // Empty state: an inset area separated from the header.
+            Rectangle {
                 visible: ProfilesTabController.importableFiles.length === 0
                 Layout.fillWidth: true
-                text: qsTr("Put .ovrasprofile.json files received from others in this folder to import them.")
-                color: Theme.textMuted
-                font.pointSize: Theme.fontBody - 1
-                wrapMode: Text.WordWrap
+                Layout.topMargin: 12
+                implicitHeight: emptyImport.implicitHeight + 40
+                radius: Theme.radiusSmall
+                color: "transparent"
+                border.width: 1
+                border.color: Theme.divider
+                ColumnLayout {
+                    id: emptyImport
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: 20
+                    anchors.rightMargin: 20
+                    spacing: 6
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("No profiles to import")
+                        color: Theme.textStrong
+                        font.pointSize: Theme.fontBody
+                        font.weight: Font.Medium
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Put .ovrasprofile.json files received from others in this folder, then select Refresh.")
+                        color: Theme.textSecondary
+                        font.pointSize: Theme.fontBody - 1
+                        lineHeight: 1.2
+                        wrapMode: Text.WordWrap
+                    }
+                }
             }
         }
     }
