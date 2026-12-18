@@ -6,11 +6,11 @@ import ovras.advsettings 1.0
 import ".."
 
 // Insert inside a RowLayout to separate settings sharing a row.
-// Drawn in the page background color so it reads as a gap between settings.
+// Thin theme divider between settings sharing a row.
 Rectangle {
-    color: "#1d2026"
-    width: 2
-    Layout.preferredWidth: 2
+    color: Theme.divider
+    width: 1
+    Layout.preferredWidth: 1
     Layout.fillHeight: true
     // Extend through the row's 4px gaps so it meets the LineSeparators.
     Layout.topMargin: -4

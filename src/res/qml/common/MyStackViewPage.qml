@@ -8,7 +8,12 @@ import "." // QTBUG-34418, singletons require explicit import to load qmldir fil
 import ".."
 
 Rectangle {
-    color: "#1d2026"
+    id: stackViewPage
+    color: embedded ? "transparent" : Theme.background
+
+    // Embedded pages live inside a V2 tab: the tab draws the title, so the
+    // page only shows its content (and the back button when pushed).
+    property bool embedded: false
 
     // Template type so it accepts the StackView of any style (mainwidget uses Material).
     property T.StackView stackView
@@ -19,6 +24,7 @@ Rectangle {
     property bool headerShowBackButton: stackView ? stackView.depth > 1 : false
 
     property Item header: ColumnLayout {
+        visible: !stackViewPage.embedded || headerShowBackButton
         RowLayout {
             spacing: 12
             Button {
@@ -35,8 +41,8 @@ Rectangle {
                     anchors.fill: parent
                 }
                  background: Rectangle {
-                     opacity: parent.down ? 1.0 : ((parent.activeFocus || parent.hovered) ? 0.5 : 0.0)
-                     color: "#4b5361"
+                     opacity: parent.down ? 1.0 : ((parent.activeFocus || parent.hovered) ? 0.7 : 0.0)
+                     color: Theme.controlHover
                      radius: 20
                      anchors.fill: parent
                  }
@@ -55,9 +61,9 @@ Rectangle {
             MyText {
                 id: headerTitle
                 text: headerText
-                font.pointSize: 24
+                font.pointSize: Theme.fontHeadline
                 font.bold: true
-                color: "#ffffff"
+                color: Theme.textStrong
             }
         }
     }
@@ -87,23 +93,23 @@ Rectangle {
         contentHeight: Math.max(height, content.implicitHeight)
         interactive: contentHeight > height
         boundsBehavior: Flickable.StopAtBounds
-        leftMargin: 28
-        rightMargin: 28
+        leftMargin: stackViewPage.embedded ? Theme.pageMargin : 28
+        rightMargin: stackViewPage.embedded ? Theme.pageMargin : 28
 
         ScrollBar.vertical: ScrollBar {
             policy: contentFlickable.interactive ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
             contentItem: Rectangle {
                 implicitWidth: 6
                 radius: 3
-                color: parent.pressed ? "#8b929a" : "#4b5361"
+                color: parent.pressed ? Theme.textMuted : Theme.withAlpha(Theme.textMuted, 0.45)
             }
         }
     }
 
     Component.onCompleted: {
         header.parent = mainLayout
-        header.Layout.leftMargin = 28
-        header.Layout.topMargin = 22
+        header.Layout.leftMargin = embedded ? Theme.pageMargin : 28
+        header.Layout.topMargin = embedded ? 0 : 22
         header.Layout.rightMargin = 28
         contentFlickable.parent = mainLayout
         content.parent = contentFlickable.contentItem

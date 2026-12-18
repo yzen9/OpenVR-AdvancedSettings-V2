@@ -41,10 +41,10 @@ MyComboBox {
             horizontalAlignment: Text.AlignLeft
             verticalAlignment: Text.AlignVCenter
             text: parent.text
-            color: parent.enabled ? "#dcdedf" : "#5d636b"
+            color: parent.enabled ? Theme.text : Theme.textDisabled
         }
         background: Rectangle {
-            color: parent.pressed ? "#1a9fff" : (parent.hovered ? "#4b5361" : "#2a2e36")
+            color: parent.pressed ? Theme.accent : (parent.hovered ? Theme.controlHover : Theme.card)
         }
     }
 }

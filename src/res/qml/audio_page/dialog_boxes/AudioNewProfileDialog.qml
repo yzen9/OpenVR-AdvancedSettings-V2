@@ -22,7 +22,7 @@ MyDialogOkCancelPopup {
             MyTextField {
                 id: audioNewProfileName
                 keyBoardUID: 590
-                color: "#ffffff"
+                color: Theme.textStrong
                 text: ""
                 Layout.fillWidth: true
                 font.pointSize: 16

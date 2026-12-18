@@ -67,6 +67,8 @@ class OverlayController : public QObject
 {
     Q_OBJECT
     Q_PROPERTY( bool m_desktopMode READ isDesktopMode )
+    Q_PROPERTY( bool desktopMode READ isDesktopMode CONSTANT )
+    Q_PROPERTY( bool safeMode READ isSafeMode CONSTANT )
     Q_PROPERTY(
         bool crashRecoveryDisabled READ crashRecoveryDisabled WRITE
             setCrashRecoveryDisabled NOTIFY crashRecoveryDisabledChanged )
@@ -225,6 +227,9 @@ public:
     Q_INVOKABLE void exitApp();
     // Opens the folder with the log and crash dumps on the desktop.
     Q_INVOKABLE void openLogFolder();
+    // Short vibration on one controller (0 left, 1 right) through the
+    // haptics action of the action manifest. Returns false without runtime.
+    Q_INVOKABLE bool testHaptics( int hand );
     Q_INVOKABLE void setAutoChapProfileName( int index );
 
     bool isDashboardVisible()

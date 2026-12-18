@@ -54,26 +54,25 @@ class PerformanceTabController : public QObject
     Q_PROPERTY( double compositorFps READ compositorFps NOTIFY statsUpdated )
     Q_PROPERTY( double appCpuMs READ appCpuMs NOTIFY statsUpdated )
     Q_PROPERTY( double appGpuMs READ appGpuMs NOTIFY statsUpdated )
-    Q_PROPERTY( double compositorCpuMs READ compositorCpuMs NOTIFY
-                    statsUpdated )
-    Q_PROPERTY( double compositorGpuMs READ compositorGpuMs NOTIFY
-                    statsUpdated )
+    Q_PROPERTY(
+        double compositorCpuMs READ compositorCpuMs NOTIFY statsUpdated )
+    Q_PROPERTY(
+        double compositorGpuMs READ compositorGpuMs NOTIFY statsUpdated )
     Q_PROPERTY( double frameBudgetMs READ frameBudgetMs NOTIFY statsUpdated )
-    Q_PROPERTY( double reprojectionRatio READ reprojectionRatio NOTIFY
-                    statsUpdated )
-    Q_PROPERTY( int droppedFramesRecent READ droppedFramesRecent NOTIFY
-                    statsUpdated )
-    Q_PROPERTY( int droppedFramesSession READ droppedFramesSession NOTIFY
-                    statsUpdated )
+    Q_PROPERTY(
+        double reprojectionRatio READ reprojectionRatio NOTIFY statsUpdated )
+    Q_PROPERTY(
+        int droppedFramesRecent READ droppedFramesRecent NOTIFY statsUpdated )
+    Q_PROPERTY(
+        int droppedFramesSession READ droppedFramesSession NOTIFY statsUpdated )
     Q_PROPERTY( int reprojectedFramesSession READ reprojectedFramesSession
                     NOTIFY statsUpdated )
     Q_PROPERTY( QVariantList gpuHistory READ gpuHistory NOTIFY statsUpdated )
     Q_PROPERTY( QVariantList cpuHistory READ cpuHistory NOTIFY statsUpdated )
-    Q_PROPERTY( QString sceneApplication READ sceneApplication NOTIFY
-                    statsUpdated )
+    Q_PROPERTY(
+        QString sceneApplication READ sceneApplication NOTIFY statsUpdated )
     // 0 = idle, 1 = good, 2 = tight, 3 = over budget
-    Q_PROPERTY( int performanceState READ performanceState NOTIFY
-                    statsUpdated )
+    Q_PROPERTY( int performanceState READ performanceState NOTIFY statsUpdated )
 
     // Display / HMD
     Q_PROPERTY( double refreshRate READ refreshRate NOTIFY displayChanged )
@@ -86,8 +85,8 @@ class PerformanceTabController : public QObject
     Q_PROPERTY( int renderWidth READ renderWidth NOTIFY displayChanged )
     Q_PROPERTY( int renderHeight READ renderHeight NOTIFY displayChanged )
     Q_PROPERTY( QString hmdModel READ hmdModel NOTIFY displayChanged )
-    Q_PROPERTY( QString hmdManufacturer READ hmdManufacturer NOTIFY
-                    displayChanged )
+    Q_PROPERTY(
+        QString hmdManufacturer READ hmdManufacturer NOTIFY displayChanged )
     Q_PROPERTY( bool motionSmoothingSupported READ motionSmoothingSupported
                     NOTIFY displayChanged )
     Q_PROPERTY( bool motionSmoothingActive READ motionSmoothingActive NOTIFY
@@ -96,10 +95,9 @@ class PerformanceTabController : public QObject
 
     // Presets and advice
     Q_PROPERTY( QString activePreset READ activePreset NOTIFY presetChanged )
-    Q_PROPERTY( QString recommendation READ recommendation NOTIFY
-                    statsUpdated )
-    Q_PROPERTY( QString recommendedPreset READ recommendedPreset NOTIFY
-                    statsUpdated )
+    Q_PROPERTY( QString recommendation READ recommendation NOTIFY statsUpdated )
+    Q_PROPERTY(
+        QString recommendedPreset READ recommendedPreset NOTIFY statsUpdated )
 
 public:
     static constexpr double k_minSuperSampling = 0.2;

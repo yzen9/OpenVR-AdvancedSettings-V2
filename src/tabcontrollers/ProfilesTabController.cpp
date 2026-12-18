@@ -25,264 +25,10 @@ namespace
 {
     constexpr auto k_storageFile = "global_profiles.json";
     constexpr auto k_exchangeSuffix = ".ovrasprofile.json";
-    constexpr int k_formatVersion = 1;
-    constexpr int k_maxNameLength = 48;
-    constexpr int k_maxDescriptionLength = 160;
-
-    const QStringList k_categories{ "gaming", "simulation", "social",
-                                    "general", "custom" };
-    const QStringList k_linkSections{ "links" };
-
-    QString cleanText( const QString& s, int maxLen )
-    {
-        QString out = s.simplified();
-        out.remove( QRegularExpression( "[\\x00-\\x1f]" ) );
-        return out.left( maxLen );
-    }
 } // namespace
 
-const std::vector<ProfileField>& profileFields()
-{
-    static const std::vector<ProfileField> fields{
-        // Rendering, SteamVR settings
-        { "performance", "supersampleOverride", "video",
-          "allowSupersampleOverride", 'b', 0, 1 },
-        { "performance", "superSampling", "video", "superSampling", 'd', 0.2,
-          5.0 },
-        { "performance", "motionSmoothing", "video", "motionSmoothing", 'b', 0,
-          1 },
-        { "performance", "supersampleFiltering", "video",
-          "allowSupersampleFiltering", 'b', 0, 1 },
-        // Appearance
-        { "interface", "themeMode", "theme", "themeMode", 'i', 0, 2 },
-        { "interface", "accentColor", "theme", "accentColorName", 's', 0, 0 },
-        { "interface", "density", "theme", "density", 'i', 0, 2 },
-        { "interface", "textScale", "theme", "textScale", 'd', 0.85, 1.4 },
-        { "interface", "overlayWidth", "theme", "overlayWidth", 'd', 1.5, 4.0 },
-        { "interface", "overlayAlpha", "theme", "overlayAlpha", 'd', 0.5, 1.0 },
-        // Chaperone
-        { "chaperone", "boundsVisibility", "chaperone", "boundsVisibility", 'd',
-          0.3, 1.0 },
-        { "chaperone", "fadeDistance", "chaperone", "fadeDistance", 'd', 0.0,
-          2.0 },
-        { "chaperone", "centerMarker", "chaperone", "centerMarker", 'b', 0, 1 },
-        { "chaperone", "forceBounds", "chaperone", "forceBounds", 'b', 0, 1 },
-        // Locomotion
-        { "playspace", "snapTurnAngle", "moveCenter", "snapTurnAngle", 'i', 100,
-          18000 },
-        { "playspace", "smoothTurnRate", "moveCenter", "smoothTurnRate", 'i', 5,
-          500 },
-        { "playspace", "dragComfortFactor", "moveCenter", "dragComfortFactor",
-          'i', 0, 10 },
-        { "playspace", "turnComfortFactor", "moveCenter", "turnComfortFactor",
-          'i', 0, 10 },
-        { "playspace", "frictionPercent", "moveCenter", "frictionPercent", 'i',
-          0, 100 },
-        { "playspace", "gravityStrength", "moveCenter", "gravityStrength", 'd',
-          0.0, 30.0 },
-    };
-    return fields;
-}
-
-QVariant sanitizeProfileValue( const ProfileField& field, const QVariant& value )
-{
-    switch ( field.type )
-    {
-    case 'b':
-        if ( value.typeId() == QMetaType::Bool
-             || value.canConvert<bool>() )
-        {
-            return value.toBool();
-        }
-        return {};
-    case 'i':
-    {
-        bool ok = false;
-        const double d = value.toDouble( &ok );
-        if ( !ok || !std::isfinite( d ) )
-        {
-            return {};
-        }
-        return static_cast<int>(
-            std::lround( std::clamp( d, field.min, field.max ) ) );
-    }
-    case 'd':
-    {
-        bool ok = false;
-        const double d = value.toDouble( &ok );
-        if ( !ok || !std::isfinite( d ) )
-        {
-            return {};
-        }
-        return std::clamp( d, field.min, field.max );
-    }
-    case 's':
-    {
-        const auto s = value.toString().trimmed();
-        // Only colour strings are stored as text today.
-        if ( !QColor::isValidColorName( s ) )
-        {
-            return {};
-        }
-        return QColor( s ).name();
-    }
-    default:
-        return {};
-    }
-}
-
-QJsonObject sanitizeProfile( const QJsonObject& profile )
-{
-    QJsonObject out;
-    out["id"] = cleanText( profile.value( "id" ).toString(), 64 );
-    out["name"] = cleanText( profile.value( "name" ).toString(), k_maxNameLength );
-    out["description"] = cleanText( profile.value( "description" ).toString(),
-                                    k_maxDescriptionLength );
-    const auto category = profile.value( "category" ).toString();
-    out["category"] = k_categories.contains( category ) ? category
-                                                        : QStringLiteral( "custom" );
-    out["builtin"] = profile.value( "builtin" ).toBool( false );
-    out["version"] = k_formatVersion;
-    if ( profile.contains( "modified" ) )
-    {
-        out["modified"] = profile.value( "modified" ).toString().left( 32 );
-    }
-
-    const auto inSettings = profile.value( "settings" ).toObject();
-    QJsonObject settingsOut;
-    for ( const auto& f : profileFields() )
-    {
-        const auto section = inSettings.value( f.section ).toObject();
-        if ( !section.contains( f.key ) )
-        {
-            continue;
-        }
-        const auto v = sanitizeProfileValue( f, section.value( f.key ).toVariant() );
-        if ( !v.isValid() )
-        {
-            continue;
-        }
-        auto sectionOut = settingsOut.value( f.section ).toObject();
-        sectionOut[f.key] = QJsonValue::fromVariant( v );
-        settingsOut[f.section] = sectionOut;
-    }
-    // Refresh rate: a number in Hz or "max". Only applied when the headset
-    // offers it.
-    const auto display = inSettings.value( "display" ).toObject();
-    if ( display.contains( "refreshRate" ) )
-    {
-        const auto rr = display.value( "refreshRate" );
-        if ( rr.isString() && rr.toString() == QLatin1String( "max" ) )
-        {
-            settingsOut["display"] = QJsonObject{ { "refreshRate", "max" } };
-        }
-        else if ( rr.isDouble() && rr.toDouble() >= 20.0
-                  && rr.toDouble() <= 500.0 )
-        {
-            settingsOut["display"]
-                = QJsonObject{ { "refreshRate", rr.toDouble() } };
-        }
-    }
-    // Links to the existing per-tab profiles, by name.
-    const auto links = inSettings.value( "links" ).toObject();
-    QJsonObject linksOut;
-    for ( const auto* key : { "videoProfile", "chaperoneProfile", "audioProfile" } )
-    {
-        const auto name = cleanText( links.value( key ).toString(), 64 );
-        if ( !name.isEmpty() )
-        {
-            linksOut[key] = name;
-        }
-    }
-    if ( !linksOut.isEmpty() )
-    {
-        settingsOut["links"] = linksOut;
-    }
-    out["settings"] = settingsOut;
-    return out;
-}
-
-QJsonArray ProfilesTabController::builtinProfiles()
-{
-    auto make = []( const char* id,
-                    const QString& name,
-                    const QString& description,
-                    const char* category,
-                    const QJsonObject& settingsObj )
-    {
-        return QJsonObject{ { "id", id },
-                            { "name", name },
-                            { "description", description },
-                            { "category", category },
-                            { "builtin", true },
-                            { "settings", settingsObj } };
-    };
-    QJsonArray a;
-    a.append( make(
-        "builtin-gaming",
-        tr( "Gaming" ),
-        tr( "Highest refresh rate the headset offers, native resolution and "
-            "motion smoothing as a safety net." ),
-        "gaming",
-        QJsonObject{
-            { "performance",
-              QJsonObject{ { "supersampleOverride", true },
-                           { "superSampling", 1.0 },
-                           { "motionSmoothing", true },
-                           { "supersampleFiltering", true } } },
-            { "display", QJsonObject{ { "refreshRate", "max" } } },
-            { "chaperone",
-              QJsonObject{ { "fadeDistance", 0.7 }, { "forceBounds", false } } },
-        } ) );
-    a.append( make(
-        "builtin-simulation",
-        tr( "Simulation" ),
-        tr( "Sharper cockpit instruments with a higher render resolution, "
-            "motion smoothing on, discreet chaperone for seated play." ),
-        "simulation",
-        QJsonObject{
-            { "performance",
-              QJsonObject{ { "supersampleOverride", true },
-                           { "superSampling", 1.3 },
-                           { "motionSmoothing", true },
-                           { "supersampleFiltering", true } } },
-            { "chaperone",
-              QJsonObject{ { "fadeDistance", 0.3 },
-                           { "boundsVisibility", 0.4 },
-                           { "forceBounds", false } } },
-        } ) );
-    a.append( make(
-        "builtin-social",
-        tr( "VRChat & social" ),
-        tr( "Native resolution for crowded worlds, motion smoothing on, "
-            "comfortable smooth turning for long sessions." ),
-        "social",
-        QJsonObject{
-            { "performance",
-              QJsonObject{ { "supersampleOverride", true },
-                           { "superSampling", 1.0 },
-                           { "motionSmoothing", true },
-                           { "supersampleFiltering", true } } },
-            { "chaperone", QJsonObject{ { "fadeDistance", 0.5 } } },
-            { "playspace", QJsonObject{ { "smoothTurnRate", 100 } } },
-        } ) );
-    a.append( make(
-        "builtin-general",
-        tr( "General use" ),
-        tr( "Lets SteamVR pick the render resolution for your GPU, with "
-            "motion smoothing on. A safe default for everything." ),
-        "general",
-        QJsonObject{
-            { "performance",
-              QJsonObject{ { "supersampleOverride", false },
-                           { "motionSmoothing", true },
-                           { "supersampleFiltering", true } } },
-            { "chaperone", QJsonObject{ { "fadeDistance", 0.7 } } },
-        } ) );
-    return a;
-}
-
-void ProfilesTabController::initStage2( OverlayController* parent, bool safeMode )
+void ProfilesTabController::initStage2( OverlayController* parent,
+                                        bool safeMode )
 {
     m_parent = parent;
     load();
@@ -345,7 +91,7 @@ bool ProfilesTabController::save()
         emit notify( tr( "Profiles could not be saved." ), 3 );
         return false;
     }
-    const QJsonObject root{ { "version", k_formatVersion },
+    const QJsonObject root{ { "version", profile_rules::k_formatVersion },
                             { "profiles", m_userProfiles } };
     f.write( QJsonDocument( root ).toJson( QJsonDocument::Indented ) );
     if ( !f.commit() )
@@ -390,7 +136,8 @@ QVariantList ProfilesTabController::sections() const
         QVariantMap{ { "id", "interface" }, { "name", tr( "Appearance" ) } },
         QVariantMap{ { "id", "chaperone" }, { "name", tr( "Chaperone" ) } },
         QVariantMap{ { "id", "playspace" }, { "name", tr( "Locomotion" ) } },
-        QVariantMap{ { "id", "links" }, { "name", tr( "Linked tab profiles" ) } },
+        QVariantMap{ { "id", "links" },
+                     { "name", tr( "Linked tab profiles" ) } },
     };
 }
 
@@ -422,7 +169,8 @@ QJsonObject
          && m_parent->m_performanceTabController.refreshRateSelectable() )
     {
         settingsObj["display"] = QJsonObject{
-            { "refreshRate", m_parent->m_performanceTabController.refreshRate() }
+            { "refreshRate",
+              m_parent->m_performanceTabController.refreshRate() }
         };
     }
     return settingsObj;
@@ -444,8 +192,8 @@ QVariantList ProfilesTabController::profiles() const
 
 QString ProfilesTabController::activeProfileId() const
 {
-    return QString::fromStdString(
-        settings::getSetting( settings::StringSetting::PROFILES_activeProfile ) );
+    return QString::fromStdString( settings::getSetting(
+        settings::StringSetting::PROFILES_activeProfile ) );
 }
 
 int ProfilesTabController::findIndex( const QString& id ) const
@@ -472,7 +220,7 @@ QString ProfilesTabController::createProfile( QString name,
                                               QString category,
                                               QStringList sections )
 {
-    name = cleanText( name, k_maxNameLength );
+    name = cleanProfileText( name, profile_rules::k_maxNameLength );
     if ( name.isEmpty() )
     {
         emit notify( tr( "Give the profile a name." ), 2 );
@@ -546,7 +294,7 @@ bool ProfilesTabController::renameProfile( QString id,
                                            QString description )
 {
     const int i = findIndex( id );
-    name = cleanText( name, k_maxNameLength );
+    name = cleanProfileText( name, profile_rules::k_maxNameLength );
     if ( i < 0 || name.isEmpty() )
     {
         return false;
@@ -554,7 +302,8 @@ bool ProfilesTabController::renameProfile( QString id,
     auto p = m_userProfiles[i].toObject();
     const auto old = p;
     p["name"] = name;
-    p["description"] = cleanText( description, k_maxDescriptionLength );
+    p["description"] = cleanProfileText(
+        description, profile_rules::k_maxDescriptionLength );
     p["modified"] = QDateTime::currentDateTime().toString( Qt::ISODate );
     m_userProfiles[i] = p;
     if ( !save() )
@@ -586,8 +335,9 @@ QString ProfilesTabController::duplicateProfile( QString id )
         return {};
     }
     source["id"] = uniqueId( id );
-    source["name"] = cleanText( tr( "%1 (copy)" ).arg( source["name"].toString() ),
-                                k_maxNameLength );
+    source["name"]
+        = cleanProfileText( tr( "%1 (copy)" ).arg( source["name"].toString() ),
+                            profile_rules::k_maxNameLength );
     source["builtin"] = false;
     source["modified"] = QDateTime::currentDateTime().toString( Qt::ISODate );
     m_userProfiles.append( sanitizeProfile( source ) );
@@ -653,7 +403,7 @@ bool ProfilesTabController::setProfileLink( QString id,
     const auto old = p;
     auto s = p["settings"].toObject();
     auto links = s["links"].toObject();
-    name = cleanText( name, 64 );
+    name = cleanProfileText( name, 64 );
     if ( name.isEmpty() )
     {
         links.remove( key );
@@ -762,7 +512,8 @@ int ProfilesTabController::applyProfile( QString id )
     }
 
     const auto links = settingsObj.value( "links" ).toObject();
-    auto applyLinked = [&]( const QString& key, auto countFn, auto nameFn, auto applyFn )
+    auto applyLinked
+        = [&]( const QString& key, auto countFn, auto nameFn, auto applyFn )
     {
         const auto wanted = links.value( key ).toString();
         if ( wanted.isEmpty() )
@@ -817,8 +568,8 @@ int ProfilesTabController::applyProfile( QString id )
     }
     else
     {
-        emit notify(
-            tr( "\"%1\" applied" ).arg( profile["name"].toString() ), 1 );
+        emit notify( tr( "\"%1\" applied" ).arg( profile["name"].toString() ),
+                     1 );
     }
     return applied;
 }
@@ -845,7 +596,8 @@ QString ProfilesTabController::exportProfile( QString id )
     }
     QString base = p["name"].toString();
     base.replace( QRegularExpression( "[^A-Za-z0-9 _-]" ), "_" );
-    const auto path = exchangeFolder() + "/" + base.trimmed() + k_exchangeSuffix;
+    const auto path
+        = exchangeFolder() + "/" + base.trimmed() + k_exchangeSuffix;
     QSaveFile f( path );
     if ( !f.open( QIODevice::WriteOnly ) )
     {
@@ -859,7 +611,8 @@ QString ProfilesTabController::exportProfile( QString id )
         return {};
     }
     refreshImportableFiles();
-    emit notify( tr( "Exported to Documents/OVR Advanced Settings/Profiles" ), 1 );
+    emit notify( tr( "Exported to Documents/OVR Advanced Settings/Profiles" ),
+                 1 );
     return path;
 }
 
@@ -873,8 +626,9 @@ void ProfilesTabController::refreshImportableFiles()
     {
         list << QVariantMap{
             { "fileName", e.fileName() },
-            { "name", e.fileName().chopped(
-                          static_cast<int>( strlen( k_exchangeSuffix ) ) ) },
+            { "name",
+              e.fileName().chopped(
+                  static_cast<int>( strlen( k_exchangeSuffix ) ) ) },
             { "date", e.lastModified().toString( "yyyy-MM-dd HH:mm" ) },
         };
     }
@@ -885,7 +639,8 @@ void ProfilesTabController::refreshImportableFiles()
 bool ProfilesTabController::importProfile( QString fileName )
 {
     if ( fileName.contains( '/' ) || fileName.contains( '\\' )
-         || fileName.contains( ".." ) || !fileName.endsWith( k_exchangeSuffix ) )
+         || fileName.contains( ".." )
+         || !fileName.endsWith( k_exchangeSuffix ) )
     {
         return false;
     }

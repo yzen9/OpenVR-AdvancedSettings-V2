@@ -7,13 +7,13 @@ import ".."
 
 // Insert inside a ColumnLayout containing this and a RowLayout
 // to neatly separate header and buttons.
-// Drawn in the page background color so it reads as a gap between setting rows.
+// Thin theme divider between setting rows.
 Rectangle {
-    color: "#1d2026"
-    height: 2
+    color: Theme.divider
+    height: 1
     Layout.fillWidth: true
-    Layout.leftMargin: -16
-    Layout.rightMargin: -16
+    Layout.leftMargin: 0
+    Layout.rightMargin: 0
     Layout.bottomMargin: 4
     Layout.topMargin: 4
 }

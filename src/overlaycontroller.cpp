@@ -432,6 +432,36 @@ void OverlayController::openLogFolder()
     }
 }
 
+bool OverlayController::testHaptics( int hand )
+{
+    if ( m_desktopMode && !vr::VRSystem() )
+    {
+        return false;
+    }
+    if ( !vr::VRInput() )
+    {
+        return false;
+    }
+    const bool left = hand == 0;
+    const auto action = left ? m_actions.leftHapticActionHandle()
+                             : m_actions.rightHapticActionHandle();
+    const auto source
+        = left ? m_actions.leftInputHandle() : m_actions.rightInputHandle();
+    if ( action == vr::k_ulInvalidActionHandle )
+    {
+        return false;
+    }
+    const auto err = vr::VRInput()->TriggerHapticVibrationAction(
+        action, 0.0f, 0.25f, 160.0f, 0.6f, source );
+    if ( err != vr::VRInputError_None )
+    {
+        qWarning() << "Haptic test failed with input error"
+                   << static_cast<int>( err );
+        return false;
+    }
+    return true;
+}
+
 void OverlayController::exitApp()
 {
     // save to settings that shutdown was safe

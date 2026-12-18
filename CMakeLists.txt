@@ -64,6 +64,7 @@ set(SRCS
     src/tabcontrollers/PerformanceTabController.cpp
     src/tabcontrollers/DiagnosticsTabController.cpp
     src/tabcontrollers/ProfilesTabController.cpp
+    src/tabcontrollers/V2Logic.cpp
     src/utils/ChaperoneUtils.cpp
     src/utils/crash_handler.cpp
     src/utils/FrameRateUtils.cpp
@@ -213,6 +214,33 @@ set(QML_FILERC
     src/res/qml/video_page/dialogboxes/VideoMessageDialog.qml
     src/res/qml/video_page/dialogboxes/VideoDeleteProfileDialog.qml
     src/res/qml/StatisticsPage.qml
+    src/res/qml/v2/AudioTab.qml
+    src/res/qml/v2/Banner.qml
+    src/res/qml/v2/BatteryIndicator.qml
+    src/res/qml/v2/Card.qml
+    src/res/qml/v2/Chip.qml
+    src/res/qml/v2/ConfirmPopup.qml
+    src/res/qml/v2/ControllersTab.qml
+    src/res/qml/v2/DashboardTab.qml
+    src/res/qml/v2/DiagnosticsTab.qml
+    src/res/qml/v2/Icon.qml
+    src/res/qml/v2/InfoButton.qml
+    src/res/qml/v2/PerformanceTab.qml
+    src/res/qml/v2/PlayspaceTab.qml
+    src/res/qml/v2/ProfilesTab.qml
+    src/res/qml/v2/ScrollPage.qml
+    src/res/qml/v2/SegmentedControl.qml
+    src/res/qml/v2/SettingRow.qml
+    src/res/qml/v2/SettingsTab.qml
+    src/res/qml/v2/SliderRow.qml
+    src/res/qml/v2/Sparkline.qml
+    src/res/qml/v2/StatTile.qml
+    src/res/qml/v2/StatusPill.qml
+    src/res/qml/v2/TabPage.qml
+    src/res/qml/v2/ToastHost.qml
+    src/res/qml/v2/Toggle.qml
+    src/res/qml/v2/VisualsTab.qml
+    src/res/qml/v2/icons.js
 )
 
 set(ResourcesRC
@@ -809,4 +837,54 @@ if (WIN32)
     #        --qmldir "${CMAKE_SOURCE_DIR}/src/res/qml"
     #        "${COPY_DEST_DIR}/AdvancedSettings.exe"
     #)
+endif ()
+
+# Development tool: renders the QML UI without SteamVR (see tools/ui_preview).
+option(OVRAS_UI_PREVIEW "Build the QML preview tool (development only)" OFF)
+if (OVRAS_UI_PREVIEW)
+    qt_add_executable(ovras_ui_preview
+        tools/ui_preview/main.cpp
+        src/tabcontrollers/ThemeController.cpp
+        src/settings/settings.cpp
+        src/settings/settings_maintenance.cpp
+    )
+    qt_add_resources(ovras_ui_preview "preview_images"
+        PREFIX "/qt/qml/AdvancedSettings"
+        BASE "src/res"
+        FILES ${ResourcesRC}
+    )
+    target_include_directories(ovras_ui_preview PRIVATE
+        third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
+    target_compile_definitions(ovras_ui_preview PRIVATE
+        APPLICATION_VERSION=\"${PROJECT_VERSION}\"
+        APPLICATION_COMMIT=\"${OVRAS_GIT_COMMIT}\")
+    target_link_libraries(ovras_ui_preview PRIVATE
+        Qt::Gui Qt::GuiPrivate Qt::Qml Qt::Quick Qt::QuickControls2 Qt::Widgets
+        Qt::Multimedia Qt::Svg openvr_api)
+endif ()
+
+
+# Unit tests for the V2 logic (no SteamVR needed): ctest after building.
+option(OVRAS_BUILD_TESTS "Build the unit tests" OFF)
+if (OVRAS_BUILD_TESTS)
+    enable_testing()
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    qt_add_executable(tst_v2logic
+        test/v2/tst_v2logic.cpp
+        src/tabcontrollers/V2Logic.cpp
+        src/tabcontrollers/ThemeController.cpp
+        src/settings/settings.cpp
+        src/settings/settings_maintenance.cpp
+    )
+    target_include_directories(tst_v2logic PRIVATE
+        third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
+    target_compile_definitions(tst_v2logic PRIVATE
+        APPLICATION_VERSION=\"${PROJECT_VERSION}\"
+        APPLICATION_COMMIT=\"${OVRAS_GIT_COMMIT}\")
+    target_link_libraries(tst_v2logic PRIVATE
+        Qt::Core Qt::Gui Qt::GuiPrivate Qt::Qml Qt::Quick Qt::Widgets
+        Qt::Multimedia Qt::Test openvr_api)
+    add_test(NAME tst_v2logic COMMAND tst_v2logic)
+    set_tests_properties(tst_v2logic PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif ()

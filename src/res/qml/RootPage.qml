@@ -112,7 +112,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("Tracking Universe")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryPlaySpaceModeText
@@ -131,7 +131,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("HMD Rotations")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryHmdRotationsText
@@ -153,7 +153,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("Dropped Frames")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryDroppedFramesText
@@ -169,7 +169,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("Reprojected Frames")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryReprojectedFramesText
@@ -191,7 +191,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("Timed Out")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryTimedOutText
@@ -207,7 +207,7 @@ MyStackViewPage {
                         Layout.preferredWidth: 1
                         MyText {
                             text: qsTr("Reprojection Ratio")
-                            color: "#8b929a"
+                            color: Theme.textMuted
                         }
                         MyText {
                             id: summaryTotalRatioText
@@ -300,7 +300,7 @@ MyStackViewPage {
                     id: summaryVersionCheckText
                     anchors.verticalCenter: parent.verticalCenter
                     text: ""
-                    color: "#ffffff"
+                    color: Theme.textStrong
                     font.pointSize: 15
                     minimumPointSize: 10
                     fontSizeMode: Text.Fit
@@ -318,7 +318,7 @@ MyStackViewPage {
                 id: summaryVersionText
                 text: "v0.0.0"
                 font.pointSize: 13
-                color: "#8b929a"
+                color: Theme.textMuted
                 horizontalAlignment: Text.AlignRight
             }
         }
@@ -332,7 +332,7 @@ MyStackViewPage {
        summaryVersionCheckText.text = OverlayController.versionCheckText
        if (OverlayController.newVersionDetected)
        {
-           summaryVersionCheckTextRect.color = "#c4372d"
+           summaryVersionCheckTextRect.color = Theme.danger
        } else {
            summaryVersionCheckTextRect.color = "transparent"
        }
@@ -350,7 +350,7 @@ MyStackViewPage {
        function onNewVersionDetectedChanged() {
            if (OverlayController.newVersionDetected)
            {
-               summaryVersionCheckTextRect.color = "#c4372d"
+               summaryVersionCheckTextRect.color = Theme.danger
            } else {
                summaryVersionCheckTextRect.color = "transparent"
            }
@@ -367,7 +367,7 @@ MyStackViewPage {
                summaryVersionCheckText.visible = true
                if (OverlayController.newVersionDetected)
                {
-                   summaryVersionCheckTextRect.color = "#c4372d"
+                   summaryVersionCheckTextRect.color = Theme.danger
                } else {
                    summaryVersionCheckTextRect.color = "transparent"
                }

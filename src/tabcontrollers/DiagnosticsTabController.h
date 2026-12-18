@@ -29,6 +29,9 @@ struct DeviceSnapshot
 };
 
 // Configuration sanity checks. Free function so it can be unit tested.
+// Battery level under which a device is reported as low.
+constexpr double k_lowBatteryLevel = 0.15;
+
 struct ConfigCheckInput
 {
     bool superSampleOverride = false;
@@ -56,20 +59,20 @@ class DiagnosticsTabController : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY( bool steamVRConnected READ steamVRConnected NOTIFY
-                    runtimeChanged )
-    Q_PROPERTY( QString runtimeVersion READ runtimeVersion NOTIFY
-                    runtimeChanged )
-    Q_PROPERTY( QString graphicsBackend READ graphicsBackend NOTIFY
-                    runtimeChanged )
+    Q_PROPERTY(
+        bool steamVRConnected READ steamVRConnected NOTIFY runtimeChanged )
+    Q_PROPERTY(
+        QString runtimeVersion READ runtimeVersion NOTIFY runtimeChanged )
+    Q_PROPERTY(
+        QString graphicsBackend READ graphicsBackend NOTIFY runtimeChanged )
     Q_PROPERTY( QVariantList devices READ devices NOTIFY devicesChanged )
     Q_PROPERTY( bool hmdConnected READ hmdConnected NOTIFY devicesChanged )
     Q_PROPERTY( int controllerCount READ controllerCount NOTIFY devicesChanged )
     Q_PROPERTY( int trackerCount READ trackerCount NOTIFY devicesChanged )
-    Q_PROPERTY( int baseStationCount READ baseStationCount NOTIFY
-                    devicesChanged )
-    Q_PROPERTY( QVariantList deviceEvents READ deviceEvents NOTIFY
-                    deviceEventsChanged )
+    Q_PROPERTY(
+        int baseStationCount READ baseStationCount NOTIFY devicesChanged )
+    Q_PROPERTY(
+        QVariantList deviceEvents READ deviceEvents NOTIFY deviceEventsChanged )
 
     Q_PROPERTY( QVariantList issues READ issues NOTIFY issuesChanged )
     // 0 healthy, 1 warnings, 2 errors
@@ -84,10 +87,10 @@ class DiagnosticsTabController : public QObject
                     setAutoBackupEnabled NOTIFY autoBackupEnabledChanged )
     Q_PROPERTY( bool pendingMaintenance READ pendingMaintenance NOTIFY
                     maintenanceChanged )
-    Q_PROPERTY( QString pendingMaintenanceSummary READ
-                    pendingMaintenanceSummary NOTIFY maintenanceChanged )
-    Q_PROPERTY( QVariantList resettableSections READ resettableSections
-                    CONSTANT )
+    Q_PROPERTY( QString pendingMaintenanceSummary READ pendingMaintenanceSummary
+                    NOTIFY maintenanceChanged )
+    Q_PROPERTY(
+        QVariantList resettableSections READ resettableSections CONSTANT )
 
     Q_PROPERTY( bool safeModeActive READ safeModeActive CONSTANT )
     Q_PROPERTY( bool safeModeNextStart READ safeModeNextStart WRITE

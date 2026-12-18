@@ -175,14 +175,12 @@ CommandLineOptions returnCommandLineParser( const MyQApplication& application )
                         << ", using Qt's default.";
     }
 
-    const CommandLineOptions commandLineArgs{ desktopModeEnabled,
-                                              forceNoSoundEnabled,
-                                              forceNoManifestEnabled,
-                                              forceInstallManifestEnabled,
-                                              forceRemoveManifestEnabled,
-                                              resetSettingsEnabled,
-                                              graphicsApiValue,
-                                              parser.isSet( safeMode ) };
+    const CommandLineOptions commandLineArgs{
+        desktopModeEnabled,         forceNoSoundEnabled,
+        forceNoManifestEnabled,     forceInstallManifestEnabled,
+        forceRemoveManifestEnabled, resetSettingsEnabled,
+        graphicsApiValue,           parser.isSet( safeMode )
+    };
 
     qInfo() << "Command line arguments processed.";
 

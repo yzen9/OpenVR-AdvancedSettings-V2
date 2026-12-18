@@ -48,9 +48,9 @@ namespace
 
     bool isBackupName( const QString& name )
     {
-        return name.startsWith( k_backupPrefix ) && name.endsWith( k_backupSuffix )
-               && !name.contains( '/' ) && !name.contains( '\\' )
-               && !name.contains( ".." );
+        return name.startsWith( k_backupPrefix )
+               && name.endsWith( k_backupSuffix ) && !name.contains( '/' )
+               && !name.contains( '\\' ) && !name.contains( ".." );
     }
 
     void copyAllKeys( QSettings& from, QSettings& to )
@@ -117,10 +117,11 @@ namespace
             out.push_back( b );
         }
         // Newest first.
-        std::sort( out.begin(),
-                   out.end(),
-                   []( const BackupInfo& a, const BackupInfo& b )
-                   { return a.modifiedMsecsSinceEpoch > b.modifiedMsecsSinceEpoch; } );
+        std::sort(
+            out.begin(),
+            out.end(),
+            []( const BackupInfo& a, const BackupInfo& b )
+            { return a.modifiedMsecsSinceEpoch > b.modifiedMsecsSinceEpoch; } );
         return out;
     }
 } // namespace
@@ -139,8 +140,9 @@ bool applyPendingOperations()
     // status() reflects the file on disk.
     [[maybe_unused]] const auto keyCount = s.allKeys().size();
     const QFileInfo settingsFile( s.fileName() );
-    const bool corrupted = s.status() == QSettings::FormatError
-                           || ( settingsFile.exists() && settingsFile.size() == 0 );
+    const bool corrupted
+        = s.status() == QSettings::FormatError
+          || ( settingsFile.exists() && settingsFile.size() == 0 );
     if ( corrupted )
     {
         qCritical() << "Settings file is unreadable:" << s.fileName();
@@ -168,8 +170,8 @@ bool applyPendingOperations()
     const auto restore = pending.value( "restore" ).toString();
     if ( !restore.isEmpty() && isBackupName( restore ) )
     {
-        const auto path = QString::fromStdString( backupDirectory() ) + "/"
-                          + restore;
+        const auto path
+            = QString::fromStdString( backupDirectory() ) + "/" + restore;
         if ( backupIsReadable( path ) )
         {
             QSettings backup( path, QSettings::IniFormat );
@@ -313,7 +315,8 @@ bool stageRestore( const std::string& backupFileName )
 bool stageCategoryReset( const std::string& qtGroupName )
 {
     const auto groups = resettableGroups();
-    if ( std::find( groups.begin(), groups.end(), qtGroupName ) == groups.end() )
+    if ( std::find( groups.begin(), groups.end(), qtGroupName )
+         == groups.end() )
     {
         return false;
     }

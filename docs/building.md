@@ -213,6 +213,20 @@ Pass these at configure time, for example
 | `noDBUS=ON` | Linux | Builds without Qt DBus. Media keys become a no-op. |
 | `usePulse=ON` | Linux | Uses PulseAudio even when PipeWire is available. |
 | `noPulse=ON` | Linux | Builds without an audio backend. Audio device control is disabled. |
+| `OVRAS_BUILD_TESTS=ON` | all | Builds the `tst_v2logic` unit tests (needs Qt Test). Run them with `ctest`. |
+| `OVRAS_UI_PREVIEW=ON` | all | Builds `ovras_ui_preview`, a development tool that renders the QML without SteamVR. |
+
+## Running the tests
+
+```sh
+cmake --preset linux-clang-Debug -DOVRAS_BUILD_TESTS=ON
+cmake --build --preset linux-clang-Debug --target tst_v2logic
+ctest --test-dir out/build/linux-clang-Debug --output-on-failure
+```
+
+On Windows use the `x64-Debug` preset; `openvr_api.dll` must be next to
+`tst_v2logic.exe` (copy it from `third-party/openvr/bin/win64`). The tests
+use a temporary settings folder.
 
 ## Build output
 

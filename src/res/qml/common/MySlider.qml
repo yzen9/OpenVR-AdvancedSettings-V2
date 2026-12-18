@@ -3,52 +3,51 @@ import QtQuick.Controls.Basic
 import ovras.advsettings
 import "." // QTBUG-34418, singletons require explicit import to load qmldir file
 
-
-
 Slider {
+    id: mySlider
     snapMode: Slider.SnapAlways
     wheelEnabled: false
     hoverEnabled: true
     to: 1.0
     from: 0.0
-    leftPadding: 12
-    rightPadding: 12
+    leftPadding: 14
+    rightPadding: 14
     topPadding: 10
     bottomPadding: 10
+    implicitHeight: Math.max(Theme.controlHeight, 40)
 
-    property color fillColor: "#1a9fff"
+    property color fillColor: Theme.accent
 
     background: Item {
-        x: parent.leftPadding
-        y: parent.topPadding + parent.availableHeight / 2 - height / 2
+        x: mySlider.leftPadding
+        y: mySlider.topPadding + mySlider.availableHeight / 2 - height / 2
         implicitWidth: 200
-        implicitHeight: 6
-        width: parent.availableWidth
-        height: 6
+        implicitHeight: 8
+        width: mySlider.availableWidth
+        height: 8
         Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: parent.width
-            height: 4
-            radius: 2
-            color: "#4a505a"
+            anchors.fill: parent
+            radius: 4
+            color: Theme.track
         }
         Rectangle {
-            width: parent.parent.visualPosition * parent.width
+            width: mySlider.visualPosition * parent.width
             height: parent.height
-            radius: 3
-            color: parent.parent.enabled ? parent.parent.fillColor : "#5d636b"
+            radius: 4
+            color: mySlider.enabled ? mySlider.fillColor : Theme.textDisabled
         }
     }
 
     handle: Rectangle {
-        x: parent.leftPadding + parent.visualPosition * (parent.availableWidth - width)
-        y: parent.topPadding + parent.availableHeight / 2 - height / 2
-        implicitWidth: 24
-        implicitHeight: 24
-        radius: 12
-        color: parent.pressed ? "#e6e6e6" : "#ffffff"
-        border.width: (parent.activeFocus || parent.hovered) ? 2 : 0
-        border.color: "#1a9fff"
+        x: mySlider.leftPadding + mySlider.visualPosition * (mySlider.availableWidth - width)
+        y: mySlider.topPadding + mySlider.availableHeight / 2 - height / 2
+        implicitWidth: 26
+        implicitHeight: 26
+        radius: 13
+        color: mySlider.pressed ? Theme.mix(Theme.textStrong, Theme.accent, 0.15) : (Theme.isLight ? "white" : Theme.textStrong)
+        border.width: (mySlider.activeFocus || mySlider.hovered || mySlider.pressed) ? 4 : 2
+        border.color: mySlider.enabled ? Theme.accent : Theme.textDisabled
+        Behavior on border.width { NumberAnimation { duration: Theme.durationFast } }
     }
 
     onHoveredChanged: {
@@ -57,11 +56,5 @@ Slider {
         } else {
             focus = false
         }
-    }
-
-    onValueChanged: {
-		if (activeFocus) {
-             //OverlayController.playActivationSound()
-		}
     }
 }

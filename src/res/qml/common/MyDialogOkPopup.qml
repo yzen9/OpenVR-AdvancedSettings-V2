@@ -35,10 +35,10 @@ Popup {
             implicitWidth: dialogWidth
             implicitHeight: dialogHeight
             anchors.centerIn: parent
-            radius: 6
-            color: "#262a31"
+            radius: Theme.radius
+            color: Theme.surface
             border.width: 1
-            border.color: "#3a4049"
+            border.color: Theme.control
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 12
@@ -49,10 +49,10 @@ Popup {
                     text: dialogTitle
                     font.pointSize: 18
                     font.bold: true
-                    color: "#ffffff"
+                    color: Theme.textStrong
                 }
                 Rectangle {
-                    color: "#3a4049"
+                    color: Theme.control
                     height: 1
                     Layout.fillWidth: true
                 }

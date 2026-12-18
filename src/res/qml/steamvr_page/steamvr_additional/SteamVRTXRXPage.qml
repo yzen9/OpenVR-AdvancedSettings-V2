@@ -67,7 +67,7 @@ MyStackViewPage {
                 MyText {
                     text: qsTr("Set the device to pairing mode, then hit Pair on the desired unconnected dongle. To pair to a dongle that is currently in use, turn off the attached device and refresh the list.")
                     wrapMode: Text.WordWrap
-                    color: "#8b929a"
+                    color: Theme.textMuted
                     Layout.fillWidth: true
                 }
             }
@@ -179,7 +179,7 @@ MyStackViewPage {
         MyText {
             text: qsTr("No dongles found.")
             visible: listModelRXTX.count === 0
-            color: "#8b929a"
+            color: Theme.textMuted
             Layout.leftMargin: 2
         }
 

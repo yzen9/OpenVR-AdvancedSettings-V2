@@ -22,7 +22,6 @@ namespace
     constexpr qint64 k_deviceIntervalMs = 1000;
     constexpr qint64 k_checksIntervalMs = 2000;
     constexpr qint64 k_logIntervalMs = 1000;
-    constexpr double k_lowBattery = 0.15;
     constexpr std::size_t k_maxAutoBackups = 10;
     constexpr int k_autoBackupHours = 24;
 
@@ -61,17 +60,6 @@ namespace
         }
     }
 
-    QVariantMap issue( int severity,
-                       const QString& title,
-                       const QString& detail,
-                       const QString& action = {} )
-    {
-        return QVariantMap{ { "severity", severity },
-                            { "title", title },
-                            { "detail", detail },
-                            { "action", action } };
-    }
-
     QString readString( vr::TrackedDeviceIndex_t index,
                         vr::ETrackedDeviceProperty prop )
     {
@@ -83,102 +71,6 @@ namespace
                                                 : QString();
     }
 } // namespace
-
-QVariantList runConfigChecks( const ConfigCheckInput& in )
-{
-    QVariantList out;
-    if ( in.recoveredSettings )
-    {
-        out << issue( 1,
-                      QObject::tr( "Settings were recovered from a backup" ),
-                      QObject::tr( "The settings file was unreadable at "
-                                   "start-up and the newest backup was "
-                                   "used instead." ) );
-    }
-    if ( !in.hmdConnected )
-    {
-        out << issue( 2,
-                      QObject::tr( "Headset not detected" ),
-                      QObject::tr( "SteamVR doesn't report a connected HMD. "
-                                   "Check the cable, power and link box." ) );
-    }
-    if ( !in.settingsWritable )
-    {
-        out << issue( 2,
-                      QObject::tr( "Settings can't be saved" ),
-                      QObject::tr( "The settings file is read-only. Changes "
-                                   "will be lost when the app exits." ) );
-    }
-    if ( !in.previousShutdownSafe )
-    {
-        out << issue( 1,
-                      QObject::tr( "Last session didn't close cleanly" ),
-                      QObject::tr( "The previous run ended unexpectedly. If "
-                                   "it keeps happening, start once in Safe "
-                                   "Mode and export a diagnostic report." ),
-                      QStringLiteral( "safeMode" ) );
-    }
-    if ( in.superSampleOverride
-         && ( !std::isfinite( in.superSampling ) || in.superSampling > 2.5 ) )
-    {
-        out << issue( 1,
-                      QObject::tr( "Very high supersampling" ),
-                      QObject::tr( "Render resolution is set to %1%. This "
-                                   "costs a lot of GPU time on most systems." )
-                          .arg( std::round( in.superSampling * 100.0 ) ),
-                      QStringLiteral( "performance" ) );
-    }
-    if ( in.superSampleOverride && in.superSampling < 0.5 )
-    {
-        out << issue( 1,
-                      QObject::tr( "Very low supersampling" ),
-                      QObject::tr( "Render resolution is set to %1%. The "
-                                   "image will be visibly blurry." )
-                          .arg( std::round( in.superSampling * 100.0 ) ),
-                      QStringLiteral( "performance" ) );
-    }
-    if ( in.vsyncDisabled && in.customTickRateMs > 50 )
-    {
-        out << issue( 0,
-                      QObject::tr( "Slow update rate" ),
-                      QObject::tr( "VSync is off and the custom tick rate is "
-                                   "%1 ms. Motion features will feel "
-                                   "sluggish." )
-                          .arg( in.customTickRateMs ),
-                      QStringLiteral( "settings" ) );
-    }
-    if ( in.lowestBattery >= 0.0 && in.lowestBattery < k_lowBattery )
-    {
-        out << issue( 1,
-                      QObject::tr( "Low battery" ),
-                      QObject::tr( "%1 is at %2%." )
-                          .arg( in.lowestBatteryDevice )
-                          .arg( std::round( in.lowestBattery * 100.0 ) ) );
-    }
-    if ( in.overlayAlpha < 0.65 )
-    {
-        out << issue( 0,
-                      QObject::tr( "Overlay is very transparent" ),
-                      QObject::tr( "Panel opacity is %1%, text may be hard to "
-                                   "read in bright scenes." )
-                          .arg( std::round( in.overlayAlpha * 100.0 ) ),
-                      QStringLiteral( "visuals" ) );
-    }
-    if ( in.refreshRateKnown && in.preferredRefreshRate > 1.0
-         && in.refreshRate > 1.0
-         && std::abs( in.preferredRefreshRate - in.refreshRate ) > 1.0 )
-    {
-        out << issue( 0,
-                      QObject::tr( "Refresh rate change pending" ),
-                      QObject::tr( "%1 Hz is requested but the headset runs at "
-                                   "%2 Hz. Some headsets need a SteamVR "
-                                   "restart." )
-                          .arg( in.preferredRefreshRate )
-                          .arg( in.refreshRate ),
-                      QStringLiteral( "performance" ) );
-    }
-    return out;
-}
 
 void DiagnosticsTabController::initStage1( bool safeModeRequested )
 {
@@ -273,9 +165,9 @@ void DiagnosticsTabController::handleDeviceEvent( const vr::VREvent_t& event )
     }
 }
 
-DeviceSnapshot
-    DiagnosticsTabController::readDevice( vr::TrackedDeviceIndex_t index,
-                                          const vr::TrackedDevicePose_t* poses ) const
+DeviceSnapshot DiagnosticsTabController::readDevice(
+    vr::TrackedDeviceIndex_t index,
+    const vr::TrackedDevicePose_t* poses ) const
 {
     DeviceSnapshot d;
     auto* system = vr::VRSystem();
@@ -320,7 +212,8 @@ DeviceSnapshot
     return d;
 }
 
-QString DiagnosticsTabController::describeDevice( const DeviceSnapshot& d ) const
+QString
+    DiagnosticsTabController::describeDevice( const DeviceSnapshot& d ) const
 {
     QString kind;
     switch ( d.deviceClass )
@@ -370,8 +263,10 @@ void DiagnosticsTabController::refreshDevices()
         return;
     }
     vr::TrackedDevicePose_t poses[vr::k_unMaxTrackedDeviceCount];
-    system->GetDeviceToAbsoluteTrackingPose(
-        vr::TrackingUniverseStanding, 0.0f, poses, vr::k_unMaxTrackedDeviceCount );
+    system->GetDeviceToAbsoluteTrackingPose( vr::TrackingUniverseStanding,
+                                             0.0f,
+                                             poses,
+                                             vr::k_unMaxTrackedDeviceCount );
 
     QVariantList list;
     for ( vr::TrackedDeviceIndex_t i = 0; i < vr::k_unMaxTrackedDeviceCount;
@@ -383,10 +278,12 @@ void DiagnosticsTabController::refreshDevices()
         if ( previous.deviceClass != vr::TrackedDeviceClass_Invalid
              && previous.connected && !d.connected )
         {
-            const auto text = tr( "%1 disconnected" ).arg( describeDevice( previous ) );
+            const auto text
+                = tr( "%1 disconnected" ).arg( describeDevice( previous ) );
             qWarning().noquote() << text;
             addDeviceEvent( text, 2 );
-            if ( previous.deviceClass != vr::TrackedDeviceClass_TrackingReference )
+            if ( previous.deviceClass
+                 != vr::TrackedDeviceClass_TrackingReference )
             {
                 emit notify( text, 2 );
             }
@@ -400,7 +297,7 @@ void DiagnosticsTabController::refreshDevices()
         }
         // Low battery notification, once per discharge.
         if ( d.connected && d.battery >= 0.0 && !d.charging
-             && d.battery < k_lowBattery )
+             && d.battery < k_lowBatteryLevel )
         {
             if ( !m_lowBatteryWarned[i] )
             {
@@ -411,7 +308,7 @@ void DiagnosticsTabController::refreshDevices()
                              2 );
             }
         }
-        else if ( d.battery >= k_lowBattery + 0.05 || d.charging )
+        else if ( d.battery >= k_lowBatteryLevel + 0.05 || d.charging )
         {
             m_lowBatteryWarned[i] = false;
         }
@@ -424,13 +321,17 @@ void DiagnosticsTabController::refreshDevices()
         list << QVariantMap{
             { "index", static_cast<int>( i ) },
             { "type", className( d.deviceClass ) },
-            { "role", d.role == 1 ? "left" : d.role == 2 ? "right" : "" },
+            { "role",
+              d.role == 1   ? "left"
+              : d.role == 2 ? "right"
+                            : "" },
             { "name", describeDevice( d ) },
             { "model", d.model },
             { "serial", d.serial },
             { "connected", d.connected },
-            { "tracking", d.connected ? trackingName( d.trackingResult )
-                                      : QStringLiteral( "offline" ) },
+            { "tracking",
+              d.connected ? trackingName( d.trackingResult )
+                          : QStringLiteral( "offline" ) },
             { "poseValid", d.poseValid },
             { "battery", d.battery },
             { "charging", d.charging },
@@ -448,9 +349,8 @@ void DiagnosticsTabController::runChecks()
     m_checksTimer.restart();
     ConfigCheckInput in;
     in.hmdConnected = hmdConnected();
-    in.settingsWritable
-        = QFileInfo( settingsFilePath() ).isWritable()
-          || !QFileInfo::exists( settingsFilePath() );
+    in.settingsWritable = QFileInfo( settingsFilePath() ).isWritable()
+                          || !QFileInfo::exists( settingsFilePath() );
     in.previousShutdownSafe = m_previousShutdownSafe;
     in.recoveredSettings = settings::recoveredFromCorruption();
     if ( m_parent )
@@ -545,11 +445,11 @@ QString DiagnosticsTabController::buildReport() const
         const auto& perf = m_parent->m_performanceTabController;
         out << "HMD: " << perf.hmdManufacturer() << " " << perf.hmdModel()
             << "\nRefresh rate: " << perf.refreshRate() << " Hz (preferred "
-            << perf.preferredRefreshRate() << ")\nRender target per eye: "
-            << perf.renderWidth() << "x" << perf.renderHeight()
-            << "\nGPU: " << perf.gpuName() << "\nApp FPS: " << perf.appFps()
-            << ", app GPU " << perf.appGpuMs() << " ms, app CPU "
-            << perf.appCpuMs() << " ms, reprojection "
+            << perf.preferredRefreshRate()
+            << ")\nRender target per eye: " << perf.renderWidth() << "x"
+            << perf.renderHeight() << "\nGPU: " << perf.gpuName()
+            << "\nApp FPS: " << perf.appFps() << ", app GPU " << perf.appGpuMs()
+            << " ms, app CPU " << perf.appCpuMs() << " ms, reprojection "
             << perf.reprojectionRatio() * 100.0 << "%\n";
     }
     out << "\n== Devices ==\n";
@@ -599,8 +499,8 @@ QString DiagnosticsTabController::buildReport() const
 
 QString DiagnosticsTabController::exportReport()
 {
-    const auto dir = QFileInfo( settingsFilePath() ).absolutePath()
-                     + "/diagnostics";
+    const auto dir
+        = QFileInfo( settingsFilePath() ).absolutePath() + "/diagnostics";
     if ( !QDir().mkpath( dir ) )
     {
         emit notify( tr( "Could not create the diagnostics folder." ), 3 );
@@ -608,20 +508,19 @@ QString DiagnosticsTabController::exportReport()
     }
     const auto path
         = dir + "/report-"
-          + QDateTime::currentDateTime().toString( "yyyyMMdd-HHmmss" )
-          + ".txt";
+          + QDateTime::currentDateTime().toString( "yyyyMMdd-HHmmss" ) + ".txt";
     QSaveFile f( path );
     if ( !f.open( QIODevice::WriteOnly | QIODevice::Text ) )
     {
-        emit notify( tr( "Could not write the report: %1" ).arg( f.errorString() ),
-                     3 );
+        emit notify(
+            tr( "Could not write the report: %1" ).arg( f.errorString() ), 3 );
         return {};
     }
     f.write( buildReport().toUtf8() );
     if ( !f.commit() )
     {
-        emit notify( tr( "Could not write the report: %1" ).arg( f.errorString() ),
-                     3 );
+        emit notify(
+            tr( "Could not write the report: %1" ).arg( f.errorString() ), 3 );
         return {};
     }
     m_lastReportPath = path;
@@ -633,8 +532,8 @@ QString DiagnosticsTabController::exportReport()
 
 void DiagnosticsTabController::openReportFolder()
 {
-    const auto dir = QFileInfo( settingsFilePath() ).absolutePath()
-                     + "/diagnostics";
+    const auto dir
+        = QFileInfo( settingsFilePath() ).absolutePath() + "/diagnostics";
     QDir().mkpath( dir );
     if ( !QDesktopServices::openUrl( QUrl::fromLocalFile( dir ) ) )
     {
@@ -668,7 +567,7 @@ void DiagnosticsTabController::refreshBackups()
                   .toString( "yyyy-MM-dd HH:mm" ) },
             { "automatic", name.contains( "-auto" ) },
             { "kind",
-              name.contains( "-auto" )          ? tr( "Automatic" )
+              name.contains( "-auto" )             ? tr( "Automatic" )
               : name.contains( "-before-profile" ) ? tr( "Before profile" )
               : name.contains( "-before-reset" )   ? tr( "Before reset" )
                                                    : tr( "Manual" ) },
@@ -774,13 +673,13 @@ QVariantList DiagnosticsTabController::devices() const
 
 bool DiagnosticsTabController::hmdConnected() const
 {
-    return std::any_of( m_devices.begin(),
-                        m_devices.end(),
-                        []( const DeviceSnapshot& d )
-                        {
-                            return d.connected
-                                   && d.deviceClass == vr::TrackedDeviceClass_HMD;
-                        } );
+    return std::any_of(
+        m_devices.begin(),
+        m_devices.end(),
+        []( const DeviceSnapshot& d )
+        {
+            return d.connected && d.deviceClass == vr::TrackedDeviceClass_HMD;
+        } );
 }
 
 int DiagnosticsTabController::controllerCount() const

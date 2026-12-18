@@ -3,6 +3,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
+#include <QStringList>
 #include <QVariantList>
 #include <vector>
 
@@ -16,20 +17,33 @@ class OverlayController;
 // this table, each mapped to a real Q_PROPERTY with a working WRITE accessor.
 struct ProfileField
 {
-    const char* section;    // "performance", "interface", ...
-    const char* key;        // key inside the section in the profile JSON
+    const char* section; // "performance", "interface", ...
+    const char* key; // key inside the section in the profile JSON
     const char* controller; // which controller owns the property
-    const char* property;   // Q_PROPERTY name
-    char type;              // 'b' bool, 'i' int, 'd' double, 's' string
+    const char* property; // Q_PROPERTY name
+    char type; // 'b' bool, 'i' int, 'd' double, 's' string
     double min;
     double max;
 };
 
 const std::vector<ProfileField>& profileFields();
 
+namespace profile_rules
+{
+    constexpr int k_maxNameLength = 48;
+    constexpr int k_maxDescriptionLength = 160;
+    constexpr int k_formatVersion = 1;
+    // gaming, simulation, social, general, custom
+    const QStringList& categories();
+} // namespace profile_rules
+
+// Collapses whitespace, strips control characters and limits the length.
+QString cleanProfileText( const QString& s, int maxLen );
+
 // Validates one value against its field. Returns an invalid QVariant when the
 // value can't be used. Pure function, unit tested.
-QVariant sanitizeProfileValue( const ProfileField& field, const QVariant& value );
+QVariant sanitizeProfileValue( const ProfileField& field,
+                               const QVariant& value );
 
 // Validates a whole profile document, dropping unknown sections and keys and
 // clamping values. Pure function, unit tested.

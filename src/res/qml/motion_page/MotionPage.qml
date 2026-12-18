@@ -56,7 +56,7 @@ MyStackViewPage {
                 MyTextField {
                     id: offsetNewProfileName
                     keyBoardUID: 105
-                    color: "#ffffff"
+                    color: Theme.textStrong
                     text: ""
                     Layout.fillWidth: true
                     font.pointSize: 16

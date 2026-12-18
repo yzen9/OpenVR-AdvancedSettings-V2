@@ -7,6 +7,8 @@
 # OpenVR Advanced Settings Overlay
 Adds an overlay to the OpenVR dashboard that allows access to advanced settings and useful utilities.
 
+**Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](docs/v2.md).
+
 ![Example Screenshot](docs/screenshots/InVRScreenshot.png)
 
 * [Features](#features)
@@ -310,6 +312,8 @@ The application (`AdvancedSettings.exe`) can be run with the following optional 
 `"--force-remove-manifest"`: Force uninstalls the `.vrmanifest`. This should be done every time the application is uninstalled. On Windows it is automatically done by the uninstaller. The program will exit early when this flag is set.
 
 `"--reset-steamvr-settings"`: Resets the SteamVR settings we adjust to Steam's Default Values.
+
+`"--safe-mode"`: Starts without applying the automatic chaperone profile and per-game bindings, for troubleshooting. Safe Mode can also be scheduled for the next start from Stability & Diagnostics.
 
 ## INI File Options
 

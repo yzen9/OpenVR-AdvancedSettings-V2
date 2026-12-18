@@ -225,10 +225,15 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake --preset linux-clang-Release -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+        run: cmake --preset linux-clang-Release -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" -DOVRAS_BUILD_TESTS=ON
 
       - name: Build
         run: cmake --build --preset linux-clang-Release
+
+      - name: Unit tests
+        run: |
+          cmake --build --preset linux-clang-Release --target tst_v2logic
+          ctest --test-dir out/build/linux-clang-Release --output-on-failure
 
       # Every shared library the deployed binary needs must resolve, either
       # from the package (through its RPATH) or from the system.

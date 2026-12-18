@@ -18,12 +18,6 @@ namespace
     constexpr qint64 k_statsIntervalMs = 500;
     constexpr qint64 k_displayIntervalMs = 3000;
 
-    constexpr std::array<PerformancePreset, 3> k_presets{ {
-        { "performance", true, 0.8f, true, false },
-        { "balanced", true, 1.0f, true, true },
-        { "quality", true, 1.5f, true, true },
-    } };
-
     QString readTrackedString( vr::TrackedDeviceIndex_t index,
                                vr::ETrackedDeviceProperty prop )
     {
@@ -42,96 +36,6 @@ namespace
         return QString::fromUtf8( buffer );
     }
 } // namespace
-
-FrameStatsWindow computeFrameStats( const vr::Compositor_CumulativeStats& prev,
-                                    const vr::Compositor_CumulativeStats& cur,
-                                    double elapsedSeconds )
-{
-    FrameStatsWindow w;
-    // A new scene application restarts the counters; one window is lost.
-    if ( elapsedSeconds <= 0.0 || prev.m_nPid != cur.m_nPid
-         || cur.m_nNumFramePresents < prev.m_nNumFramePresents
-         || cur.m_nNumFrameSubmits < prev.m_nNumFrameSubmits )
-    {
-        return w;
-    }
-
-    const auto presents = cur.m_nNumFramePresents - prev.m_nNumFramePresents;
-    const auto submits = cur.m_nNumFrameSubmits - prev.m_nNumFrameSubmits;
-    const auto reprojected = cur.m_nNumReprojectedFrames
-                             - std::min( cur.m_nNumReprojectedFrames,
-                                         prev.m_nNumReprojectedFrames );
-    const auto dropped
-        = cur.m_nNumDroppedFrames
-          - std::min( cur.m_nNumDroppedFrames, prev.m_nNumDroppedFrames );
-
-    w.valid = presents > 0 || submits > 0;
-    w.compositorFps = presents / elapsedSeconds;
-    w.appFps = submits / elapsedSeconds;
-    w.reprojectedFrames = reprojected;
-    w.droppedFrames = dropped;
-    w.reprojectionRatio = presents > 0 ? std::min( 1.0,
-                                                   static_cast<double>(
-                                                       reprojected )
-                                                       / presents )
-                                       : 0.0;
-    if ( submits > 0 )
-    {
-        const auto n = static_cast<double>( submits );
-        w.appCpuMs = std::max(
-            0.0,
-            ( cur.m_flSumApplicationCPUTimeMS - prev.m_flSumApplicationCPUTimeMS )
-                / n );
-        w.appGpuMs = std::max(
-            0.0,
-            ( cur.m_flSumApplicationGPUTimeMS - prev.m_flSumApplicationGPUTimeMS )
-                / n );
-        w.compositorCpuMs = std::max(
-            0.0,
-            ( cur.m_flSumCompositorCPUTimeMS - prev.m_flSumCompositorCPUTimeMS )
-                / n );
-        w.compositorGpuMs = std::max(
-            0.0,
-            ( cur.m_flSumCompositorGPUTimeMS - prev.m_flSumCompositorGPUTimeMS )
-                / n );
-    }
-    return w;
-}
-
-int PerformanceTabController::classifyPerformance( double gpuMs,
-                                                   double cpuMs,
-                                                   double budgetMs,
-                                                   double reprojection,
-                                                   bool hasApp )
-{
-    if ( !hasApp || budgetMs <= 0.0 )
-    {
-        return 0;
-    }
-    const double worst = std::max( gpuMs, cpuMs );
-    if ( worst > budgetMs || reprojection > 0.15 )
-    {
-        return 3;
-    }
-    if ( worst > budgetMs * 0.85 || reprojection > 0.03 )
-    {
-        return 2;
-    }
-    return 1;
-}
-
-const PerformancePreset*
-    PerformanceTabController::findPreset( const QString& id )
-{
-    for ( const auto& p : k_presets )
-    {
-        if ( id == QLatin1String( p.id ) )
-        {
-            return &p;
-        }
-    }
-    return nullptr;
-}
 
 void PerformanceTabController::initStage2( OverlayController* parent )
 {
@@ -214,8 +118,8 @@ void PerformanceTabController::sampleStats()
         }
     }
 
-    const auto appId = QString::fromStdString(
-        ovr_application_wrapper::getSceneAppID() );
+    const auto appId
+        = QString::fromStdString( ovr_application_wrapper::getSceneAppID() );
     QString appName;
     if ( !appId.isEmpty() && vr::VRApplications() )
     {
@@ -263,8 +167,8 @@ void PerformanceTabController::refreshDisplayInfo()
     QVariantList available;
     if ( error == vr::TrackedProp_Success )
     {
-        const auto count = std::min<std::size_t>( bytes / sizeof( float ),
-                                                  rates.size() );
+        const auto count
+            = std::min<std::size_t>( bytes / sizeof( float ), rates.size() );
         for ( std::size_t i = 0; i < count; ++i )
         {
             // Sanity check, drivers occasionally report garbage entries.
@@ -322,12 +226,14 @@ void PerformanceTabController::updatePresetState()
     }
     else
     {
-        for ( const auto& p : k_presets )
+        for ( const char* id : { "performance", "balanced", "quality" } )
         {
-            if ( std::abs( video.superSampling() - p.superSampling ) < 0.01f
-                 && video.motionSmoothing() == p.motionSmoothing )
+            const auto* p = findPreset( QLatin1String( id ) );
+            if ( p
+                 && std::abs( video.superSampling() - p->superSampling ) < 0.01f
+                 && video.motionSmoothing() == p->motionSmoothing )
             {
-                active = QLatin1String( p.id );
+                active = QLatin1String( p->id );
                 break;
             }
         }
@@ -385,8 +291,7 @@ bool PerformanceTabController::setPreferredRefreshRate( double hz )
     }
     if ( !listed )
     {
-        qWarning() << "Refusing refresh rate not offered by the headset:"
-                   << hz;
+        qWarning() << "Refusing refresh rate not offered by the headset:" << hz;
         emit notify( tr( "%1 Hz is not offered by this headset." ).arg( hz ),
                      2 );
         return false;
@@ -397,7 +302,7 @@ bool PerformanceTabController::setPreferredRefreshRate( double hz )
         static_cast<float>( hz ) );
     if ( error != ovr_settings_wrapper::SettingsError::NoError )
     {
-        emit notify( tr( "SteamVR refused the refresh rate change." ), 2 );
+        emit notify( tr( "SteamVR refused the refresh rate change." ), 3 );
         return false;
     }
     qInfo() << "Preferred refresh rate set to" << hz;
@@ -459,9 +364,9 @@ int PerformanceTabController::droppedFramesRecent() const
 }
 int PerformanceTabController::droppedFramesSession() const
 {
-    return static_cast<int>( m_lastStats.m_nNumDroppedFrames
-                             - std::min( m_lastStats.m_nNumDroppedFrames,
-                                         m_sessionDroppedOffset ) );
+    return static_cast<int>(
+        m_lastStats.m_nNumDroppedFrames
+        - std::min( m_lastStats.m_nNumDroppedFrames, m_sessionDroppedOffset ) );
 }
 int PerformanceTabController::reprojectedFramesSession() const
 {

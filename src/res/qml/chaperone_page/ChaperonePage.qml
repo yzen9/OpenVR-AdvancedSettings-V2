@@ -52,7 +52,7 @@ MyStackViewPage {
                 MyTextField {
                     id: chaperoneNewProfileName
                     keyBoardUID: 390
-                    color: "#ffffff"
+                    color: Theme.textStrong
                     text: ""
                     Layout.fillWidth: true
                     font.pointSize: 16
@@ -81,7 +81,7 @@ MyStackViewPage {
                     contentItem: Rectangle {
                         implicitWidth: 6
                         radius: 3
-                        color: parent.pressed ? "#8b929a" : "#4b5361"
+                        color: parent.pressed ? Theme.textMuted : Theme.controlHover
                     }
                 }
 

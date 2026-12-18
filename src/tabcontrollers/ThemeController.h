@@ -27,10 +27,10 @@ class ThemeController : public QObject
                     setAccentColorName NOTIFY accentColorNameChanged )
     Q_PROPERTY( int cardStyle READ cardStyle WRITE setCardStyle NOTIFY
                     cardStyleChanged )
-    Q_PROPERTY( int density READ density WRITE setDensity NOTIFY
-                    densityChanged )
-    Q_PROPERTY( int indicatorStyle READ indicatorStyle WRITE
-                    setIndicatorStyle NOTIFY indicatorStyleChanged )
+    Q_PROPERTY(
+        int density READ density WRITE setDensity NOTIFY densityChanged )
+    Q_PROPERTY( int indicatorStyle READ indicatorStyle WRITE setIndicatorStyle
+                    NOTIFY indicatorStyleChanged )
     Q_PROPERTY( double cornerRadius READ cornerRadius WRITE setCornerRadius
                     NOTIFY cornerRadiusChanged )
     Q_PROPERTY( double textScale READ textScale WRITE setTextScale NOTIFY
@@ -58,15 +58,14 @@ class ThemeController : public QObject
     Q_PROPERTY( QColor cardBorder READ cardBorder NOTIFY paletteChanged )
     Q_PROPERTY( QColor control READ control NOTIFY paletteChanged )
     Q_PROPERTY( QColor controlHover READ controlHover NOTIFY paletteChanged )
-    Q_PROPERTY( QColor controlPressed READ controlPressed NOTIFY
-                    paletteChanged )
+    Q_PROPERTY(
+        QColor controlPressed READ controlPressed NOTIFY paletteChanged )
     Q_PROPERTY( QColor track READ track NOTIFY paletteChanged )
     Q_PROPERTY( QColor divider READ divider NOTIFY paletteChanged )
     Q_PROPERTY( QColor hover READ hover NOTIFY paletteChanged )
     Q_PROPERTY( QColor textStrong READ textStrong NOTIFY paletteChanged )
     Q_PROPERTY( QColor text READ text NOTIFY paletteChanged )
-    Q_PROPERTY( QColor textSecondary READ textSecondary NOTIFY
-                    paletteChanged )
+    Q_PROPERTY( QColor textSecondary READ textSecondary NOTIFY paletteChanged )
     Q_PROPERTY( QColor textMuted READ textMuted NOTIFY paletteChanged )
     Q_PROPERTY( QColor textDisabled READ textDisabled NOTIFY paletteChanged )
     Q_PROPERTY( QColor icon READ icon NOTIFY paletteChanged )

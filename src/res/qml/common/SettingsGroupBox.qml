@@ -14,30 +14,41 @@ GroupBox {
 
     // With fixed rows the panel edge acts like a LineSeparator, so the first and
     // last rows get the same 4px gap as rows between separators.
-    readonly property real edgePadding: rowHeight >= 0 ? 4 : 14
+    readonly property real edgePadding: rowHeight >= 0 ? 8 : 16
 
-    padding: 16
-    topPadding: (title.length > 0 ? groupBoxLabel.implicitHeight + 8 : 0) + edgePadding
+    padding: Theme.cardPadding
+    topPadding: (title.length > 0 ? groupBoxLabel.implicitHeight + 14 : 0) + edgePadding
     bottomPadding: edgePadding
 
     label: MyText {
         id: groupBoxLabel
-        x: 2
-        y: 0
-        width: settingsGroupBox.width - 4
+        x: settingsGroupBox.leftPadding
+        y: settingsGroupBox.edgePadding + 6
+        width: settingsGroupBox.width - settingsGroupBox.leftPadding * 2
         text: settingsGroupBox.title
         visible: settingsGroupBox.title.length > 0
-        font.pointSize: 15
-        font.bold: true
-        color: "#ffffff"
+        font.pointSize: Theme.fontSubtitle
+        font.weight: Font.DemiBold
+        color: Theme.textStrong
         elide: Text.ElideRight
     }
 
-    background: Rectangle {
-        y: settingsGroupBox.title.length > 0 ? groupBoxLabel.implicitHeight + 8 : 0
-        width: parent.width
-        height: parent.height - y
-        color: "#2a2e36"
-        radius: 3
+    // Same look as the V2 Card: the title sits inside the panel.
+    background: Item {
+        Rectangle {
+            visible: Theme.cardStyle === 0 && Theme.shadow.a > 0
+            anchors.fill: parent
+            anchors.topMargin: 3
+            anchors.bottomMargin: -3
+            radius: Theme.radius
+            color: Theme.shadow
+        }
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.card
+            radius: Theme.radius
+            border.width: Theme.cardStyle === 2 ? 0 : 1
+            border.color: Theme.cardBorder
+        }
     }
 }

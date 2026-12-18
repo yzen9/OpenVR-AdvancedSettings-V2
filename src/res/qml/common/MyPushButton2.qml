@@ -4,21 +4,22 @@ import ovras.advsettings
 import "." // QTBUG-34418, singletons require explicit import to load qmldir file
 //button without a background
 Button {
+    id: flatButton
     hoverEnabled: true
-    leftPadding: 10
-    rightPadding: 10
+    leftPadding: 12
+    rightPadding: 12
     topPadding: 6
     bottomPadding: 6
     contentItem: MyText {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: parent.text
-        color: parent.enabled ? ((parent.activeFocus || parent.hovered) ? "#ffffff" : "#dcdedf") : "#5d636b"
+        color: parent.enabled ? ((parent.activeFocus || parent.hovered) ? Theme.textStrong : Theme.text) : Theme.textDisabled
     }
     background: Rectangle {
-        color: parent.down ? "#1a9fff" : ((parent.activeFocus || parent.hovered) ? "#4b5361" : "transparent")
+        color: flatButton.down ? Theme.accentSoft : ((flatButton.activeFocus || flatButton.hovered) ? Theme.controlHover : "transparent")
         border.width: 0
-        radius: 3
+        radius: Theme.radiusSmall
     }
     onHoveredChanged: {
         if (hovered && !(Window.activeFocusItem && Window.activeFocusItem.keyBoardUID !== undefined)) {
@@ -29,9 +30,6 @@ Button {
     }
 
     onClicked: {
-		OverlayController.playActivationSound()
-    }
-    Connections {
-    target: OverlayController
+        OverlayController.playActivationSound()
     }
 }

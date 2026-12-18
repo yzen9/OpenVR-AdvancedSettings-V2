@@ -7,20 +7,24 @@ TextField {
     property string savedText: ""
     property bool active: false
     id: myTextField
-    color: "#ffffff"
+    color: Theme.textStrong
+    selectionColor: Theme.accent
+    selectedTextColor: Theme.onAccent
+    placeholderTextColor: Theme.textMuted
     text: ""
-    font.pointSize: 16
-    leftPadding: 10
-    rightPadding: 10
-    topPadding: 6
-    bottomPadding: 6
+    font.pointSize: Theme.fontBody
+    leftPadding: 14
+    rightPadding: 14
+    topPadding: 8
+    bottomPadding: 8
+    implicitHeight: Math.max(Theme.controlHeight, 40)
     background: Button {
         hoverEnabled: true
         background: Rectangle {
-            color: parent.hovered ? "#262a31" : "#1d2026"
-            border.width: 1
-            border.color: myTextField.activeFocus ? "#1a9fff" : "#3a4049"
-            radius: 3
+            color: parent.hovered ? Theme.controlHover : Theme.surfaceAlt
+            border.width: myTextField.activeFocus ? 2 : 1
+            border.color: myTextField.activeFocus ? Theme.accent : Theme.cardBorder
+            radius: Theme.radiusSmall
         }
         onClicked: {
             myTextField.forceActiveFocus()

@@ -20,7 +20,7 @@ MyDialogOkCancelPopup {
             MyTextField {
                 id: videoNewProfileName
                 keyBoardUID: 990
-                color: "#ffffff"
+                color: Theme.textStrong
                 text: ""
                 Layout.fillWidth: true
                 font.pointSize: 16

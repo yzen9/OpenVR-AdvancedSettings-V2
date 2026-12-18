@@ -2,26 +2,30 @@ import QtQuick 2.7
 import QtQuick.Controls.Basic
 import ovras.advsettings
 import "." // QTBUG-34418, singletons require explicit import to load qmldir file
+import "../v2"
 
 
 ComboBox {
     id: myComboBox
     hoverEnabled: true
-    leftPadding: 12
-    rightPadding: 36
+    leftPadding: 16
+    rightPadding: 40
     topPadding: 6
     bottomPadding: 6
+    implicitHeight: Math.max(Theme.controlHeight, 40)
     background: Rectangle {
-        radius: 3
-        color: parent.pressed ? "#1a9fff" : ((parent.activeFocus || parent.hovered) ? "#4b5361" : "#3a4049")
-        border.width: 0
+        radius: Theme.radiusSmall
+        color: myComboBox.pressed || myComboBox.popup.visible ? Theme.controlPressed
+             : ((myComboBox.activeFocus || myComboBox.hovered) ? Theme.controlHover : Theme.control)
+        border.width: myComboBox.popup.visible ? 1.5 : 0
+        border.color: Theme.accent
     }
 
     contentItem: MyText {
         leftPadding: 0
         rightPadding: 0
         text: parent.displayText
-        color: parent.enabled ? "#ffffff" : "#5d636b"
+        color: parent.enabled ? Theme.textStrong : Theme.textDisabled
         horizontalAlignment: Text.AlignLeft
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
@@ -33,38 +37,30 @@ ComboBox {
         hoverEnabled: true
         leftPadding: 16
         rightPadding: 16
+        height: Math.max(Theme.controlHeight, 40)
         contentItem: MyText {
             horizontalAlignment: Text.AlignLeft
             verticalAlignment: Text.AlignVCenter
             text: parent.text
-            color: parent.enabled ? "#dcdedf" : "#5d636b"
+            elide: Text.ElideRight
+            color: !parent.enabled ? Theme.textDisabled
+                 : myComboBox.currentIndex === index ? Theme.accent : Theme.text
+            font.weight: myComboBox.currentIndex === index ? Font.DemiBold : Font.Normal
         }
         background: Rectangle {
-            radius: 3
-            color: parent.pressed ? "#1a9fff" : (parent.hovered ? "#4b5361" : "#2a2e36")
+            radius: Theme.radiusSmall
+            color: parent.pressed ? Theme.accentSoft : (parent.hovered ? Theme.controlHover : "transparent")
         }
     }
 
-    // Filled downward triangle, as used by Steam dropdowns.
-    indicator: Canvas {
-        x: parent.width - width - 12
-        y: parent.topPadding + (parent.availableHeight - height) / 2
-        width: 14
-        height: 8
-        contextType: "2d"
-
-        onPaint: {
-            if (!context) {
-                getContext("2d")
-            }
-            context.reset();
-            context.moveTo(0, 0);
-            context.lineTo(width, 0);
-            context.lineTo(width / 2, height);
-            context.closePath();
-            context.fillStyle = "#ffffff"
-            context.fill()
-        }
+    indicator: Icon {
+        x: myComboBox.width - width - 12
+        y: myComboBox.topPadding + (myComboBox.availableHeight - height) / 2
+        name: "chevronDown"
+        size: 20
+        color: myComboBox.enabled ? Theme.textSecondary : Theme.textDisabled
+        rotation: myComboBox.popup.visible ? 180 : 0
+        Behavior on rotation { NumberAnimation { duration: Theme.durationFast } }
     }
 
     onHoveredChanged: {
@@ -80,7 +76,11 @@ ComboBox {
     }
 
     Component.onCompleted: {
-        popup.background.color = "#2a2e36"
+        popup.background.color = Qt.binding(function() { return Theme.cardRaised })
+        popup.background.radius = Qt.binding(function() { return Theme.radiusSmall + 2 })
+        popup.background.border.width = 1
+        popup.background.border.color = Qt.binding(function() { return Theme.cardBorder })
+        popup.padding = 6
     }
     Connections {
     target: OverlayController 

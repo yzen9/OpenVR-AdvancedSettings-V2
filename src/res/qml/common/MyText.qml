@@ -3,6 +3,6 @@ import QtQuick.Controls.Basic
 import ovras.advsettings
 
 Text {
-    color: "#dcdedf"
-	font.pointSize: 16
+    color: Theme.text
+    font.pointSize: Theme.fontBody
 }
