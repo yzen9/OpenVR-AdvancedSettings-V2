@@ -7,8 +7,8 @@ constexpr auto applicationName = "OVR Advanced Settings";
 constexpr const char* applicationKey = "steam.overlay.1009850";
 constexpr const char* applicationDisplayName = "OVR Advanced Settings";
 constexpr const char* versionCheckUrl
-    = "https://raw.githubusercontent.com/OpenVR-Advanced-Settings/"
-      "OpenVR-AdvancedSettings/master/ver/versioncheck.json";
+    = "https://raw.githubusercontent.com/yzen9/"
+      "OpenVR-AdvancedSettings-V2/master/ver/versioncheck.json";
 
 constexpr const char* applicationVersionString = APPLICATION_VERSION;
 

@@ -163,6 +163,22 @@ jobs:
         shell: bash
         run: cmake --install out/build/x64-Release --component symbols --prefix "out/${{ steps.ver.outputs.name }}-symbols"
 
+      # Inno Setup installer: installs to Program Files, registers the app
+      # with SteamVR and unregisters it on uninstall.
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" `
+                  "/DSourceDir=$PWD\out\${{ steps.ver.outputs.name }}" `
+                  "/DOutputDir=$PWD\out\installer" `
+                  installer\windows\AdvancedSettings.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem out\installer
+
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.ver.outputs.name }}
@@ -173,6 +189,12 @@ jobs:
         with:
           name: ${{ steps.ver.outputs.name }}-symbols
           path: out/${{ steps.ver.outputs.name }}-symbols
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ steps.ver.outputs.name }}-setup
+          path: out/installer/*.exe
           if-no-files-found: error
           retention-days: 90
 
@@ -253,10 +275,20 @@ jobs:
           mv out/build/linux-clang-Release/deploy/Release "out/${{ steps.ver.outputs.name }}"
           tar -C out -czf "out/${{ steps.ver.outputs.name }}.tar.gz" "${{ steps.ver.outputs.name }}"
 
+      # Debian package: the app in /opt, a launcher in /usr/bin and a menu entry.
+      - name: Debian package
+        run: |
+          bash installer/linux/build-deb.sh "out/${{ steps.ver.outputs.name }}" \
+            "${{ steps.ver.outputs.version }}" "${{ matrix.arch == 'x64' && 'amd64' || 'arm64' }}" out/deb
+          dpkg-deb --info out/deb/*.deb
+          dpkg-deb --contents out/deb/*.deb | head -20
+
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.ver.outputs.name }}
-          path: out/${{ steps.ver.outputs.name }}.tar.gz
+          path: |
+            out/${{ steps.ver.outputs.name }}.tar.gz
+            out/deb/*.deb
           if-no-files-found: error
 
   # Pushing a tag like v6.2.4 creates a draft release with all builds attached
@@ -268,6 +300,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/download-artifact@v8.0.2
         with:
           path: dist
@@ -277,10 +311,12 @@ jobs:
           mkdir release
           cd dist
           for d in *; do
-            if [[ "$d" == *-windows-* ]]; then
+            if [[ "$d" == *-setup ]]; then
+              cp "$d"/*.exe ../release/
+            elif [[ "$d" == *-windows-* ]]; then
               zip -qr "../release/$d.zip" "$d"
             else
-              cp "$d"/*.tar.gz ../release/
+              cp "$d"/*.tar.gz "$d"/*.deb ../release/
             fi
           done
           ls -l ../release
@@ -290,5 +326,6 @@ jobs:
       - uses: softprops/action-gh-release@v3.0.5
         with:
           draft: true
+          body_path: docs/release-notes.md
           generate_release_notes: true
           files: release/*

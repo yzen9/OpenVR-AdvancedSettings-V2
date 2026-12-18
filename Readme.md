@@ -7,10 +7,41 @@
 # OpenVR Advanced Settings Overlay
 Adds an overlay to the OpenVR dashboard that allows access to advanced settings and useful utilities.
 
-**Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](docs/v2.md).
+**Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](docs/v2.md) for the details and [the release notes](docs/release-notes.md) for every change since 6.2.4.
+
+## Version 2 screenshots
+
+| | |
+|---|---|
+| ![Dashboard](docs/screenshots/v2/01-dashboard.png) | ![Performance](docs/screenshots/v2/02-performance.png) |
+| **Dashboard**: frame timing, headset, tracked devices, checks and profiles | **Performance**: live frame times with history, presets, resolution, refresh rate |
+| ![Visuals](docs/screenshots/v2/03-visuals.png) | ![Diagnostics](docs/screenshots/v2/04-diagnostics.png) |
+| **Visuals**: theme, accent, layout and readability | **Diagnostics**: health checks and environment |
+| ![Devices](docs/screenshots/v2/05-devices.png) | ![Controllers](docs/screenshots/v2/06-controllers.png) |
+| **Devices**: tracking state and batteries | **Controllers**: battery, serial, vibration test, bindings |
+| ![Profiles](docs/screenshots/v2/07-profiles.png) | ![Settings](docs/screenshots/v2/08-settings.png) |
+| **Profiles**: list and detail, apply, duplicate, export | **Settings**: language, startup, sounds, about and credits |
+| ![Light theme](docs/screenshots/v2/09-light.png) | ![AMOLED theme](docs/screenshots/v2/10-amoled.png) |
+| Light theme | AMOLED theme |
+
+## Download
+
+Get the installers from the [releases page](https://github.com/yzen9/OpenVR-AdvancedSettings-V2/releases):
+
+| Platform | File |
+|---|---|
+| Windows x64 | `AdvancedSettings-<version>-windows-x64-setup.exe` (installer) or `AdvancedSettings-<version>-windows-x64.zip` (portable) |
+| Linux x64 | `openvr-advancedsettings_<version>_amd64.deb` or `AdvancedSettings-<version>-linux-x64.tar.gz` |
+| Linux arm64 | `openvr-advancedsettings_<version>_arm64.deb` or `AdvancedSettings-<version>-linux-arm64.tar.gz` |
+
+There is no 32-bit Windows build: SteamVR only runs on 64-bit Windows.
+
+The version 6 screenshot below shows the overlay in the headset.
 
 ![Example Screenshot](docs/screenshots/InVRScreenshot.png)
 
+* [Version 2 screenshots](#version-2-screenshots)
+* [Download](#download)
 * [Features](#features)
 * [Usage](#usage)
   * [Windows](#windows)
@@ -97,9 +128,11 @@ Get it on Steam at [OVR Advanced Settings](https://store.steampowered.com/app/10
 
 ### Standalone
 
-Download the newest standalone archive from the [release section](https://github.com/OpenVR-Advanced-Settings/OpenVR-AdvancedSettings/releases) and unpack the archive.
+**Installer:** run `AdvancedSettings-<version>-windows-x64-setup.exe` from the [releases page](https://github.com/yzen9/OpenVR-AdvancedSettings-V2/releases). It installs to Program Files, registers the overlay with SteamVR and adds an uninstaller.
 
-To install for the first time simply start AdvancedSettings.exe once while SteamVR is running. It will register with SteamVR and automatically starts whenever SteamVR starts (Can be disabled in the settings).
+**Portable:** download the `.zip` from the same page and unpack it.
+
+To install the portable version for the first time simply start AdvancedSettings.exe once while SteamVR is running. It will register with SteamVR and automatically starts whenever SteamVR starts (Can be disabled in the settings).
 
 To upgrade an existing installation first stop SteamVR and delete the old application folder (or override it). Then start SteamVR and run AdvancedSettings.exe once.
 
@@ -113,7 +146,9 @@ Get it on Steam at [OVR Advanced Settings](https://store.steampowered.com/app/10
 
 ### Standalone Linux
 
-Download the newest standalone archive from the [release section](https://github.com/OpenVR-Advanced-Settings/OpenVR-AdvancedSettings/releases) and unpack the archive.
+**Debian and Ubuntu:** download the `.deb` for your architecture from the [releases page](https://github.com/yzen9/OpenVR-AdvancedSettings-V2/releases) and install it with `sudo apt install ./openvr-advancedsettings_<version>_amd64.deb`. The app goes to `/opt/openvr-advancedsettings` with an `AdvancedSettings` launcher and a menu entry.
+
+**Other distributions:** download the `.tar.gz` from the same page and unpack it.
 
 In the standalone version of linux some Libraries may be required and not included in the build, these should in most cases be included with most linux distributions.
 
