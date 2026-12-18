@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 import ovras.advsettings
 
-// Coloured status capsule: "ok", "warn", "error", "info", "off".
-Rectangle {
+// Inline status: a small dot and a word. "ok", "warn", "error", "info", "off".
+// Only used where the state isn't already obvious from the content.
+Item {
     id: pill
     property string status: "ok"
     property string text: ""
@@ -15,26 +16,25 @@ Rectangle {
                                 : status === "info" ? Theme.accent
                                 : Theme.textMuted
 
-    implicitHeight: compact ? 26 : 32
-    implicitWidth: row.implicitWidth + (compact ? 18 : 24)
-    radius: height / 2
-    color: Theme.withAlpha(tone, Theme.isLight ? 0.12 : 0.15)
+    implicitHeight: row.implicitHeight
+    implicitWidth: row.implicitWidth
 
     RowLayout {
         id: row
-        anchors.centerIn: parent
-        spacing: 8
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 7
         Rectangle {
-            Layout.preferredWidth: 8
-            Layout.preferredHeight: 8
-            radius: 4
+            Layout.preferredWidth: 7
+            Layout.preferredHeight: 7
+            Layout.alignment: Qt.AlignVCenter
+            radius: 3.5
             color: pill.tone
         }
         Text {
             text: pill.text
-            color: pill.status === "off" ? Theme.textMuted : pill.tone
-            font.pointSize: pill.compact ? Theme.fontCaption : Theme.fontCaption + 1
-            font.weight: Font.DemiBold
+            color: pill.status === "off" ? Theme.textMuted : Theme.textSecondary
+            font.pointSize: Theme.fontCaption + (pill.compact ? 0 : 0.5)
+            font.weight: Font.Medium
         }
     }
 }

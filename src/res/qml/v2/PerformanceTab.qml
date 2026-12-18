@@ -4,9 +4,11 @@ import QtQuick.Layouts
 import ovras.advsettings
 import "../common"
 import ".."
+import "hardware.js" as Hardware
 
-// VR performance: presets, live frame timing, rendering and refresh rate.
-// Controls only appear for settings SteamVR really exposes on this system.
+// VR performance: live frame timing, rendering presets, resolution, motion
+// smoothing and refresh rate. Controls only appear for settings SteamVR
+// really exposes on this system.
 TabPage {
     id: perf
     title: qsTr("Performance")
@@ -15,29 +17,25 @@ TabPage {
               : qsTr("Frame timing, resolution and refresh rate")
     tabs: [qsTr("Optimization"), qsTr("Session statistics")]
 
-    headerTrailing: [
-        StatusPill {
-            status: PerformanceTabController.performanceState === 3 ? "error"
-                  : PerformanceTabController.performanceState === 2 ? "warn"
-                  : PerformanceTabController.performanceState === 1 ? "ok" : "off"
-            text: PerformanceTabController.performanceState === 3 ? qsTr("Over budget")
-                : PerformanceTabController.performanceState === 2 ? qsTr("Tight")
-                : PerformanceTabController.performanceState === 1 ? qsTr("Smooth")
-                : qsTr("Idle")
-        }
-    ]
-
     function fmt(v, d) { return (v === undefined || isNaN(v)) ? "–" : Number(v).toFixed(d) }
 
+    function loadStatus(ms) {
+        var budget = PerformanceTabController.frameBudgetMs
+        if (!PerformanceTabController.statsAvailable || budget <= 0) return ""
+        return ms > budget ? "error" : ms > budget * 0.85 ? "warn" : ""
+    }
+
+    readonly property bool live: PerformanceTabController.statsAvailable
+
     readonly property var presets: [
-        { id: "auto", name: qsTr("Automatic"), icon: "sparkle",
-          text: qsTr("SteamVR picks the resolution for your GPU.") },
-        { id: "performance", name: qsTr("Performance"), icon: "performance",
-          text: qsTr("80% resolution, motion smoothing on. Maximum frame rate.") },
-        { id: "balanced", name: qsTr("Balanced"), icon: "contrast",
-          text: qsTr("Native 100% resolution, motion smoothing on.") },
-        { id: "quality", name: qsTr("Visual Quality"), icon: "eye",
-          text: qsTr("150% resolution with filtering. Needs GPU headroom.") }
+        { id: "auto", name: qsTr("Automatic"),
+          text: qsTr("SteamVR picks the render resolution for your GPU.") },
+        { id: "performance", name: qsTr("Performance"),
+          text: qsTr("80 % resolution, motion smoothing on, filtering off.") },
+        { id: "balanced", name: qsTr("Balanced"),
+          text: qsTr("100 % resolution, motion smoothing and filtering on.") },
+        { id: "quality", name: qsTr("Visual quality"),
+          text: qsTr("150 % resolution with filtering. Needs GPU headroom.") }
     ]
 
     // SteamVR recomputes the recommended size shortly after a change.
@@ -48,194 +46,106 @@ TabPage {
     }
 
     ScrollPage {
-        // ------------------------------------------------ optimization
-        Card {
-            title: qsTr("Optimization profile")
-            subtitle: qsTr("Presets only change SteamVR's own rendering settings and can be undone at any time.")
-            iconName: "sparkle"
-            active: PerformanceTabController.activePreset.length > 0
-
-            GridLayout {
-                Layout.fillWidth: true
-                columns: 4
-                columnSpacing: 12
-                rowSpacing: 12
-
-                Repeater {
-                    model: perf.presets
-                    delegate: Button {
-                        id: presetButton
-                        required property var modelData
-                        readonly property bool selected: PerformanceTabController.activePreset === modelData.id
-                        readonly property bool recommended: PerformanceTabController.recommendedPreset === modelData.id
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        implicitHeight: presetColumn.implicitHeight + 32
-                        hoverEnabled: true
-                        padding: 16
-                        background: Rectangle {
-                            radius: Theme.radius
-                            color: presetButton.selected ? Theme.accentSoft
-                                 : (presetButton.hovered || presetButton.activeFocus) ? Theme.controlHover : Theme.surfaceAlt
-                            border.width: presetButton.selected ? 2 : 1
-                            border.color: presetButton.selected ? Theme.accent : Theme.cardBorder
-                            Behavior on color { ColorAnimation { duration: Theme.durationFast } }
-                        }
-                        contentItem: ColumnLayout {
-                            id: presetColumn
-                            spacing: 8
-                            RowLayout {
-                                Layout.fillWidth: true
-                                Icon {
-                                    name: presetButton.modelData.icon
-                                    color: presetButton.selected ? Theme.accent : Theme.textSecondary
-                                    size: 24
-                                }
-                                Item { Layout.fillWidth: true }
-                                Icon {
-                                    visible: presetButton.selected
-                                    name: "success"
-                                    color: Theme.accent
-                                    size: 22
-                                }
-                            }
-                            Text {
-                                Layout.fillWidth: true
-                                text: presetButton.modelData.name
-                                color: Theme.textStrong
-                                font.pointSize: Theme.fontBody
-                                font.weight: Font.DemiBold
-                                elide: Text.ElideRight
-                            }
-                            Text {
-                                Layout.fillWidth: true
-                                text: presetButton.modelData.text
-                                color: Theme.textMuted
-                                font.pointSize: Theme.fontCaption
-                                wrapMode: Text.WordWrap
-                                maximumLineCount: 3
-                            }
-                            StatusPill {
-                                visible: presetButton.recommended && !presetButton.selected
-                                compact: true
-                                status: "info"
-                                text: qsTr("Recommended")
-                            }
-                        }
-                        onClicked: {
-                            OverlayController.playActivationSound()
-                            if (PerformanceTabController.applyPreset(modelData.id)) {
-                                root.toast(qsTr("%1 preset applied").arg(modelData.name), 1)
-                                displayRefresh.restart()
-                            }
-                        }
-                    }
-                }
-            }
-
-            Banner {
-                Layout.topMargin: 6
-                tone: PerformanceTabController.performanceState === 3 ? "error"
-                    : PerformanceTabController.performanceState === 2 ? "warn" : "accent"
-                title: qsTr("Recommendation")
-                text: PerformanceTabController.recommendation
-                MyPushButton {
-                    visible: PerformanceTabController.recommendedPreset.length > 0
-                             && PerformanceTabController.recommendedPreset !== PerformanceTabController.activePreset
-                    text: qsTr("Apply")
-                    kind: "primary"
-                    onClicked: {
-                        if (PerformanceTabController.applyPreset(PerformanceTabController.recommendedPreset)) {
-                            root.toast(qsTr("Recommended preset applied"), 1)
-                            displayRefresh.restart()
-                        }
-                    }
-                }
-            }
-        }
-
         // ------------------------------------------------ frame timing
         Card {
             title: qsTr("Frame timing")
-            subtitle: PerformanceTabController.statsAvailable
+            subtitle: perf.live
                       ? qsTr("Averaged over the last half second, measured by the SteamVR compositor")
-                      : qsTr("No VR application is rendering right now")
-            iconName: "clock"
-            active: PerformanceTabController.statsAvailable
+                      : qsTr("No VR application is rendering. Readings appear when one starts.")
             headerTrailing: MyPushButton {
                 text: qsTr("Reset counters")
                 kind: "ghost"
-                iconName: "refresh"
                 onClicked: PerformanceTabController.resetSessionCounters()
             }
 
             GridLayout {
                 Layout.fillWidth: true
-                columns: 4
-                columnSpacing: 12
+                Layout.topMargin: 4
+                columns: 6
+                columnSpacing: 24
                 rowSpacing: 12
-                Repeater {
-                    model: [
-                        { label: qsTr("Application"), value: PerformanceTabController.statsAvailable ? perf.fmt(PerformanceTabController.appFps, 1) : "–", unit: qsTr("fps") },
-                        { label: qsTr("Compositor"), value: PerformanceTabController.statsAvailable ? perf.fmt(PerformanceTabController.compositorFps, 1) : "–", unit: qsTr("fps") },
-                        { label: qsTr("Dropped (session)"), value: String(PerformanceTabController.droppedFramesSession), unit: "" },
-                        { label: qsTr("Reprojected (session)"), value: String(PerformanceTabController.reprojectedFramesSession), unit: "" }
-                    ]
-                    delegate: Rectangle {
-                        required property var modelData
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        implicitHeight: 76
-                        radius: Theme.radiusSmall + 2
-                        color: Theme.surfaceAlt
-                        ColumnLayout {
-                            anchors.fill: parent
-                            anchors.margins: 14
-                            spacing: 2
-                            Text {
-                                text: modelData.label
-                                color: Theme.textMuted
-                                font.pointSize: Theme.fontCaption
-                            }
-                            RowLayout {
-                                spacing: 5
-                                Text {
-                                    text: modelData.value
-                                    color: Theme.textStrong
-                                    font.pointSize: Theme.fontTitle
-                                    font.weight: Font.DemiBold
-                                    font.features: { "tnum": 1 }
-                                }
-                                Text {
-                                    text: modelData.unit
-                                    color: Theme.textMuted
-                                    font.pointSize: Theme.fontCaption
-                                }
-                            }
-                        }
-                    }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("Application")
+                    available: perf.live
+                    value: perf.fmt(PerformanceTabController.appFps, 1)
+                    unit: qsTr("fps")
+                }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("Compositor")
+                    available: perf.live
+                    value: perf.fmt(PerformanceTabController.compositorFps, 1)
+                    unit: qsTr("fps")
+                }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("GPU frame time")
+                    available: perf.live
+                    value: perf.fmt(PerformanceTabController.appGpuMs, 1)
+                    unit: "ms"
+                    status: perf.loadStatus(PerformanceTabController.appGpuMs)
+                }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("CPU frame time")
+                    available: perf.live
+                    value: perf.fmt(PerformanceTabController.appCpuMs, 1)
+                    unit: "ms"
+                    status: perf.loadStatus(PerformanceTabController.appCpuMs)
+                }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("Dropped frames")
+                    value: String(PerformanceTabController.droppedFramesSession)
+                    note: qsTr("This session")
+                }
+                StatTile {
+                    Layout.preferredWidth: 1
+                    Layout.alignment: Qt.AlignTop
+                    label: qsTr("Reprojected")
+                    value: String(PerformanceTabController.reprojectedFramesSession)
+                    note: qsTr("This session")
                 }
             }
 
+            // Legend
             RowLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: 10
-                spacing: 18
+                Layout.topMargin: 18
+                spacing: 20
                 Repeater {
                     model: [
-                        { name: qsTr("GPU %1 ms").arg(perf.fmt(PerformanceTabController.appGpuMs, 1)), color: Theme.accent },
-                        { name: qsTr("CPU %1 ms").arg(perf.fmt(PerformanceTabController.appCpuMs, 1)), color: Theme.textMuted },
-                        { name: qsTr("Budget %1 ms").arg(perf.fmt(PerformanceTabController.frameBudgetMs, 1)), color: Theme.warning }
+                        { name: qsTr("Application GPU"), color: Theme.accent, dashed: false },
+                        { name: qsTr("Application CPU"), color: Theme.textSecondary, dashed: false },
+                        { name: qsTr("Frame budget %1 ms").arg(perf.fmt(PerformanceTabController.frameBudgetMs, 1)), color: Theme.warning, dashed: true }
                     ]
                     delegate: RowLayout {
+                        id: legendEntry
                         required property var modelData
                         spacing: 8
-                        Rectangle { Layout.preferredWidth: 14; Layout.preferredHeight: 4; radius: 2; color: modelData.color }
-                        Text { text: modelData.name; color: Theme.textSecondary; font.pointSize: Theme.fontCaption + 1 }
+                        Row {
+                            spacing: 2
+                            Repeater {
+                                model: legendEntry.modelData.dashed ? 3 : 1
+                                Rectangle {
+                                    width: legendEntry.modelData.dashed ? 4 : 16
+                                    height: 2
+                                    color: legendEntry.modelData.color
+                                }
+                            }
+                        }
+                        Text { text: legendEntry.modelData.name; color: Theme.textSecondary; font.pointSize: Theme.fontCaption }
                     }
                 }
                 Item { Layout.fillWidth: true }
                 Text {
+                    visible: perf.live
                     text: qsTr("Compositor GPU %1 ms").arg(perf.fmt(PerformanceTabController.compositorGpuMs, 1))
                     color: Theme.textMuted
                     font.pointSize: Theme.fontCaption
@@ -244,21 +154,112 @@ TabPage {
 
             Sparkline {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 130
-                Layout.topMargin: 6
+                Layout.preferredHeight: 160
+                Layout.topMargin: 8
                 visible: PerformanceTabController.gpuHistory.length > 1
                 series: PerformanceTabController.gpuHistory
                 secondary: PerformanceTabController.cpuHistory
                 budget: PerformanceTabController.frameBudgetMs
                 capacity: 90
+                spanSeconds: 45
             }
             Text {
                 visible: PerformanceTabController.gpuHistory.length <= 1
                 Layout.fillWidth: true
-                Layout.topMargin: 6
-                text: qsTr("The graph fills in while a VR application renders.")
+                Layout.topMargin: 8
+                text: qsTr("The frame time history is recorded while a VR application renders and this panel is open.")
                 color: Theme.textMuted
-                font.pointSize: Theme.fontCaption + 1
+                font.pointSize: Theme.fontCaption
+                wrapMode: Text.WordWrap
+            }
+        }
+
+        // ------------------------------------------------ presets
+        Card {
+            title: qsTr("Rendering preset")
+            subtitle: qsTr("Presets only change SteamVR's own rendering settings and can be changed back at any time.")
+
+            ButtonGroup { id: presetGroup }
+            Repeater {
+                model: perf.presets
+                delegate: Button {
+                    id: presetRow
+                    required property var modelData
+                    required property int index
+                    readonly property bool selected: PerformanceTabController.activePreset === modelData.id
+                    readonly property bool suggested: PerformanceTabController.recommendedPreset === modelData.id
+                    Layout.fillWidth: true
+                    implicitHeight: Math.max(Theme.rowHeight, presetLine.implicitHeight + 16)
+                    hoverEnabled: true
+                    padding: 0
+                    background: Rectangle {
+                        color: presetRow.hovered ? Theme.hover : "transparent"
+                        radius: Theme.radiusSmall
+                        border.width: presetRow.visualFocus ? 2 : 0
+                        border.color: Theme.accent
+                        Rectangle {
+                            visible: presetRow.index > 0
+                            width: parent.width
+                            height: 1
+                            color: Theme.divider
+                        }
+                    }
+                    contentItem: RowLayout {
+                        id: presetLine
+                        spacing: 14
+                        // Radio mark
+                        Rectangle {
+                            Layout.leftMargin: 8
+                            Layout.preferredWidth: 18
+                            Layout.preferredHeight: 18
+                            radius: 9
+                            color: "transparent"
+                            border.width: presetRow.selected ? 5 : 1.5
+                            border.color: presetRow.selected ? Theme.accent : Theme.textMuted
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+                            Text {
+                                text: presetRow.modelData.name
+                                color: Theme.textStrong
+                                font.pointSize: Theme.fontBody
+                                font.weight: presetRow.selected ? Font.DemiBold : Font.Normal
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: presetRow.modelData.text
+                                color: Theme.textMuted
+                                font.pointSize: Theme.fontCaption
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+                        Text {
+                            visible: presetRow.suggested && !presetRow.selected
+                            Layout.rightMargin: 8
+                            text: qsTr("Suggested for this session")
+                            color: Theme.accent
+                            font.pointSize: Theme.fontCaption
+                            font.weight: Font.Medium
+                        }
+                    }
+                    onClicked: {
+                        if (selected) return
+                        OverlayController.playActivationSound()
+                        if (PerformanceTabController.applyPreset(modelData.id)) {
+                            root.toast(qsTr("%1 preset applied").arg(modelData.name), 1)
+                            displayRefresh.restart()
+                        }
+                    }
+                }
+            }
+
+            Banner {
+                Layout.topMargin: 12
+                tone: PerformanceTabController.performanceState === 3 ? "error"
+                    : PerformanceTabController.performanceState === 2 ? "warn" : "info"
+                title: qsTr("Assessment")
+                text: PerformanceTabController.recommendation
             }
         }
 
@@ -271,12 +272,10 @@ TabPage {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
-                title: qsTr("Rendering")
+                title: qsTr("Resolution and smoothing")
                 subtitle: PerformanceTabController.renderWidth > 0
-                          ? qsTr("Per eye: %1 × %2").arg(PerformanceTabController.renderWidth).arg(PerformanceTabController.renderHeight)
-                          : ""
-                iconName: "resolution"
-                active: VideoTabController.allowSupersampleOverride
+                          ? qsTr("Applications render %1 × %2 per eye").arg(PerformanceTabController.renderWidth).arg(PerformanceTabController.renderHeight)
+                          : qsTr("Render size not reported")
 
                 SettingRow {
                     divider: false
@@ -291,82 +290,53 @@ TabPage {
                         }
                     }
                 }
-                SettingRow {
+                SliderRow {
+                    enabled: VideoTabController.allowSupersampleOverride
                     label: qsTr("Render resolution")
-                    description: qsTr("Supersampling, %1 of the headset's native resolution").arg(Math.round(ssSlider.value * 100) + "%")
-                    dimmed: !VideoTabController.allowSupersampleOverride
-                    MyText {
-                        text: Math.round(ssSlider.value * 100) + "%"
-                        color: Theme.textStrong
-                        font.weight: Font.DemiBold
-                        Layout.preferredWidth: 60
-                        horizontalAlignment: Text.AlignRight
-                    }
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 10
-                    MyPushButton {
-                        text: "−"
-                        Layout.preferredWidth: Theme.controlHeight
-                        enabled: VideoTabController.allowSupersampleOverride
-                        onClicked: { ssSlider.value = Math.max(ssSlider.from, ssSlider.value - 0.1); ssSlider.commit() }
-                    }
-                    MySlider {
-                        id: ssSlider
-                        Layout.fillWidth: true
-                        from: 0.2
-                        to: 3.0
-                        stepSize: 0.05
-                        enabled: VideoTabController.allowSupersampleOverride
-                        value: VideoTabController.superSampling
-                        function commit() {
-                            if (Math.abs(value - VideoTabController.superSampling) > 0.001) {
-                                VideoTabController.superSampling = value
-                                displayRefresh.restart()
-                            }
-                        }
-                        // Applied on release: SteamVR writes its settings file on every change.
-                        onPressedChanged: if (!pressed) commit()
-                        Connections {
-                            target: VideoTabController
-                            function onSuperSamplingChanged() { if (!ssSlider.pressed) ssSlider.value = VideoTabController.superSampling }
-                        }
-                    }
-                    MyPushButton {
-                        text: "+"
-                        Layout.preferredWidth: Theme.controlHeight
-                        enabled: VideoTabController.allowSupersampleOverride
-                        onClicked: { ssSlider.value = Math.min(ssSlider.to, ssSlider.value + 0.1); ssSlider.commit() }
-                    }
-                }
-                SettingRow {
-                    label: qsTr("Advanced supersample filtering")
-                    description: qsTr("Sharper downsampling when rendering above 100%")
-                    Toggle {
-                        value: VideoTabController.allowSupersampleFiltering
-                        onUserToggled: function(on) { VideoTabController.allowSupersampleFiltering = on }
+                    description: VideoTabController.allowSupersampleOverride
+                                 ? qsTr("Percentage of the headset's recommended resolution")
+                                 : qsTr("Turn on manual resolution to change it")
+                    from: 0.2
+                    to: 3.0
+                    stepSize: 0.05
+                    buttonStep: 0.1
+                    value: VideoTabController.superSampling
+                    format: function(v) { return Math.round(v * 100) + " %" }
+                    onCommitted: function(v) {
+                        VideoTabController.superSampling = v
+                        displayRefresh.restart()
                     }
                 }
                 SettingRow {
                     visible: PerformanceTabController.motionSmoothingSupported
                     label: qsTr("Motion smoothing")
                     description: PerformanceTabController.motionSmoothingActive
-                                 ? qsTr("Active now: synthesizing frames the application misses")
+                                 ? qsTr("Active: synthesizing frames the application misses")
                                  : qsTr("Synthesizes frames when the application can't keep up")
                     Toggle {
                         value: VideoTabController.motionSmoothing
                         onUserToggled: function(on) { VideoTabController.motionSmoothing = on }
                     }
                 }
-                Text {
+                SettingRow {
                     visible: !PerformanceTabController.motionSmoothingSupported
-                    Layout.fillWidth: true
-                    Layout.topMargin: 8
-                    text: qsTr("Motion smoothing isn't supported by this headset or GPU, so its control is hidden.")
-                    color: Theme.textMuted
-                    font.pointSize: Theme.fontCaption
-                    wrapMode: Text.WordWrap
+                    label: qsTr("Motion smoothing")
+                    description: qsTr("Not supported by this headset or GPU")
+                    enabled: false
+                }
+                Disclosure {
+                    title: qsTr("Advanced")
+                    summary: VideoTabController.allowSupersampleFiltering
+                             ? qsTr("Supersample filtering on") : qsTr("Supersample filtering off")
+                    SettingRow {
+                        divider: false
+                        label: qsTr("Advanced supersample filtering")
+                        description: qsTr("Sharper downsampling when rendering above 100 %")
+                        Toggle {
+                            value: VideoTabController.allowSupersampleFiltering
+                            onUserToggled: function(on) { VideoTabController.allowSupersampleFiltering = on }
+                        }
+                    }
                 }
             }
 
@@ -379,21 +349,10 @@ TabPage {
                 subtitle: PerformanceTabController.refreshRate > 0
                           ? qsTr("The headset runs at %1 Hz").arg(Math.round(PerformanceTabController.refreshRate))
                           : qsTr("Not reported by the headset")
-                iconName: "wave"
-                active: PerformanceTabController.refreshRateSelectable
 
-                Text {
-                    Layout.fillWidth: true
-                    visible: PerformanceTabController.refreshRateSelectable
-                    text: qsTr("Rates offered by this headset. Higher is smoother but shrinks the frame budget.")
-                    color: Theme.textMuted
-                    font.pointSize: Theme.fontCaption + 0.5
-                    wrapMode: Text.WordWrap
-                }
                 Flow {
                     Layout.fillWidth: true
-                    Layout.topMargin: 12
-                    spacing: 10
+                    spacing: 8
                     visible: PerformanceTabController.refreshRateSelectable
                     Repeater {
                         model: PerformanceTabController.availableRefreshRates
@@ -411,22 +370,19 @@ TabPage {
                         }
                     }
                 }
-                SettingRow {
-                    Layout.topMargin: 8
-                    visible: PerformanceTabController.refreshRateSelectable
-                    label: qsTr("Frame budget")
-                    description: qsTr("Time each frame may take at the current rate")
-                    MyText {
-                        text: perf.fmt(PerformanceTabController.frameBudgetMs, 2) + " ms"
-                        color: Theme.textStrong
-                        font.weight: Font.DemiBold
-                    }
+                KeyValueRow {
+                    Layout.topMargin: 10
+                    visible: PerformanceTabController.refreshRate > 0
+                    label: qsTr("Frame budget at this rate")
+                    value: perf.fmt(PerformanceTabController.frameBudgetMs, 2) + " ms"
                 }
-                Banner {
+                Text {
                     visible: !PerformanceTabController.refreshRateSelectable
-                    tone: "info"
-                    title: qsTr("Fixed refresh rate")
-                    text: qsTr("This headset doesn't expose selectable refresh rates through OpenVR. Use the headset vendor's software to change it.")
+                    Layout.fillWidth: true
+                    text: qsTr("This headset doesn't offer selectable refresh rates through OpenVR. Use the headset vendor's software to change it.")
+                    color: Theme.textMuted
+                    font.pointSize: Theme.fontCaption
+                    wrapMode: Text.WordWrap
                 }
                 Banner {
                     visible: PerformanceTabController.refreshRateSelectable
@@ -435,7 +391,8 @@ TabPage {
                     Layout.topMargin: 8
                     tone: "warn"
                     title: qsTr("Change pending")
-                    text: qsTr("Some headsets switch only after SteamVR restarts.")
+                    text: qsTr("%1 Hz is requested. Some headsets switch only after SteamVR restarts.")
+                          .arg(Math.round(PerformanceTabController.preferredRefreshRate))
                 }
             }
         }

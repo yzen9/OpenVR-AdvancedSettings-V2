@@ -11,11 +11,11 @@ namespace advsettings
 namespace
 {
     constexpr int k_themeModeCount = 3;
-    constexpr int k_surfaceTintCount = 4;
+    constexpr int k_surfaceTintCount = 3;
     constexpr int k_cardStyleCount = 3;
     constexpr int k_densityCount = 3;
     constexpr int k_indicatorStyleCount = 2;
-    constexpr auto k_defaultAccent = "#3d9bff";
+    constexpr auto k_defaultAccent = "#3b8eea";
 
     QColor mixColors( const QColor& a, const QColor& b, double t )
     {
@@ -35,19 +35,11 @@ namespace
                + 0.0722 * static_cast<double>( c.blueF() );
     }
 
+    // 0 graphite (cool grey), 1 slate (blue grey). 2 is neutral grey and
+    // has no tint colour, see rebuildPalette().
     QColor tintColor( int tint )
     {
-        switch ( tint )
-        {
-        case 1:
-            return QColor( "#2f6bff" ); // Slate blue
-        case 2:
-            return QColor( "#8b5cf6" ); // Violet
-        case 3:
-            return QColor( "#808080" ); // Carbon, pure neutral
-        default:
-            return QColor( "#5b7aa8" ); // Graphite, slightly cool
-        }
+        return tint == 1 ? QColor( "#3a6fd8" ) : QColor( "#5b7290" );
     }
 } // namespace
 
@@ -462,7 +454,7 @@ void ThemeController::rebuildPalette()
         p.success = QColor( "#0f9f6e" );
         p.warning = QColor( "#c47f00" );
         p.danger = QColor( "#d9363e" );
-        p.shadow = QColor( 20, 30, 50, 40 );
+        p.shadow = QColor( 0, 0, 0, 0 );
     }
     else if ( mode == Amoled )
     {
@@ -512,15 +504,15 @@ void ThemeController::rebuildPalette()
         p.success = QColor( "#34d399" );
         p.warning = QColor( "#fbbf24" );
         p.danger = QColor( "#f87171" );
-        p.shadow = QColor( 0, 0, 0, 90 );
+        p.shadow = QColor( 0, 0, 0, 0 );
     }
 
     // Surface tint: a subtle hue shift of the neutral surfaces.
     const auto tint = tintColor( surfaceTint() );
-    const double tintAmount = mode == Light    ? 0.035
-                              : mode == Amoled ? 0.05
-                                               : 0.06;
-    if ( surfaceTint() != 3 )
+    const double tintAmount = mode == Light    ? 0.03
+                              : mode == Amoled ? 0.035
+                                               : 0.045;
+    if ( surfaceTint() != 2 )
     {
         for ( QColor* c : { &p.background,
                             &p.surface,
@@ -540,7 +532,7 @@ void ThemeController::rebuildPalette()
     }
     else
     {
-        // Carbon: strip the default cool cast for a true neutral grey.
+        // Neutral: strip the default cool cast for a true grey.
         for ( QColor* c : { &p.background,
                             &p.surface,
                             &p.surfaceAlt,
@@ -559,16 +551,17 @@ void ThemeController::rebuildPalette()
         }
     }
 
-    // Flat cards blend into the page, outlined cards keep a stronger border.
+    // Panel styles. Raised (default): a lighter surface with a hairline
+    // border. Outlined: page coloured panels, the border does the work.
+    // Flat: lighter surface, no border.
     if ( cardStyle() == Flat )
     {
-        p.card = mixColors( p.background, p.card, 0.55 );
         p.cardBorder = QColor( 0, 0, 0, 0 );
     }
     else if ( cardStyle() == Outlined )
     {
-        p.card = mixColors( p.background, p.card, 0.35 );
-        p.cardBorder = mixColors( p.cardBorder, p.textMuted, 0.25 );
+        p.card = mixColors( p.background, p.card, 0.25 );
+        p.cardBorder = mixColors( p.cardBorder, p.textMuted, 0.2 );
     }
 
     m_palette = p;
@@ -707,8 +700,10 @@ QColor ThemeController::mix( const QColor& a, const QColor& b, double t ) const
 
 QStringList ThemeController::accentPresets() const
 {
-    return { "#3d9bff", "#22d3ee", "#2dd4bf", "#4ade80", "#a3e635",
-             "#facc15", "#fb923c", "#f43f5e", "#ec4899", "#a78bfa" };
+    // Blue, teal, green, amber, orange, red, graphite: distinct hues with
+    // enough contrast on both dark and light surfaces.
+    return { "#3b8eea", "#1fa69a", "#2f9e5b", "#d4a017",
+             "#e07a2f", "#d9534f", "#7d8796" };
 }
 
 // ------------------------------------------------------------------ metrics
@@ -732,31 +727,31 @@ double ThemeController::radius() const
 }
 double ThemeController::radiusSmall() const
 {
-    return std::round( cornerRadius() * 0.6 );
+    return std::max( 2.0, std::round( cornerRadius() * 0.75 ) );
 }
 double ThemeController::controlHeight() const
 {
-    return std::round( 44.0 * elementScale() * densityFactor() );
+    return std::round( 40.0 * elementScale() * densityFactor() );
 }
 double ThemeController::rowHeight() const
 {
-    return std::round( 58.0 * elementScale() * densityFactor() );
+    return std::round( 54.0 * elementScale() * densityFactor() );
 }
 double ThemeController::spacing() const
 {
-    return std::round( 14.0 * densityFactor() );
+    return std::round( 12.0 * densityFactor() );
 }
 double ThemeController::cardPadding() const
 {
-    return std::round( 22.0 * densityFactor() );
+    return std::round( 20.0 * densityFactor() );
 }
 double ThemeController::pageMargin() const
 {
-    return std::round( 36.0 * densityFactor() );
+    return std::round( 32.0 * densityFactor() );
 }
 double ThemeController::fontCaption() const
 {
-    return 12.0 * textScale();
+    return 12.5 * textScale();
 }
 double ThemeController::fontBody() const
 {
@@ -764,27 +759,27 @@ double ThemeController::fontBody() const
 }
 double ThemeController::fontSubtitle() const
 {
-    return 17.0 * textScale();
+    return 16.0 * textScale();
 }
 double ThemeController::fontTitle() const
 {
-    return 20.0 * textScale();
+    return 17.0 * textScale();
 }
 double ThemeController::fontHeadline() const
 {
-    return 27.0 * textScale();
+    return 22.0 * textScale();
 }
 double ThemeController::fontDisplay() const
 {
-    return 38.0 * textScale();
+    return 28.0 * textScale();
 }
 int ThemeController::durationFast() const
 {
-    return animationsEnabled() ? 120 : 0;
+    return animationsEnabled() ? 100 : 0;
 }
 int ThemeController::durationNormal() const
 {
-    return animationsEnabled() ? 200 : 0;
+    return animationsEnabled() ? 160 : 0;
 }
 
 } // namespace advsettings

@@ -10,28 +10,26 @@ import ".."
 // headset display adjustments (brightness, color, overlay method).
 TabPage {
     id: visuals
-    title: qsTr("Visuals & Overlay")
+    title: qsTr("Visuals")
     subtitle: qsTr("Customize this overlay and adjust the headset image")
     tabs: [qsTr("Interface"), qsTr("Headset display")]
 
     readonly property var themeModes: [
-        { mode: 0, name: qsTr("Dark"), icon: "moon", bg: "#12151b", card: "#1c2028", text: "#e8ecf2" },
-        { mode: 1, name: qsTr("Light"), icon: "sun", bg: "#eef1f5", card: "#ffffff", text: "#1a1f29" },
-        { mode: 2, name: qsTr("AMOLED"), icon: "contrast", bg: "#000000", card: "#0c0d10", text: "#f2f4f8" }
+        { mode: 0, name: qsTr("Dark"), note: qsTr("Default"), bg: "#14171c", card: "#1d2128", text: "#e6e9ee" },
+        { mode: 1, name: qsTr("Light"), note: qsTr("Bright rooms"), bg: "#eceff3", card: "#ffffff", text: "#1b2029" },
+        { mode: 2, name: qsTr("AMOLED"), note: qsTr("True black for OLED"), bg: "#000000", card: "#0b0c0e", text: "#eef0f3" }
     ]
     readonly property var tints: [
-        { name: qsTr("Graphite"), color: "#5b7aa8" },
-        { name: qsTr("Slate"), color: "#2f6bff" },
-        { name: qsTr("Violet"), color: "#8b5cf6" },
-        { name: qsTr("Carbon"), color: "#808080" }
+        { name: qsTr("Graphite"), color: "#5b7290" },
+        { name: qsTr("Slate"), color: "#3a6fd8" },
+        { name: qsTr("Neutral"), color: "#808080" }
     ]
 
     ScrollPage {
         // ------------------------------------------------ theme
         Card {
             title: qsTr("Theme")
-            subtitle: qsTr("AMOLED uses true black, ideal for OLED headsets and low light")
-            iconName: "palette"
+            subtitle: qsTr("Applies to this window and to the panel in the headset")
 
             RowLayout {
                 Layout.fillWidth: true
@@ -44,60 +42,70 @@ TabPage {
                         readonly property bool selected: Theme.themeMode === modelData.mode
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
-                        implicitHeight: 148
                         hoverEnabled: true
-                        padding: 12
+                        padding: 10
+                        Accessible.name: modelData.name
                         background: Rectangle {
                             radius: Theme.radius
-                            color: themeButton.selected ? Theme.accentSoft
-                                 : themeButton.hovered ? Theme.controlHover : Theme.surfaceAlt
+                            color: themeButton.hovered && !themeButton.selected ? Theme.controlHover : "transparent"
                             border.width: themeButton.selected ? 2 : 1
-                            border.color: themeButton.selected ? Theme.accent : Theme.cardBorder
+                            border.color: themeButton.selected ? Theme.accent
+                                        : themeButton.visualFocus ? Theme.accent : Theme.cardBorder
                         }
                         contentItem: ColumnLayout {
                             spacing: 10
-                            // Miniature of the theme: page, card and text lines.
+                            // Miniature of the theme: page, panel, two text lines and a switch.
                             Rectangle {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 80
-                                radius: Math.max(4, Theme.radiusSmall)
+                                Layout.preferredHeight: 64
+                                radius: Theme.radiusSmall
                                 color: themeButton.modelData.bg
                                 border.width: 1
                                 border.color: Theme.cardBorder
                                 Rectangle {
-                                    x: 12; y: 12
-                                    width: parent.width - 24
-                                    height: parent.height - 24
-                                    radius: 6
+                                    x: 10; y: 10
+                                    width: parent.width - 20
+                                    height: parent.height - 20
+                                    radius: Math.max(2, Theme.radiusSmall - 2)
                                     color: themeButton.modelData.card
-                                    Column {
-                                        x: 10; y: 10
-                                        spacing: 6
-                                        Rectangle { width: 70; height: 6; radius: 3; color: themeButton.modelData.text }
-                                        Rectangle { width: 46; height: 6; radius: 3; color: themeButton.modelData.text; opacity: 0.45 }
-                                        Rectangle { width: 28; height: 10; radius: 5; color: Theme.accent }
+                                    Rectangle { x: 10; y: 11; width: 64; height: 5; radius: 1; color: themeButton.modelData.text }
+                                    Rectangle { x: 10; y: 22; width: 40; height: 5; radius: 1; color: themeButton.modelData.text; opacity: 0.45 }
+                                    Rectangle {
+                                        anchors.right: parent.right
+                                        anchors.rightMargin: 10
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: 22; height: 12; radius: 6
+                                        color: Theme.accent
                                     }
                                 }
                             }
                             RowLayout {
-                                spacing: 8
-                                Icon {
-                                    name: themeButton.modelData.icon
-                                    size: 18
-                                    color: themeButton.selected ? Theme.accent : Theme.textSecondary
+                                spacing: 10
+                                // Radio mark: the selection state is readable without color.
+                                Rectangle {
+                                    Layout.preferredWidth: 18
+                                    Layout.preferredHeight: 18
+                                    radius: 9
+                                    color: "transparent"
+                                    border.width: themeButton.selected ? 5 : 1.5
+                                    border.color: themeButton.selected ? Theme.accent : Theme.textMuted
                                 }
-                                Text {
+                                ColumnLayout {
                                     Layout.fillWidth: true
-                                    text: themeButton.modelData.name
-                                    color: Theme.textStrong
-                                    font.pointSize: Theme.fontBody
-                                    font.weight: Font.DemiBold
-                                }
-                                Icon {
-                                    visible: themeButton.selected
-                                    name: "check"
-                                    size: 18
-                                    color: Theme.accent
+                                    spacing: 0
+                                    Text {
+                                        text: themeButton.modelData.name
+                                        color: Theme.textStrong
+                                        font.pointSize: Theme.fontBody
+                                        font.weight: themeButton.selected ? Font.DemiBold : Font.Normal
+                                    }
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: themeButton.modelData.note
+                                        color: Theme.textMuted
+                                        font.pointSize: Theme.fontCaption
+                                        elide: Text.ElideRight
+                                    }
                                 }
                             }
                         }
@@ -112,17 +120,11 @@ TabPage {
             SettingRow {
                 Layout.topMargin: 8
                 label: qsTr("Surface tint")
-                description: qsTr("Subtle color cast of backgrounds and cards")
-                Repeater {
-                    model: visuals.tints
-                    delegate: Chip {
-                        required property var modelData
-                        required property int index
-                        text: modelData.name
-                        swatch: modelData.color
-                        selected: Theme.surfaceTint === index
-                        onClicked: Theme.setSurfaceTint(index, true)
-                    }
+                description: qsTr("Slight color cast of backgrounds and panels")
+                SegmentedControl {
+                    model: visuals.tints.map(function(t) { return t.name })
+                    currentIndex: Theme.surfaceTint
+                    onActivated: function(i) { Theme.setSurfaceTint(i, true) }
                 }
             }
         }
@@ -130,31 +132,30 @@ TabPage {
         // ------------------------------------------------ accent
         Card {
             title: qsTr("Accent color")
-            subtitle: qsTr("Used for selections, active cards, switches and sliders")
-            iconName: "sparkle"
+            subtitle: qsTr("Marks selections, switches that are on, sliders and focus")
 
-            Flow {
+            RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: 8
                 Repeater {
                     model: Theme.accentPresets()
                     delegate: Button {
                         id: swatchButton
                         required property string modelData
                         readonly property bool selected: Theme.accentColorName.toLowerCase() === modelData.toLowerCase()
-                        width: 52
-                        height: 52
+                        implicitWidth: 44
+                        implicitHeight: 44
                         hoverEnabled: true
+                        Accessible.name: modelData
                         background: Rectangle {
-                            radius: 26
+                            radius: Theme.radiusSmall
                             color: "transparent"
-                            border.width: swatchButton.selected ? 3 : (swatchButton.hovered ? 2 : 0)
+                            border.width: swatchButton.selected || swatchButton.visualFocus ? 2 : (swatchButton.hovered ? 1 : 0)
                             border.color: swatchButton.selected ? Theme.textStrong : Theme.textMuted
                             Rectangle {
-                                anchors.centerIn: parent
-                                width: 38
-                                height: 38
-                                radius: 19
+                                anchors.fill: parent
+                                anchors.margins: 5
+                                radius: Math.max(2, Theme.radiusSmall - 3)
                                 color: swatchButton.modelData
                             }
                         }
@@ -163,7 +164,7 @@ TabPage {
                                 anchors.centerIn: parent
                                 visible: swatchButton.selected
                                 name: "check"
-                                size: 20
+                                size: 18
                                 color: "#ffffff"
                             }
                         }
@@ -173,16 +174,17 @@ TabPage {
                         }
                     }
                 }
+                Item { Layout.fillWidth: true }
             }
 
             SettingRow {
                 Layout.topMargin: 8
                 label: qsTr("Custom color")
-                description: qsTr("Hex code such as #3d9bff. Invalid values are ignored.")
+                description: qsTr("Six-digit hex code, for example #3b8eea")
                 Rectangle {
-                    Layout.preferredWidth: 28
-                    Layout.preferredHeight: 28
-                    radius: 14
+                    Layout.preferredWidth: 24
+                    Layout.preferredHeight: 24
+                    radius: Theme.radiusSmall
                     color: Theme.accent
                 }
                 MyTextField {
@@ -213,15 +215,14 @@ TabPage {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 Layout.alignment: Qt.AlignTop
-                title: qsTr("Layout & shape")
+                title: qsTr("Layout")
                 subtitle: qsTr("Density, corners and card style")
-                iconName: "dashboard"
 
                 SettingRow {
                     divider: false
                     label: qsTr("Card style")
                     SegmentedControl {
-                        model: [qsTr("Elevated"), qsTr("Outlined"), qsTr("Flat")]
+                        model: [qsTr("Panel"), qsTr("Outlined"), qsTr("Flat")]
                         currentIndex: Theme.cardStyle
                         onActivated: function(i) { Theme.setCardStyle(i, true) }
                     }
@@ -235,21 +236,12 @@ TabPage {
                         onActivated: function(i) { Theme.setDensity(i, true) }
                     }
                 }
-                SettingRow {
-                    label: qsTr("Active indicator")
-                    description: qsTr("How cards show that their feature is on")
-                    SegmentedControl {
-                        model: [qsTr("Bar"), qsTr("Glow")]
-                        currentIndex: Theme.indicatorStyle
-                        onActivated: function(i) { Theme.setIndicatorStyle(i, true) }
-                    }
-                }
                 SliderRow {
                     label: qsTr("Corner radius")
                     from: 0
-                    to: 24
+                    to: 12
                     stepSize: 1
-                    buttonStep: 2
+                    buttonStep: 1
                     live: true
                     value: Theme.cornerRadius
                     format: function(v) { return Math.round(v) + " px" }
@@ -264,7 +256,6 @@ TabPage {
                 Layout.alignment: Qt.AlignTop
                 title: qsTr("Readability")
                 subtitle: qsTr("Sizes are tuned for reading in the headset")
-                iconName: "eye"
 
                 SliderRow {
                     divider: false
@@ -303,7 +294,6 @@ TabPage {
             subtitle: Theme.overlayControlsAvailable
                       ? qsTr("Size and opacity of this panel in the SteamVR dashboard")
                       : qsTr("Available when Advanced Settings runs inside the SteamVR dashboard")
-            iconName: "monitor"
 
             SliderRow {
                 visible: Theme.overlayControlsAvailable
@@ -347,7 +337,7 @@ TabPage {
             MyPushButton {
                 text: qsTr("Restore default appearance")
                 iconName: "restore"
-                kind: "ghost"
+                kind: "secondary"
                 onClicked: root.confirm(qsTr("Restore default appearance?"),
                                         qsTr("Theme, accent, sizes and overlay settings go back to their defaults."),
                                         qsTr("Restore"), false,

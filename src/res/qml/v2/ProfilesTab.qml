@@ -44,7 +44,7 @@ TabPage {
         { id: "gaming", name: qsTr("Gaming"), icon: "controller" },
         { id: "simulation", name: qsTr("Simulation"), icon: "monitor" },
         { id: "social", name: qsTr("Social VR"), icon: "globe" },
-        { id: "general", name: qsTr("General"), icon: "sparkle" },
+        { id: "general", name: qsTr("General"), icon: "settings" },
         { id: "custom", name: qsTr("Custom"), icon: "edit" }
     ]
 
@@ -199,7 +199,8 @@ TabPage {
                 Layout.preferredWidth: 5
                 Layout.alignment: Qt.AlignTop
                 title: qsTr("Your profiles")
-                subtitle: qsTr("%n profile(s)", "", ProfilesTabController.profiles.length)
+                subtitle: ProfilesTabController.profiles.length === 1 ? qsTr("1 profile")
+                          : qsTr("%1 profiles").arg(ProfilesTabController.profiles.length)
                 iconName: "profiles"
 
                 Repeater {
@@ -216,25 +217,20 @@ TabPage {
                         padding: 10
                         background: Rectangle {
                             radius: Theme.radiusSmall
-                            color: profileEntry.isSelected ? Theme.accentSoft
+                            color: profileEntry.isSelected ? Theme.controlHover
                                  : profileEntry.hovered ? Theme.hover : "transparent"
-                            border.width: profileEntry.isSelected ? 1 : 0
-                            border.color: Theme.withAlpha(Theme.accent, 0.5)
+                            border.width: profileEntry.visualFocus ? 2 : 0
+                            border.color: Theme.accent
                         }
                         contentItem: RowLayout {
                             id: entryRow
                             spacing: 12
-                            Rectangle {
-                                Layout.preferredWidth: 38
-                                Layout.preferredHeight: 38
-                                radius: Theme.radiusSmall
-                                color: Theme.withAlpha(Theme.accent, profileEntry.isActive ? 0.22 : 0.1)
-                                Icon {
-                                    anchors.centerIn: parent
-                                    name: profilesTab.categoryInfo(profileEntry.modelData.category).icon
-                                    size: 20
-                                    color: Theme.accent
-                                }
+                            Icon {
+                                Layout.alignment: Qt.AlignTop
+                                Layout.topMargin: 2
+                                name: profilesTab.categoryInfo(profileEntry.modelData.category).icon
+                                size: 18
+                                color: profileEntry.isSelected ? Theme.textStrong : Theme.icon
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -244,7 +240,7 @@ TabPage {
                                     text: profileEntry.modelData.name
                                     color: Theme.textStrong
                                     font.pointSize: Theme.fontBody
-                                    font.weight: Font.DemiBold
+                                    font.weight: profileEntry.isSelected ? Font.DemiBold : Font.Normal
                                     elide: Text.ElideRight
                                 }
                                 Text {
@@ -347,7 +343,7 @@ TabPage {
                         divider: index > 0
                         label: modelData.name
                         Text {
-                            text: qsTr("%n setting(s)", "", modelData.count)
+                            text: modelData.count === 1 ? qsTr("1 setting") : qsTr("%1 settings").arg(modelData.count)
                             color: Theme.textMuted
                             font.pointSize: Theme.fontCaption
                         }

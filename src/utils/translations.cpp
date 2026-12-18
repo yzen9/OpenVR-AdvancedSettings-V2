@@ -36,9 +36,31 @@ std::array<CjkFont, 3> g_cjkFonts{ {
 } };
 QString g_baseFontFamily;
 
+// Interface font, bundled so the overlay looks the same on every system.
+constexpr std::array<const char*, 4> kInterfaceFonts{ "Inter-Regular.ttf",
+                                                      "Inter-Medium.ttf",
+                                                      "Inter-SemiBold.ttf",
+                                                      "Inter-Bold.ttf" };
+
 void loadCjkFonts()
 {
     g_baseFontFamily = QGuiApplication::font().family();
+    for ( const auto* file : kInterfaceFonts )
+    {
+        const auto path
+            = paths::binaryDirectoryFindFile( std::string( "fonts/" ) + file );
+        if ( !path.has_value() )
+        {
+            continue;
+        }
+        const auto id = QFontDatabase::addApplicationFont(
+            QString::fromStdString( *path ) );
+        const auto families = QFontDatabase::applicationFontFamilies( id );
+        if ( !families.isEmpty() )
+        {
+            g_baseFontFamily = families.first();
+        }
+    }
     for ( auto& font : g_cjkFonts )
     {
         const auto path = paths::binaryDirectoryFindFile(

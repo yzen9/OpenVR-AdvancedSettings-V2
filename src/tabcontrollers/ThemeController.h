@@ -125,7 +125,7 @@ public:
 
     // Validation ranges, shared with QML sliders.
     static constexpr double k_minCornerRadius = 0.0;
-    static constexpr double k_maxCornerRadius = 24.0;
+    static constexpr double k_maxCornerRadius = 12.0;
     static constexpr double k_minTextScale = 0.85;
     static constexpr double k_maxTextScale = 1.4;
     static constexpr double k_minElementScale = 0.9;

@@ -7,7 +7,7 @@ import "../chaperone_page"
 
 // Playspace movement, orientation, turning and the chaperone.
 TabPage {
-    title: qsTr("Playspace & Tracking")
+    title: qsTr("Playspace")
     subtitle: qsTr("Move, turn and align your space, and tune the chaperone bounds")
     tabs: [qsTr("Movement"), qsTr("Orientation"), qsTr("Turning"), qsTr("Chaperone")]
 

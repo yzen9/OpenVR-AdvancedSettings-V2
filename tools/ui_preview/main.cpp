@@ -1,3 +1,4 @@
+#include <QFontDatabase>
 // QML preview tool (development only, never shipped).
 //
 // Renders the real V2 QML with the real ThemeController and generated QML
@@ -23,6 +24,21 @@ int main( int argc, char* argv[] )
 {
     QQuickWindow::setGraphicsApi( QSGRendererInterface::Software );
     QGuiApplication app( argc, argv );
+    // Same interface font as the application.
+    for ( const char* f : { "Inter-Regular.ttf",
+                            "Inter-Medium.ttf",
+                            "Inter-SemiBold.ttf",
+                            "Inter-Bold.ttf" } )
+    {
+        const int id = QFontDatabase::addApplicationFont(
+            QStringLiteral( OVRAS_SOURCE_DIR "/third-party/inter/" ) + f );
+        const auto families = QFontDatabase::applicationFontFamilies( id );
+        if ( !families.isEmpty() )
+        {
+            QFont font( families.first() );
+            QGuiApplication::setFont( font );
+        }
+    }
 
     QCommandLineParser parser;
     parser.addHelpOption();
@@ -33,7 +49,8 @@ int main( int argc, char* argv[] )
     QCommandLineOption sub( "sub", "Sub-tab index", "index", "0" );
     QCommandLineOption theme( "theme", "Theme mode", "mode", "0" );
     QCommandLineOption accent( "accent", "Accent colour", "color", "#3d9bff" );
-    QCommandLineOption delay( "delay", "Delay before capture (ms)", "ms", "700" );
+    QCommandLineOption delay(
+        "delay", "Delay before capture (ms)", "ms", "700" );
     QCommandLineOption scroll( "scroll", "Scroll the page (px)", "px", "0" );
     parser.addOptions(
         { qmlDir, stubDir, out, tab, sub, theme, accent, delay, scroll } );

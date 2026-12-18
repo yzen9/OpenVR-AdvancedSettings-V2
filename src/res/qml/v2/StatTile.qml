@@ -2,109 +2,76 @@ import QtQuick
 import QtQuick.Layouts
 import ovras.advsettings
 
-// Metric tile: label, large value with unit, optional budget bar and note.
+// Numeric readout: label, value with unit, optional reference line.
+// No panel of its own, readouts are placed side by side inside a Card.
+// The value only takes a colour when it needs attention.
 Item {
     id: tile
     property string label: ""
     property string value: "–"
     property string unit: ""
     property string note: ""
+    // Kept for callers; readouts carry no icon.
     property string iconName: ""
-    // "ok", "warn", "error" or "" for neutral
+    // "warn", "error" or "" (also accepts "ok", shown neutral)
     property string status: ""
-    // 0..1 fill of the bar, negative hides it
+    // 0..1 fill of the reference bar, negative hides it
     property real ratio: -1
+    // Shown instead of the value when the runtime doesn't report it.
+    property bool available: true
 
-    readonly property color tone: status === "ok" ? Theme.success
-                                : status === "warn" ? Theme.warning
+    readonly property color tone: status === "warn" ? Theme.warning
                                 : status === "error" ? Theme.danger
-                                : Theme.accent
+                                : Theme.textStrong
 
     Layout.fillWidth: true
-    implicitWidth: 220
-    implicitHeight: col.implicitHeight + Theme.cardPadding * 2
-
-    Rectangle {
-        visible: Theme.cardStyle === 0 && Theme.shadow.a > 0
-        anchors.fill: parent
-        anchors.topMargin: 3
-        anchors.bottomMargin: -3
-        radius: Theme.radius
-        color: Theme.shadow
-    }
-    Rectangle {
-        anchors.fill: parent
-        radius: Theme.radius
-        color: Theme.card
-        border.width: Theme.cardStyle === 2 ? 0 : 1
-        border.color: Theme.cardBorder
-    }
+    implicitWidth: 160
+    implicitHeight: col.implicitHeight
 
     ColumnLayout {
         id: col
-        anchors.fill: parent
-        anchors.margins: Theme.cardPadding
-        spacing: 8
+        anchors.left: parent.left
+        anchors.right: parent.right
+        spacing: 4
 
-        RowLayout {
+        Text {
             Layout.fillWidth: true
-            spacing: 8
-            Icon {
-                visible: tile.iconName.length > 0
-                name: tile.iconName
-                size: 18
-                strokeWidth: 1.8
-                color: Theme.textMuted
-            }
-            Text {
-                Layout.fillWidth: true
-                text: tile.label
-                color: Theme.textMuted
-                font.pointSize: Theme.fontCaption
-                font.weight: Font.DemiBold
-                font.capitalization: Font.AllUppercase
-                font.letterSpacing: 0.6
-                elide: Text.ElideRight
-            }
-            Rectangle {
-                visible: tile.status.length > 0
-                Layout.preferredWidth: 8
-                Layout.preferredHeight: 8
-                radius: 4
-                color: tile.tone
-            }
+            text: tile.label
+            color: Theme.textSecondary
+            font.pointSize: Theme.fontCaption
+            elide: Text.ElideRight
         }
 
         RowLayout {
-            spacing: 6
+            spacing: 5
             Text {
-                text: tile.value
-                color: Theme.textStrong
-                font.pointSize: Theme.fontHeadline
-                font.weight: Font.DemiBold
+                text: tile.available ? tile.value : qsTr("Not reported")
+                color: tile.available ? tile.tone : Theme.textMuted
+                font.pointSize: tile.available ? Theme.fontHeadline : Theme.fontBody
+                font.weight: tile.available ? Font.DemiBold : Font.Normal
                 font.features: { "tnum": 1 }
             }
             Text {
-                visible: tile.unit.length > 0
+                visible: tile.available && tile.unit.length > 0
                 Layout.alignment: Qt.AlignBaseline
                 text: tile.unit
                 color: Theme.textMuted
-                font.pointSize: Theme.fontBody
+                font.pointSize: Theme.fontBody - 1
             }
         }
 
         Rectangle {
-            visible: tile.ratio >= 0
+            visible: tile.available && tile.ratio >= 0
             Layout.fillWidth: true
-            Layout.preferredHeight: 6
-            radius: 3
+            Layout.preferredHeight: 4
+            Layout.topMargin: 2
+            radius: 2
             color: Theme.track
             Rectangle {
                 width: parent.width * Math.max(0, Math.min(1, tile.ratio))
                 height: parent.height
-                radius: 3
-                color: tile.tone
-                Behavior on width { NumberAnimation { duration: Theme.durationNormal; easing.type: Easing.OutCubic } }
+                radius: 2
+                color: tile.status === "warn" || tile.status === "error" ? tile.tone : Theme.textSecondary
             }
         }
 
@@ -112,7 +79,7 @@ Item {
             Layout.fillWidth: true
             visible: tile.note.length > 0
             text: tile.note
-            color: Theme.textSecondary
+            color: Theme.textMuted
             font.pointSize: Theme.fontCaption
             elide: Text.ElideRight
         }

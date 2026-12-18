@@ -20,7 +20,6 @@ Button {
             anchors.centerIn: parent
             name: "info"
             size: 18
-            strokeWidth: 1.8
             color: info.open || info.hovered ? Theme.accent : Theme.textMuted
         }
     }

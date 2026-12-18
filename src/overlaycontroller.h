@@ -272,6 +272,8 @@ public:
 
     Q_INVOKABLE QString getVersionString();
     Q_INVOKABLE QUrl getVRRuntimePathUrl();
+    // THIRD_PARTY_NOTICES.md installed next to the executable.
+    Q_INVOKABLE QUrl thirdPartyNoticesUrl() const;
 
     Q_INVOKABLE bool soundDisabled();
 
