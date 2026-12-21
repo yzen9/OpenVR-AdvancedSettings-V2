@@ -113,7 +113,11 @@ jobs:
           cmake -S . -B out/build/tests -G Ninja -DCMAKE_BUILD_TYPE=Release \
                 -DOVRAS_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           cmake --build out/build/tests --target tst_vrchat_performance
-          PATH="$QT_ROOT_DIR/bin:$PATH" out/build/tests/tst_vrchat_performance.exe
+          PATH="$QT_ROOT_DIR/bin:$PATH" out/build/tests/tst_vrchat_performance.exe \
+              -o out/build/tests/results.txt,txt -o -,txt
+          # Fails the step if the results are missing or the system test was skipped
+          grep -q "^Totals: .* 0 failed" out/build/tests/results.txt
+          grep -q "PASS   : TestVrchatPerformance::realSystemApplyAndRestore()" out/build/tests/results.txt
 
       # The install puts the exe and DLLs in bin/ and Qt's plugins/ and qml/
       # beside it. Flatten it to the same layout as the local Release/ folder

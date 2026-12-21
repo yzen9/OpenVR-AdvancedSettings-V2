@@ -957,6 +957,8 @@ if (OVRAS_BUILD_TESTS)
             src/vrchat_performance/system_platform_dummy.cpp)
     endif ()
     target_link_libraries(tst_vrchat_performance PRIVATE Qt::Core Qt::Test)
+    # qt_add_executable makes Windows GUI programs, whose output is lost
+    set_target_properties(tst_vrchat_performance PROPERTIES WIN32_EXECUTABLE FALSE)
     add_test(NAME tst_vrchat_performance COMMAND tst_vrchat_performance)
     set_tests_properties(tst_v2logic PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
