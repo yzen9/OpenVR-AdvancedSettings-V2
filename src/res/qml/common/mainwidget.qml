@@ -362,4 +362,8 @@ Rectangle {
         target: ProfilesTabController
         function onNotify(message, severity) { root.toast(message, severity) }
     }
+    Connections {
+        target: VRChatTabController
+        function onNotify(message, severity) { root.toast(message, severity) }
+    }
 }

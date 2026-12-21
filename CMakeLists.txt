@@ -12,7 +12,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_VS_INCLUDE_INSTALL_TO_DEFAULT_BUILD 1)
 
 
-find_package(Qt6 REQUIRED COMPONENTS Gui Multimedia Qml Quick WebSockets Widgets QuickControls2 Svg GuiPrivate LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Gui Multimedia Network Qml Quick WebSockets Widgets QuickControls2 Svg GuiPrivate LinguistTools)
 find_package(Vulkan REQUIRED)
 
 # I18N_TRANSLATED_LANGUAGES must match the languageModel in src/res/qml/common/mainwidget.qml
@@ -65,6 +65,7 @@ set(SRCS
     src/tabcontrollers/DiagnosticsTabController.cpp
     src/tabcontrollers/ProfilesTabController.cpp
     src/tabcontrollers/V2Logic.cpp
+    src/tabcontrollers/VRChatTabController.cpp
     src/utils/ChaperoneUtils.cpp
     src/utils/crash_handler.cpp
     src/utils/FrameRateUtils.cpp
@@ -72,9 +73,15 @@ set(SRCS
     src/utils/paths.cpp
     src/utils/setup.cpp
     src/utils/sound_player.cpp
+    src/utils/system_language.cpp
     src/utils/translations.cpp
     src/utils/update_rate.cpp
     src/utils/log_buffer.cpp
+    src/vrchat_performance/json_file.cpp
+    src/vrchat_performance/perf_catalogue.cpp
+    src/vrchat_performance/perf_engine.cpp
+    src/vrchat_performance/perf_session.cpp
+    src/vrchat_performance/perf_types.cpp
 )
 
 set(HEADERS
@@ -120,6 +127,7 @@ set(HEADERS
     src/tabcontrollers/PerformanceTabController.h
     src/tabcontrollers/DiagnosticsTabController.h
     src/tabcontrollers/ProfilesTabController.h
+    src/tabcontrollers/VRChatTabController.h
     src/utils/ChaperoneUtils.h
     src/utils/crash_handler.h
     src/utils/FrameRateUtils.h
@@ -127,7 +135,16 @@ set(HEADERS
     src/utils/paths.h
     src/utils/setup.h
     src/utils/sound_player.h
+    src/utils/system_language.h
     src/utils/translations.h
+    src/vrchat_performance/json_file.h
+    src/vrchat_performance/perf_catalogue.h
+    src/vrchat_performance/perf_constants.h
+    src/vrchat_performance/perf_engine.h
+    src/vrchat_performance/perf_session.h
+    src/vrchat_performance/perf_text.h
+    src/vrchat_performance/perf_types.h
+    src/vrchat_performance/system_platform.h
     src/utils/update_rate.h
     src/utils/log_buffer.h
     src/utils/Matrix.h
@@ -242,6 +259,7 @@ set(QML_FILERC
     src/res/qml/v2/ToastHost.qml
     src/res/qml/v2/Toggle.qml
     src/res/qml/v2/VisualsTab.qml
+    src/res/qml/v2/VRChatPage.qml
     src/res/qml/v2/icons.js
     src/res/qml/v2/hardware.js
 )
@@ -301,6 +319,23 @@ foreach(res_file IN LISTS QML_FILERC ResourcesRC)
     string(REGEX REPLACE "^src/res/" "" res_alias "${res_file}")
     set_source_files_properties(${res_file} PROPERTIES QT_RESOURCE_ALIAS "${res_alias}")
 endforeach()
+
+# System side of the VRChat PCVR page, also linked into its tests.
+set(VRCHAT_PERFORMANCE_WIN
+    src/vrchat_performance/elevated_helper_win.cpp
+    src/vrchat_performance/elevated_helper_win.h
+    src/vrchat_performance/machine_info_win.cpp
+    src/vrchat_performance/nvidia_profile_win.cpp
+    src/vrchat_performance/nvidia_profile_win.h
+    src/vrchat_performance/system_platform_win.cpp
+)
+set(VRCHAT_PERFORMANCE_WIN_LIBS
+    Qt::Network advapi32 dxgi iphlpapi ntdll ole32 powrprof shell32 user32 ws2_32
+)
+
+if (NOT WIN32)
+    list(APPEND SRCS src/vrchat_performance/system_platform_dummy.cpp)
+endif ()
 
 qt_add_executable(AdvancedSettings
     ${SRCS}
@@ -384,6 +419,7 @@ target_link_libraries(AdvancedSettings PRIVATE
     # For QRhi
     Qt::GuiPrivate
     Qt::Multimedia
+    Qt::Network
     Qt::Qml
     Qt::Quick
     Qt::WebSockets
@@ -540,12 +576,14 @@ if (WIN32)
             src/media_keys/media_keys_win.cpp
             src/tabcontrollers/audiomanager/AudioManagerWindows.cpp
             src/tabcontrollers/audiomanager/AudioManagerWindows.h
+            ${VRCHAT_PERFORMANCE_WIN}
     )
 
     target_link_libraries(AdvancedSettings PRIVATE
             ole32
             user32
             dbghelp
+            ${VRCHAT_PERFORMANCE_WIN_LIBS}
     )
 
     if (MSVC)
@@ -901,6 +939,25 @@ if (OVRAS_BUILD_TESTS)
         Qt::Core Qt::Gui Qt::GuiPrivate Qt::Qml Qt::Quick Qt::Widgets
         Qt::Multimedia Qt::Test openvr_api)
     add_test(NAME tst_v2logic COMMAND tst_v2logic)
+
+    qt_add_executable(tst_vrchat_performance
+        test/vrchat_performance/tst_vrchat_performance.cpp
+        src/utils/system_language.cpp
+        src/vrchat_performance/json_file.cpp
+        src/vrchat_performance/perf_catalogue.cpp
+        src/vrchat_performance/perf_engine.cpp
+        src/vrchat_performance/perf_types.cpp
+    )
+    if (WIN32)
+        target_sources(tst_vrchat_performance PRIVATE ${VRCHAT_PERFORMANCE_WIN})
+        target_link_libraries(tst_vrchat_performance PRIVATE
+            ${VRCHAT_PERFORMANCE_WIN_LIBS})
+    else ()
+        target_sources(tst_vrchat_performance PRIVATE
+            src/vrchat_performance/system_platform_dummy.cpp)
+    endif ()
+    target_link_libraries(tst_vrchat_performance PRIVATE Qt::Core Qt::Test)
+    add_test(NAME tst_vrchat_performance COMMAND tst_vrchat_performance)
     set_tests_properties(tst_v2logic PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif ()

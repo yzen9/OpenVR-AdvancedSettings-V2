@@ -16,6 +16,10 @@ void initialize();
 // language. Callers must call QQmlEngine::retranslate() afterwards.
 bool setLanguage( const QString& locale );
 
+// Follows the language of the PC again, now and at every start.
+void setAutomatic();
+[[nodiscard]] bool isAutomatic();
+
 // Locale of the active translation, kSourceLanguage if none is installed.
 [[nodiscard]] QString currentLanguage();
 } // namespace translations

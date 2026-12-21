@@ -68,3 +68,16 @@ need a GPL-compatible icon set must replace this folder before redistribution.
 - Files: `third-party/openvr`
 - Source: https://github.com/ValveSoftware/openvr, by Valve Corporation
 - License: BSD 3-Clause, see `third-party/openvr/LICENSE`
+
+## NVIDIA NVAPI declarations
+
+- Files: `src/vrchat_performance/nvidia_profile_win.cpp` declares the few
+  NVAPI structures, function IDs and status codes it uses, and
+  `src/vrchat_performance/perf_constants.h` the driver setting IDs and values
+- Source: NVAPI SDK, `nvapi.h`, `nvapi_interface.h` and
+  `NvApiDriverSettings.h`, https://github.com/NVIDIA/nvapi
+- License: MIT License (SPDX-License-Identifier: MIT), Copyright (c) 2019-2026 NVIDIA
+  Corporation & Affiliates
+- The NVAPI library itself (`nvapi64.dll`) is part of the NVIDIA driver and is
+  not shipped with this application. License text:
+  `third-party/nvapi/LICENSE.txt`.

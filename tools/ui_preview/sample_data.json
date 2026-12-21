@@ -1,77 +1,697 @@
 {
-  "PerformanceTabController": {
-    "statsAvailable": true, "appFps": 89.7, "compositorFps": 90.0,
-    "appCpuMs": 6.4, "appGpuMs": 8.9, "compositorCpuMs": 0.6, "compositorGpuMs": 1.1,
-    "frameBudgetMs": 11.11, "reprojectionRatio": 0.012, "droppedFramesRecent": 0,
-    "droppedFramesSession": 3, "reprojectedFramesSession": 41,
-    "gpuHistory": [8.1,8.4,8.2,8.9,9.4,9.1,8.7,8.5,8.8,9.9,10.4,9.6,8.9,8.6,8.4,8.3,8.7,9.0,9.2,8.8,8.6,8.9,9.3,9.8,9.1,8.7,8.5,8.6,8.9,8.8,8.4,8.2,8.6,9.0,9.5,10.1,10.8,9.7,9.0,8.8],
-    "cpuHistory": [5.9,6.1,6.0,6.4,6.6,6.3,6.2,6.1,6.5,6.9,7.2,6.8,6.4,6.2,6.1,6.0,6.3,6.4,6.6,6.4,6.2,6.4,6.7,7.0,6.6,6.3,6.1,6.2,6.4,6.4,6.1,6.0,6.2,6.5,6.8,7.1,7.4,6.9,6.5,6.4],
-    "sceneApplication": "Half-Life: Alyx", "performanceState": 1,
-    "refreshRate": 90, "availableRefreshRates": [80, 90, 120, 144],
-    "refreshRateSelectable": true, "preferredRefreshRate": 90,
-    "renderWidth": 2016, "renderHeight": 2240, "hmdModel": "Index", "hmdManufacturer": "Valve",
-    "motionSmoothingSupported": true, "motionSmoothingActive": true,
-    "gpuName": "NVIDIA GeForce RTX 3070", "activePreset": "balanced",
-    "recommendation": "Frame timing is healthy for this application.", "recommendedPreset": "balanced"
-  },
-  "DiagnosticsTabController": {
-    "steamVRConnected": true, "runtimeVersion": "2.9.6", "graphicsBackend": "D3D11",
-    "hmdConnected": true, "controllerCount": 2, "trackerCount": 1, "baseStationCount": 2,
-    "healthLevel": 1, "sessionWarnings": 2, "sessionErrors": 0, "autoBackupEnabled": true,
-    "settingsFilePath": "C:/Users/you/AppData/Roaming/AdvancedSettings-Team/OVR Advanced Settings.ini",
-    "devices": [
-      {"index":0,"type":"hmd","role":"","name":"Headset (Index)","model":"Index","serial":"LHR-1A2B3C4D","connected":true,"tracking":"ok","poseValid":true,"battery":-1,"charging":false},
-      {"index":1,"type":"controller","role":"left","name":"Left controller (Knuckles Left)","model":"Knuckles Left","serial":"LHR-5E6F7A8B","connected":true,"tracking":"ok","poseValid":true,"battery":0.82,"charging":false},
-      {"index":2,"type":"controller","role":"right","name":"Right controller (Knuckles Right)","model":"Knuckles Right","serial":"LHR-9C0D1E2F","connected":true,"tracking":"ok","poseValid":true,"battery":0.12,"charging":false},
-      {"index":3,"type":"tracker","role":"","name":"Tracker (VIVE Tracker 3.0)","model":"VIVE Tracker 3.0","serial":"LHR-AA11BB22","connected":true,"tracking":"outOfRange","poseValid":false,"battery":0.55,"charging":true},
-      {"index":4,"type":"basestation","role":"","name":"Base station (Valve SR Imp)","model":"Valve SR Imp","serial":"LHB-12345678","connected":true,"tracking":"ok","poseValid":true,"battery":-1,"charging":false}
-    ],
-    "deviceEvents": [
-      {"time":"21:42:10","text":"Tracker (VIVE Tracker 3.0) connected","severity":0},
-      {"time":"21:31:55","text":"Right controller (Knuckles Right) disconnected","severity":2},
-      {"time":"21:31:58","text":"Right controller (Knuckles Right) connected","severity":0}
-    ],
-    "issues": [
-      {"severity":1,"title":"Low battery","detail":"Right controller (Knuckles Right) is at 12%.","action":""},
-      {"severity":0,"title":"Refresh rate change pending","detail":"120 Hz is requested but the headset runs at 90 Hz. Some headsets need a SteamVR restart.","action":"performance"}
-    ],
-    "logEntries": [
-      {"time":"21:31:55","severity":1,"message":"Right controller (Knuckles Right) disconnected"},
-      {"time":"21:20:03","severity":1,"message":"OpenVR did not report a Vulkan output device, using Qt's default"}
-    ],
-    "backups": [
-      {"fileName":"settings-20261218-093012-manual.ini","date":"2026-12-18 09:30","automatic":false,"kind":"Manual","sizeKb":14.2},
-      {"fileName":"settings-20261217-201500-auto.ini","date":"2026-12-17 20:15","automatic":true,"kind":"Automatic","sizeKb":14.0},
-      {"fileName":"settings-20261216-190211-before-profile.ini","date":"2026-12-16 19:02","automatic":false,"kind":"Before profile","sizeKb":13.8}
-    ],
-    "resettableSections": [
-      {"group":"interfaceSettings","name":"Appearance"},{"group":"playspaceSettings","name":"Playspace & motion"},
-      {"group":"rotationSettings","name":"Rotation"},{"group":"chaperoneSettings","name":"Chaperone"},
-      {"group":"audioSettings","name":"Audio"},{"group":"videoSettings","name":"Display color & brightness"},
-      {"group":"utilitiesSettings","name":"Utilities"},{"group":"keyboardShortcuts","name":"Keyboard shortcuts"},
-      {"group":"steamVRSettings","name":"SteamVR bindings"},{"group":"applicationSettings","name":"Application"}
-    ]
-  },
-  "ProfilesTabController": {
-    "activeProfileId": "builtin-gaming",
-    "exchangeFolder": "Documents/OVR Advanced Settings/Profiles",
-    "sections": [
-      {"id":"performance","name":"Rendering"},{"id":"display","name":"Refresh rate"},
-      {"id":"interface","name":"Appearance"},{"id":"chaperone","name":"Chaperone"},
-      {"id":"playspace","name":"Locomotion"},{"id":"links","name":"Linked tab profiles"}
-    ],
-    "profiles": [
-      {"id":"builtin-gaming","name":"Gaming","description":"Highest refresh rate the headset offers, native resolution and motion smoothing as a safety net.","category":"gaming","builtin":true,"settings":{"performance":{"supersampleOverride":true,"superSampling":1.0,"motionSmoothing":true,"supersampleFiltering":true},"display":{"refreshRate":"max"},"chaperone":{"fadeDistance":0.7,"forceBounds":false}}},
-      {"id":"builtin-simulation","name":"Simulation","description":"Sharper cockpit instruments with a higher render resolution, motion smoothing on, discreet chaperone for seated play.","category":"simulation","builtin":true,"settings":{"performance":{"supersampleOverride":true,"superSampling":1.3,"motionSmoothing":true},"chaperone":{"fadeDistance":0.3,"boundsVisibility":0.4}}},
-      {"id":"builtin-social","name":"VRChat & social","description":"Native resolution for crowded worlds, motion smoothing on, comfortable smooth turning for long sessions.","category":"social","builtin":true,"settings":{"performance":{"supersampleOverride":true,"superSampling":1.0,"motionSmoothing":true},"chaperone":{"fadeDistance":0.5},"playspace":{"smoothTurnRate":100}}},
-      {"id":"builtin-general","name":"General use","description":"Lets SteamVR pick the render resolution for your GPU, with motion smoothing on. A safe default for everything.","category":"general","builtin":true,"settings":{"performance":{"supersampleOverride":false,"motionSmoothing":true}}},
-      {"id":"user-1","name":"MSFS night flights","description":"Sim profile tuned for long flights","category":"simulation","builtin":false,"modified":"2026-12-17T21:10:00","settings":{"performance":{"supersampleOverride":true,"superSampling":1.2},"interface":{"themeMode":2},"links":{"chaperoneProfile":"Seated"}}}
-    ]
-  },
-  "VideoTabController": {
-    "superSampling": 1.0, "allowSupersampleOverride": true, "motionSmoothing": true, "allowSupersampleFiltering": true,
-    "__functions__": {"getVideoProfileCount": 0}
-  },
-  "SettingsTabController": { "autoStartEnabled": true },
-  "OverlayController": { "language": "fr", "soundVolume": 0.8, "m_desktopMode": true, "desktopMode": true }
+ "PerformanceTabController": {
+  "statsAvailable": true,
+  "appFps": 89.7,
+  "compositorFps": 90.0,
+  "appCpuMs": 6.4,
+  "appGpuMs": 8.9,
+  "compositorCpuMs": 0.6,
+  "compositorGpuMs": 1.1,
+  "frameBudgetMs": 11.11,
+  "reprojectionRatio": 0.012,
+  "droppedFramesRecent": 0,
+  "droppedFramesSession": 3,
+  "reprojectedFramesSession": 41,
+  "gpuHistory": [
+   8.1,
+   8.4,
+   8.2,
+   8.9,
+   9.4,
+   9.1,
+   8.7,
+   8.5,
+   8.8,
+   9.9,
+   10.4,
+   9.6,
+   8.9,
+   8.6,
+   8.4,
+   8.3,
+   8.7,
+   9.0,
+   9.2,
+   8.8,
+   8.6,
+   8.9,
+   9.3,
+   9.8,
+   9.1,
+   8.7,
+   8.5,
+   8.6,
+   8.9,
+   8.8,
+   8.4,
+   8.2,
+   8.6,
+   9.0,
+   9.5,
+   10.1,
+   10.8,
+   9.7,
+   9.0,
+   8.8
+  ],
+  "cpuHistory": [
+   5.9,
+   6.1,
+   6.0,
+   6.4,
+   6.6,
+   6.3,
+   6.2,
+   6.1,
+   6.5,
+   6.9,
+   7.2,
+   6.8,
+   6.4,
+   6.2,
+   6.1,
+   6.0,
+   6.3,
+   6.4,
+   6.6,
+   6.4,
+   6.2,
+   6.4,
+   6.7,
+   7.0,
+   6.6,
+   6.3,
+   6.1,
+   6.2,
+   6.4,
+   6.4,
+   6.1,
+   6.0,
+   6.2,
+   6.5,
+   6.8,
+   7.1,
+   7.4,
+   6.9,
+   6.5,
+   6.4
+  ],
+  "sceneApplication": "Half-Life: Alyx",
+  "performanceState": 1,
+  "refreshRate": 90,
+  "availableRefreshRates": [
+   80,
+   90,
+   120,
+   144
+  ],
+  "refreshRateSelectable": true,
+  "preferredRefreshRate": 90,
+  "renderWidth": 2016,
+  "renderHeight": 2240,
+  "hmdModel": "Index",
+  "hmdManufacturer": "Valve",
+  "motionSmoothingSupported": true,
+  "motionSmoothingActive": true,
+  "gpuName": "NVIDIA GeForce RTX 3070",
+  "activePreset": "balanced",
+  "recommendation": "Frame timing is healthy for this application.",
+  "recommendedPreset": "balanced"
+ },
+ "DiagnosticsTabController": {
+  "steamVRConnected": true,
+  "runtimeVersion": "2.9.6",
+  "graphicsBackend": "D3D11",
+  "hmdConnected": true,
+  "controllerCount": 2,
+  "trackerCount": 1,
+  "baseStationCount": 2,
+  "healthLevel": 1,
+  "sessionWarnings": 2,
+  "sessionErrors": 0,
+  "autoBackupEnabled": true,
+  "settingsFilePath": "C:/Users/you/AppData/Roaming/AdvancedSettings-Team/OVR Advanced Settings.ini",
+  "devices": [
+   {
+    "index": 0,
+    "type": "hmd",
+    "role": "",
+    "name": "Headset (Index)",
+    "model": "Index",
+    "serial": "LHR-1A2B3C4D",
+    "connected": true,
+    "tracking": "ok",
+    "poseValid": true,
+    "battery": -1,
+    "charging": false
+   },
+   {
+    "index": 1,
+    "type": "controller",
+    "role": "left",
+    "name": "Left controller (Knuckles Left)",
+    "model": "Knuckles Left",
+    "serial": "LHR-5E6F7A8B",
+    "connected": true,
+    "tracking": "ok",
+    "poseValid": true,
+    "battery": 0.82,
+    "charging": false
+   },
+   {
+    "index": 2,
+    "type": "controller",
+    "role": "right",
+    "name": "Right controller (Knuckles Right)",
+    "model": "Knuckles Right",
+    "serial": "LHR-9C0D1E2F",
+    "connected": true,
+    "tracking": "ok",
+    "poseValid": true,
+    "battery": 0.12,
+    "charging": false
+   },
+   {
+    "index": 3,
+    "type": "tracker",
+    "role": "",
+    "name": "Tracker (VIVE Tracker 3.0)",
+    "model": "VIVE Tracker 3.0",
+    "serial": "LHR-AA11BB22",
+    "connected": true,
+    "tracking": "outOfRange",
+    "poseValid": false,
+    "battery": 0.55,
+    "charging": true
+   },
+   {
+    "index": 4,
+    "type": "basestation",
+    "role": "",
+    "name": "Base station (Valve SR Imp)",
+    "model": "Valve SR Imp",
+    "serial": "LHB-12345678",
+    "connected": true,
+    "tracking": "ok",
+    "poseValid": true,
+    "battery": -1,
+    "charging": false
+   }
+  ],
+  "deviceEvents": [
+   {
+    "time": "21:42:10",
+    "text": "Tracker (VIVE Tracker 3.0) connected",
+    "severity": 0
+   },
+   {
+    "time": "21:31:55",
+    "text": "Right controller (Knuckles Right) disconnected",
+    "severity": 2
+   },
+   {
+    "time": "21:31:58",
+    "text": "Right controller (Knuckles Right) connected",
+    "severity": 0
+   }
+  ],
+  "issues": [
+   {
+    "severity": 1,
+    "title": "Low battery",
+    "detail": "Right controller (Knuckles Right) is at 12%.",
+    "action": ""
+   },
+   {
+    "severity": 0,
+    "title": "Refresh rate change pending",
+    "detail": "120 Hz is requested but the headset runs at 90 Hz. Some headsets need a SteamVR restart.",
+    "action": "performance"
+   }
+  ],
+  "logEntries": [
+   {
+    "time": "21:31:55",
+    "severity": 1,
+    "message": "Right controller (Knuckles Right) disconnected"
+   },
+   {
+    "time": "21:20:03",
+    "severity": 1,
+    "message": "OpenVR did not report a Vulkan output device, using Qt's default"
+   }
+  ],
+  "backups": [
+   {
+    "fileName": "settings-20261218-093012-manual.ini",
+    "date": "2026-12-18 09:30",
+    "automatic": false,
+    "kind": "Manual",
+    "sizeKb": 14.2
+   },
+   {
+    "fileName": "settings-20261217-201500-auto.ini",
+    "date": "2026-12-17 20:15",
+    "automatic": true,
+    "kind": "Automatic",
+    "sizeKb": 14.0
+   },
+   {
+    "fileName": "settings-20261216-190211-before-profile.ini",
+    "date": "2026-12-16 19:02",
+    "automatic": false,
+    "kind": "Before profile",
+    "sizeKb": 13.8
+   }
+  ],
+  "resettableSections": [
+   {
+    "group": "interfaceSettings",
+    "name": "Appearance"
+   },
+   {
+    "group": "playspaceSettings",
+    "name": "Playspace & motion"
+   },
+   {
+    "group": "rotationSettings",
+    "name": "Rotation"
+   },
+   {
+    "group": "chaperoneSettings",
+    "name": "Chaperone"
+   },
+   {
+    "group": "audioSettings",
+    "name": "Audio"
+   },
+   {
+    "group": "videoSettings",
+    "name": "Display color & brightness"
+   },
+   {
+    "group": "utilitiesSettings",
+    "name": "Utilities"
+   },
+   {
+    "group": "keyboardShortcuts",
+    "name": "Keyboard shortcuts"
+   },
+   {
+    "group": "steamVRSettings",
+    "name": "SteamVR bindings"
+   },
+   {
+    "group": "applicationSettings",
+    "name": "Application"
+   }
+  ]
+ },
+ "ProfilesTabController": {
+  "activeProfileId": "builtin-gaming",
+  "exchangeFolder": "Documents/OVR Advanced Settings/Profiles",
+  "sections": [
+   {
+    "id": "performance",
+    "name": "Rendering"
+   },
+   {
+    "id": "display",
+    "name": "Refresh rate"
+   },
+   {
+    "id": "interface",
+    "name": "Appearance"
+   },
+   {
+    "id": "chaperone",
+    "name": "Chaperone"
+   },
+   {
+    "id": "playspace",
+    "name": "Locomotion"
+   },
+   {
+    "id": "links",
+    "name": "Linked tab profiles"
+   }
+  ],
+  "profiles": [
+   {
+    "id": "builtin-gaming",
+    "name": "Gaming",
+    "description": "Highest refresh rate the headset offers, native resolution and motion smoothing as a safety net.",
+    "category": "gaming",
+    "builtin": true,
+    "settings": {
+     "performance": {
+      "supersampleOverride": true,
+      "superSampling": 1.0,
+      "motionSmoothing": true,
+      "supersampleFiltering": true
+     },
+     "display": {
+      "refreshRate": "max"
+     },
+     "chaperone": {
+      "fadeDistance": 0.7,
+      "forceBounds": false
+     }
+    }
+   },
+   {
+    "id": "builtin-simulation",
+    "name": "Simulation",
+    "description": "Sharper cockpit instruments with a higher render resolution, motion smoothing on, discreet chaperone for seated play.",
+    "category": "simulation",
+    "builtin": true,
+    "settings": {
+     "performance": {
+      "supersampleOverride": true,
+      "superSampling": 1.3,
+      "motionSmoothing": true
+     },
+     "chaperone": {
+      "fadeDistance": 0.3,
+      "boundsVisibility": 0.4
+     }
+    }
+   },
+   {
+    "id": "builtin-social",
+    "name": "VRChat & social",
+    "description": "Native resolution for crowded worlds, motion smoothing on, comfortable smooth turning for long sessions.",
+    "category": "social",
+    "builtin": true,
+    "settings": {
+     "performance": {
+      "supersampleOverride": true,
+      "superSampling": 1.0,
+      "motionSmoothing": true
+     },
+     "chaperone": {
+      "fadeDistance": 0.5
+     },
+     "playspace": {
+      "smoothTurnRate": 100
+     }
+    }
+   },
+   {
+    "id": "builtin-general",
+    "name": "General use",
+    "description": "Lets SteamVR pick the render resolution for your GPU, with motion smoothing on. A safe default for everything.",
+    "category": "general",
+    "builtin": true,
+    "settings": {
+     "performance": {
+      "supersampleOverride": false,
+      "motionSmoothing": true
+     }
+    }
+   },
+   {
+    "id": "user-1",
+    "name": "MSFS night flights",
+    "description": "Sim profile tuned for long flights",
+    "category": "simulation",
+    "builtin": false,
+    "modified": "2026-12-17T21:10:00",
+    "settings": {
+     "performance": {
+      "supersampleOverride": true,
+      "superSampling": 1.2
+     },
+     "interface": {
+      "themeMode": 2
+     },
+     "links": {
+      "chaperoneProfile": "Seated"
+     }
+    }
+   }
+  ]
+ },
+ "VideoTabController": {
+  "superSampling": 1.0,
+  "allowSupersampleOverride": true,
+  "motionSmoothing": true,
+  "allowSupersampleFiltering": true,
+  "__functions__": {
+   "getVideoProfileCount": 0
+  }
+ },
+ "SettingsTabController": {
+  "autoStartEnabled": true
+ },
+ "OverlayController": {
+  "language": "fr",
+  "soundVolume": 0.8,
+  "m_desktopMode": true,
+  "desktopMode": true
+ },
+ "VRChatTabController": {
+  "supported": true,
+  "ready": true,
+  "busy": false,
+  "progress": 0,
+  "preset": 0,
+  "cacheSize": 40,
+  "cacheSizeMax": 412,
+  "cacheExpiry": 60,
+  "renderScale": 100,
+  "restorePoint": false,
+  "canRestore": true,
+  "restartNeeded": true,
+  "steamVrPending": "apply",
+  "nvidia": true,
+  "shaderCacheMb": 812,
+  "picoFolder": "C:\\Program Files\\PICO Connect",
+  "picoFiles": [
+   "C:\\Users\\you\\AppData\\Roaming\\PICO Connect\\config.json"
+  ],
+  "machine": [
+   {
+    "label": "Windows",
+    "value": "Windows 11 24H2, build 26100",
+    "status": ""
+   },
+   {
+    "label": "Administrator rights",
+    "value": "Asked when a setting needs them",
+    "status": ""
+   },
+   {
+    "label": "Power plan",
+    "value": "Balanced",
+    "status": ""
+   },
+   {
+    "label": "Processor",
+    "value": "AMD Ryzen 7 9800X3D 8-Core Processor, 8 cores, 16 threads",
+    "status": ""
+   },
+   {
+    "label": "Graphics card",
+    "value": "NVIDIA GeForce RTX 5070 Ti, driver 617.42",
+    "status": ""
+   },
+   {
+    "label": "Integrated graphics",
+    "value": "AMD Radeon(TM) Graphics, driver 32.0.21025.1",
+    "status": ""
+   },
+   {
+    "label": "Memory",
+    "value": "32 GB, 41 % used",
+    "status": ""
+   },
+   {
+    "label": "Network",
+    "value": "Ethernet",
+    "status": ""
+   },
+   {
+    "label": "VRChat",
+    "value": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\VRChat\\VRChat.exe",
+    "status": ""
+   },
+   {
+    "label": "SteamVR",
+    "value": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\SteamVR\\bin\\win64\\vrserver.exe",
+    "status": ""
+   },
+   {
+    "label": "PICO Connect",
+    "value": "C:\\Program Files\\PICO Connect",
+    "status": ""
+   }
+  ],
+  "alerts": [
+   {
+    "tone": "info",
+    "title": "Integrated graphics are active",
+    "text": "Plug your monitors into the graphics card. If nothing uses the integrated graphics, you can turn them off in the BIOS."
+   }
+  ],
+  "topProcesses": [
+   {
+    "name": "vrserver.exe",
+    "cpu": 3.1
+   },
+   {
+    "name": "PICO Connect.exe",
+    "cpu": 2.4
+   },
+   {
+    "name": "steamwebhelper.exe",
+    "cpu": 0.9
+   }
+  ],
+  "settings": [
+   {
+    "id": "ultimate-plan",
+    "block": "power",
+    "title": "Ultimate Performance power plan",
+    "description": "Keeps Windows from slowing the processor down between two frames.",
+    "details": "",
+    "impact": "Latency, small FPS gain",
+    "risk": "safe",
+    "current": "Balanced",
+    "target": "Ultimate Performance",
+    "status": "notApplied",
+    "message": "",
+    "restorable": false,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "processor-state",
+    "block": "power",
+    "title": "Processor at full speed",
+    "description": "Minimum and maximum processor state at 100 % on mains power.",
+    "details": "",
+    "impact": "Latency, steadier frame times",
+    "risk": "safe",
+    "current": "5 % to 100 %",
+    "target": "100 % to 100 %",
+    "status": "notApplied",
+    "message": "",
+    "restorable": false,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "gpu-scheduling",
+    "block": "power",
+    "title": "Hardware-accelerated GPU scheduling",
+    "description": "The graphics card manages its own queue instead of Windows.",
+    "details": "",
+    "impact": "Latency, small",
+    "risk": "moderate",
+    "current": "On",
+    "target": "On",
+    "status": "applied",
+    "message": "",
+    "restorable": true,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "wifi-power",
+    "block": "power",
+    "title": "Wi-Fi power saving off",
+    "description": "The wireless adapter stays at full performance.",
+    "details": "",
+    "impact": "Streaming latency",
+    "risk": "safe",
+    "current": "",
+    "target": "Maximum performance",
+    "status": "notApplicable",
+    "message": "This PC has no Wi-Fi adapter.",
+    "restorable": false,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "nvidia-power",
+    "block": "nvidia",
+    "title": "Prefer maximum performance",
+    "description": "The card keeps its 3D clocks while VRChat runs.",
+    "details": "",
+    "impact": "Steadier frame times",
+    "risk": "safe",
+    "current": "Driver default",
+    "target": "Maximum performance",
+    "status": "notApplied",
+    "message": "",
+    "restorable": false,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "vrchat-cache",
+    "block": "vrchat",
+    "title": "Larger VRChat cache",
+    "description": "Avatars and worlds you already saw aren't downloaded again.",
+    "details": "",
+    "impact": "Loading times",
+    "risk": "safe",
+    "current": "30 GB, 30 days",
+    "target": "40 GB, 60 days",
+    "status": "notApplied",
+    "message": "",
+    "restorable": false,
+    "restart": false,
+    "waiting": false,
+    "inPreset": true
+   },
+   {
+    "id": "steamvr-motion-smoothing",
+    "block": "steamvr",
+    "title": "Motion smoothing off",
+    "description": "SteamVR no longer halves the frame rate to draw frames in between.",
+    "details": "",
+    "impact": "Sharpness, latency",
+    "risk": "safe",
+    "current": "On",
+    "target": "Off",
+    "status": "notApplied",
+    "message": "",
+    "restorable": false,
+    "restart": false,
+    "waiting": true,
+    "inPreset": true
+   }
+  ],
+  "log": [
+   {
+    "time": "23:41:07",
+    "date": "",
+    "action": "apply",
+    "title": "Hardware-accelerated GPU scheduling",
+    "target": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\HwSchMode",
+    "before": "1",
+    "after": "2",
+    "ok": true,
+    "message": "Applied and checked."
+   },
+   {
+    "time": "23:41:06",
+    "date": "",
+    "action": "backup",
+    "title": "Backup",
+    "target": "C:\\Users\\you\\AppData\\Roaming\\AdvancedSettings-Team\\backups\\VRChatPerf_20261221_234106",
+    "before": "",
+    "after": "",
+    "ok": true,
+    "message": "Previous values saved."
+   }
+  ]
+ }
 }

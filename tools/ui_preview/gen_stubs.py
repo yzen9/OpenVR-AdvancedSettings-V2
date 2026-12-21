@@ -29,6 +29,7 @@ CONTROLLERS = {
     "PerformanceTabController": "src/tabcontrollers/PerformanceTabController.h",
     "DiagnosticsTabController": "src/tabcontrollers/DiagnosticsTabController.h",
     "ProfilesTabController": "src/tabcontrollers/ProfilesTabController.h",
+    "VRChatTabController": "src/tabcontrollers/VRChatTabController.h",
     "VrAlarm": "src/alarm_clock/vr_alarm.h",
 }
 

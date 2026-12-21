@@ -2,6 +2,7 @@
 #include "settings/settings.h"
 #include "openvr/ovr_settings_wrapper.h"
 #include "utils/translations.h"
+#include "vrchat_performance/perf_session.h"
 
 #include <QQuickStyle>
 #include <QtLogging>
@@ -10,6 +11,7 @@
 
 #ifdef _WIN64
 #    include <windows.h>
+#    include "vrchat_performance/elevated_helper_win.h"
 extern "C" __declspec( dllexport ) DWORD NvOptimusEnablement = 0x00000001;
 extern "C" __declspec( dllexport ) DWORD AmdPowerXpressRequestHighPerformance
     = 0x00000001;
@@ -17,6 +19,17 @@ extern "C" __declspec( dllexport ) DWORD AmdPowerXpressRequestHighPerformance
 
 int main( int argc, char* argv[] )
 {
+#ifdef _WIN64
+    // Administrator step of the VRChat PCVR page. It shows nothing and touches
+    // neither the log, the settings nor OpenVR.
+    if ( argc == 3
+         && qstrcmp( argv[1], vrchat_performance::k_helperArgument ) == 0 )
+    {
+        const QCoreApplication helper( argc, argv );
+        return vrchat_performance::runElevatedHelper(
+            QString::fromLocal8Bit( argv[2] ) );
+    }
+#endif
     setUpLogging();
 
     qInfo() << "Settings File: " << settings::initializeAndGetSettingsPath();
@@ -37,6 +50,16 @@ int main( int argc, char* argv[] )
         application_strings::applicationVersionString );
 
     translations::initialize();
+
+    // Waits for SteamVR to close, then finishes what the VRChat PCVR page
+    // started. Must not open OpenVR, which would start SteamVR again.
+    if ( argc == 3
+         && qstrcmp( argv[1], vrchat_performance::k_steamVrJobArgument ) == 0 )
+    {
+        return vrchat_performance::runSteamVrJob(
+            QString::fromLocal8Bit( argv[2] ), logDirectory() );
+    }
+
     // The QML components are custom styled for Basic. Without this a
     // QApplication on Windows falls back to the native style, which ignores
     // that styling.

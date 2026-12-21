@@ -17,6 +17,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QTimer>
+#include <QTranslator>
 #include <iostream>
 #include "../../src/tabcontrollers/ThemeController.h"
 
@@ -52,9 +53,26 @@ int main( int argc, char* argv[] )
     QCommandLineOption delay(
         "delay", "Delay before capture (ms)", "ms", "700" );
     QCommandLineOption scroll( "scroll", "Scroll the page (px)", "px", "0" );
-    parser.addOptions(
-        { qmlDir, stubDir, out, tab, sub, theme, accent, delay, scroll } );
+    QCommandLineOption translation(
+        "translation", "Compiled translation (.qm)", "file" );
+    parser.addOptions( { qmlDir,
+                         stubDir,
+                         out,
+                         tab,
+                         sub,
+                         theme,
+                         accent,
+                         delay,
+                         scroll,
+                         translation } );
     parser.process( app );
+
+    QTranslator translator;
+    if ( parser.isSet( translation )
+         && translator.load( parser.value( translation ) ) )
+    {
+        QGuiApplication::installTranslator( &translator );
+    }
 
     static advsettings::ThemeController themeController;
     themeController.initStage1();

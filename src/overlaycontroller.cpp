@@ -378,6 +378,17 @@ OverlayController::OverlayController( bool desktopMode,
             QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
             return obj;
         } );
+    qmlRegisterSingletonType<VRChatTabController>(
+        qmlSingletonImportName,
+        1,
+        0,
+        "VRChatTabController",
+        []( QQmlEngine*, QJSEngine* )
+        {
+            QObject* obj = &( objectAddress->m_vrchatTabController );
+            QQmlEngine::setObjectOwnership( obj, QQmlEngine::CppOwnership );
+            return obj;
+        } );
     qmlRegisterSingletonType<alarm_clock::VrAlarm>(
         qmlSingletonImportName,
         1,
@@ -719,6 +730,7 @@ void OverlayController::SetWidget( QQuickItem* quickItem,
     m_performanceTabController.initStage2( this );
     m_diagnosticsTabController.initStage2( this );
     m_profilesTabController.initStage2( this, m_safeMode );
+    m_vrchatTabController.initStage2( this );
 
     if ( m_safeMode )
     {
@@ -2064,13 +2076,27 @@ QString OverlayController::language() const
     return translations::currentLanguage();
 }
 
+bool OverlayController::languageAutomatic() const
+{
+    return translations::isAutomatic();
+}
+
+// An empty value follows the language of the PC.
 void OverlayController::setLanguage( QString value, bool notify )
 {
-    if ( value == translations::currentLanguage() )
+    if ( value.isEmpty() )
+    {
+        translations::setAutomatic();
+    }
+    else if ( value == translations::currentLanguage()
+              && !translations::isAutomatic() )
     {
         return;
     }
-    translations::setLanguage( value );
+    else
+    {
+        translations::setLanguage( value );
+    }
     // Re-evaluates every qsTr() binding in the loaded QML.
     m_qmlEngine.retranslate();
     if ( notify )

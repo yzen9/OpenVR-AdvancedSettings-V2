@@ -174,6 +174,19 @@
     </message>
 </context>
 <context>
+    <name>AudioTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/AudioTab.qml" line="7"/>
+        <source>Audio</source>
+        <translation type="unfinished">音频</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/AudioTab.qml" line="8"/>
+        <source>Playback and recording devices, mirroring and push-to-talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AutoTurnGroupBox</name>
     <message>
         <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="11"/>
@@ -186,7 +199,7 @@
         <translation>激活/关闭</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="44"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="40"/>
         <source>HMD Icon</source>
         <translation>HMD图标</translation>
     </message>
@@ -196,32 +209,32 @@
         <translation>使用转角角度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="72"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="71"/>
         <source>Use Smooth Turn</source>
         <translation>使用平滑转向</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="90"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="88"/>
         <source>Activation Distance</source>
         <translation>激活距离</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="145"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="143"/>
         <source>Deactivation Distance</source>
         <translation>停用距离</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="200"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="198"/>
         <source>Turn Speed (deg/sec)</source>
         <translation>转向速率(度/秒)</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="265"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="263"/>
         <source>Detangle Min Rotations</source>
         <translation>最小解除缠绕角度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="299"/>
+        <location filename="../src/res/qml/rotation_page/redirected/AutoTurnGroupBox.qml" line="297"/>
         <source>Max Wall Angle</source>
         <translation>最大墙壁角度</translation>
     </message>
@@ -253,12 +266,12 @@
         <translation>相机</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/camera/CameraGroupBox.qml" line="39"/>
+        <location filename="../src/res/qml/steamvr_page/camera/CameraGroupBox.qml" line="42"/>
         <source>Show camera on bounds collision</source>
         <translation>碰撞边界时显示相机</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/camera/CameraGroupBox.qml" line="51"/>
+        <location filename="../src/res/qml/steamvr_page/camera/CameraGroupBox.qml" line="54"/>
         <source>Show camera on controller</source>
         <translation>在控制器上显示相机</translation>
     </message>
@@ -271,7 +284,7 @@
         <translation>旋转面向</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/change_orientation/ChangeOrientationGroupBox.qml" line="81"/>
+        <location filename="../src/res/qml/chaperone_page/change_orientation/ChangeOrientationGroupBox.qml" line="80"/>
         <source>Apply</source>
         <translation>套用</translation>
     </message>
@@ -375,171 +388,171 @@
 <context>
     <name>ChaperonePage</name>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="14"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="13"/>
         <source>Chaperone Settings</source>
         <translation>导护系统设定</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="31"/>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="297"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="30"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="296"/>
         <source>Delete Profile</source>
         <translation>删除配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="32"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="31"/>
         <source>Do you really want to delete this profile?</source>
         <translation>确认要删除配置?</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="42"/>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="189"/>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="200"/>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="205"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="41"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="188"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="199"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="204"/>
         <source>Create New Profile</source>
         <translation>新建配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="51"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="50"/>
         <source>Name </source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="67"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="66"/>
         <source>What to include</source>
         <translation>包含选项</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="100"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="99"/>
         <source>Chaperone Geometry</source>
         <translation>导护系统设定几何</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="109"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="108"/>
         <source>Chaperone Style</source>
         <translation>导护系统样式</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="118"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="117"/>
         <source>Chaperone Color</source>
         <translation>导护系统颜色</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="127"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="126"/>
         <source>Visibility Setting</source>
         <translation>能见度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="136"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="135"/>
         <source>Fade Distance Setting</source>
         <translation>淡出距离</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="145"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="144"/>
         <source>Center Marker Setting</source>
         <translation>中心标记</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="154"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="153"/>
         <source>Play Space Marker Setting</source>
         <translation>游玩范围标示</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="163"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="162"/>
         <source>Floor Bounds Always On Setting</source>
         <translation>总是显示地板边界</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="172"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="171"/>
         <source>Force Bounds Setting</source>
         <translation>总是显示整体边界</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="181"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="180"/>
         <source>Proximity Warning Settings</source>
         <translation>接近警告</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="189"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="188"/>
         <source>ERROR: Empty profile name.</source>
         <translation>错误:没有名称。</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="200"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="199"/>
         <source>ERROR: Nothing included.</source>
         <translation>错误:包含选项。</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="205"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="204"/>
         <source>ERROR: Offsets not reset.</source>
         <translation>错误:没有重制偏移量。</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="244"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="243"/>
         <source>Profiles</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="253"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="252"/>
         <source>Profile</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="275"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="274"/>
         <source>Apply</source>
         <translation>套用</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="307"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="306"/>
         <source>New Profile</source>
         <translation>新建配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="318"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="317"/>
         <source>Boundaries</source>
         <translation>边界</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="325"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="324"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="390"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="389"/>
         <source>Visibility</source>
         <translation>能见度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="459"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="458"/>
         <source>Fade Distance</source>
         <translation>淡出距离</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="526"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="525"/>
         <source>Disable Chaperone</source>
         <translation>关闭导护系统</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="550"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="552"/>
         <source>Force Bounds</source>
         <translation>整体边界</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="567"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="569"/>
         <source>Play Space</source>
         <translation>游玩范围</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="579"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="581"/>
         <source>Center Marker</source>
         <translation>中心标记</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="607"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="609"/>
         <source>Reset</source>
         <translation>重制</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="618"/>
+        <location filename="../src/res/qml/chaperone_page/ChaperonePage.qml" line="620"/>
         <source>Reload from Disk</source>
         <translation>从硬碟载入</translation>
     </message>
@@ -568,6 +581,459 @@
     </message>
 </context>
 <context>
+    <name>ConfirmPopup</name>
+    <message>
+        <location filename="../src/res/qml/v2/ConfirmPopup.qml" line="13"/>
+        <location filename="../src/res/qml/v2/ConfirmPopup.qml" line="20"/>
+        <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ConfirmPopup.qml" line="89"/>
+        <source>Cancel</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+</context>
+<context>
+    <name>ControllersTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="14"/>
+        <source>Controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="18"/>
+        <source>Controllers, trackers, bindings and input utilities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="19"/>
+        <source>1 controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="19"/>
+        <source>%1 controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="20"/>
+        <source>%1 connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="21"/>
+        <source>1 tracker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="21"/>
+        <source>%1 trackers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="22"/>
+        <source>%1 and %2 connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="24"/>
+        <source>Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="24"/>
+        <source>SteamVR input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="24"/>
+        <source>Utilities</source>
+        <translation type="unfinished">其他功能</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="27"/>
+        <source>Disconnected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="28"/>
+        <source>Tracking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="29"/>
+        <source>Out of range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="30"/>
+        <source>Calibrating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="31"/>
+        <source>Rotation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="32"/>
+        <source>Not tracking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="56"/>
+        <source>Left controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="57"/>
+        <source>Right controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="57"/>
+        <source>Controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="72"/>
+        <source>Battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="73"/>
+        <source>This controller doesn&apos;t report its battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="74"/>
+        <source>Charging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="74"/>
+        <source>On battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="82"/>
+        <source>Serial number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="91"/>
+        <source>Vibration test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="92"/>
+        <source>Sends a short pulse to check the haptics motor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="94"/>
+        <source>Vibrate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="99"/>
+        <source>SteamVR didn&apos;t accept the vibration request.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="110"/>
+        <source>No controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="112"/>
+        <source>Turn on your controllers, they appear here as soon as SteamVR sees them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="113"/>
+        <source>Start SteamVR to see your controllers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="120"/>
+        <source>Trackers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="121"/>
+        <source>Body and object trackers reported by SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="143"/>
+        <source>Bindings</source>
+        <translation type="unfinished">快捷键</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="144"/>
+        <source>Controller bindings are edited in SteamVR&apos;s own binding interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="149"/>
+        <source>Advanced Settings bindings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="150"/>
+        <source>Actions such as space drag, turning and push-to-talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="152"/>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="162"/>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="159"/>
+        <source>Current game: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="160"/>
+        <source>Opens the bindings of the application that is running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="168"/>
+        <source>Per-application bindings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ControllersTab.qml" line="169"/>
+        <source>Restore the bindings you saved for each game when it starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DashboardTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="14"/>
+        <source>Dashboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="16"/>
+        <source>Running: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="17"/>
+        <source>No VR application running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="18"/>
+        <source>Overview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="18"/>
+        <source>Quick actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="35"/>
+        <source>Frame timing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="37"/>
+        <source>Last half second, from the SteamVR compositor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="38"/>
+        <source>Readings appear while a VR application is rendering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="40"/>
+        <source>Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="54"/>
+        <source>Application frame rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="57"/>
+        <source>fps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="59"/>
+        <source>Headset runs at %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="65"/>
+        <source>GPU frame time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="73"/>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="87"/>
+        <source>of %1 ms budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="79"/>
+        <source>CPU frame time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="93"/>
+        <source>Reprojected frames</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="100"/>
+        <source>1 dropped this session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="101"/>
+        <source>%1 dropped this session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="115"/>
+        <source>Headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="130"/>
+        <source>No headset detected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="131"/>
+        <source>SteamVR is not running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="139"/>
+        <source>Refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="141"/>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="147"/>
+        <source>Not reported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="144"/>
+        <source>Render resolution per eye</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="150"/>
+        <source>Resolution scale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="153"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="156"/>
+        <source>Motion smoothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="157"/>
+        <source>Not supported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="158"/>
+        <source>Active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="159"/>
+        <source>On, idle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="159"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="169"/>
+        <source>Tracked devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="171"/>
+        <source>Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="197"/>
+        <source>Base stations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="204"/>
+        <source>SteamVR reports no tracked devices.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="205"/>
+        <source>Start SteamVR to see your devices.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="222"/>
+        <source>Configuration checks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="224"/>
+        <source>Diagnostics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="246"/>
+        <source>All checks passed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="254"/>
+        <source>%1 more in Diagnostics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="265"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="266"/>
+        <source>Applies rendering, display, chaperone and locomotion settings at once</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DashboardTab.qml" line="268"/>
+        <source>Manage</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DeviceOverrideDialog</name>
     <message>
         <location filename="../src/res/qml/common/DeviceOverrideDialog.qml" line="9"/>
@@ -584,6 +1050,441 @@
         <location filename="../src/res/qml/common/DeviceOverrideDialog.qml" line="43"/>
         <source>None</source>
         <translation>无装置</translation>
+    </message>
+</context>
+<context>
+    <name>DiagnosticsTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="13"/>
+        <source>Diagnostics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="15"/>
+        <source>SteamVR %1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="17"/>
+        <source>SteamVR is not running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="18"/>
+        <source>Health</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="18"/>
+        <source>Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="18"/>
+        <source>Log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="18"/>
+        <source>Backups &amp; recovery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="22"/>
+        <source>Export report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="41"/>
+        <source>Problems need your attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="42"/>
+        <source>Some settings deserve a look</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="43"/>
+        <source>Everything looks healthy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="44"/>
+        <source>Checks run every few seconds. This session logged %1 and %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="45"/>
+        <source>1 warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="46"/>
+        <source>%1 warnings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="47"/>
+        <source>1 error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="48"/>
+        <source>%1 errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="50"/>
+        <source>Check now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="55"/>
+        <source>Checks completed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="64"/>
+        <source>Safe Mode is active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="65"/>
+        <source>Automatic chaperone profiles and per-game bindings are not applied this session. Restart normally once the problem is solved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="69"/>
+        <source>Checks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="70"/>
+        <source>Configuration consistency, runtime state and recent events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="85"/>
+        <source>Fix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="95"/>
+        <source>No problems found. Settings are consistent and SteamVR responds normally.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="103"/>
+        <source>Environment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="104"/>
+        <source>Included in diagnostic reports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="108"/>
+        <source>SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="110"/>
+        <source>Not running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="113"/>
+        <source>Graphics backend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="115"/>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="120"/>
+        <source>Not reported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="118"/>
+        <source>Application version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="123"/>
+        <source>Settings file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="127"/>
+        <source>Last report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="130"/>
+        <source>No report exported yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="132"/>
+        <source>Open folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="147"/>
+        <source>Headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="147"/>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="147"/>
+        <source>Not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="149"/>
+        <source>Controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="150"/>
+        <source>Trackers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="151"/>
+        <source>Base stations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="165"/>
+        <source>Tracked devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="166"/>
+        <source>Live state reported by SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="199"/>
+        <source>No tracked devices reported yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="200"/>
+        <source>Start SteamVR to see your devices.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="207"/>
+        <source>Connection events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="208"/>
+        <source>Devices that connected, disconnected or ran low this session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="228"/>
+        <source>No connection changes so far.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="238"/>
+        <source>Warnings and errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="239"/>
+        <source>The latest 250 messages of this session. The full log is in the log folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="243"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="249"/>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="256"/>
+        <source>Log folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="299"/>
+        <source>No warnings or errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="300"/>
+        <source>Nothing went wrong in this session.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="311"/>
+        <source>Pending until next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="314"/>
+        <source>Cancel</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="318"/>
+        <source>Restart now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="320"/>
+        <source>Close Advanced Settings?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="321"/>
+        <source>The change is applied the next time it starts. SteamVR starts it again automatically if autostart is enabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="322"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="328"/>
+        <source>Backups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="329"/>
+        <source>Copies of your Advanced Settings configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="333"/>
+        <source>Back up now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="342"/>
+        <source>Daily automatic backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="343"/>
+        <source>Keeps the ten most recent automatic copies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="358"/>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="362"/>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="360"/>
+        <source>Restore this backup?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="361"/>
+        <source>Settings from %1 replace the current ones the next time Advanced Settings starts. A copy of the current settings is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="370"/>
+        <source>Delete this backup?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="371"/>
+        <source>The backup from %1 is removed permanently.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="372"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="381"/>
+        <source>No backups yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="395"/>
+        <source>Reset a section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="396"/>
+        <source>Puts one group of settings back to its defaults at next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="407"/>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="411"/>
+        <source>Reset</source>
+        <translation type="unfinished">重制</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="409"/>
+        <source>Reset %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="410"/>
+        <source>These settings return to their defaults the next time Advanced Settings starts. A backup is made first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="422"/>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="433"/>
+        <source>Safe Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="423"/>
+        <source>Starts without automatic profiles and per-game bindings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="429"/>
+        <source>Current session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="433"/>
+        <source>Normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="437"/>
+        <source>Use Safe Mode at next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/DiagnosticsTab.qml" line="438"/>
+        <source>Applies once, the following start is normal again. Also available with --safe-mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Disclosure</name>
+    <message>
+        <location filename="../src/res/qml/v2/Disclosure.qml" line="10"/>
+        <source>Advanced</source>
+        <translation type="unfinished">进阶</translation>
     </message>
 </context>
 <context>
@@ -756,67 +1657,67 @@
         <translation>自订按键1</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="151"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="152"/>
         <source>Custom Key 2</source>
         <translation>自订按键2</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="159"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="161"/>
         <source>Custom Key 3</source>
         <translation>自订按键3</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="171"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="181"/>
         <source>Bindings</source>
         <translation>快捷键</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="186"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="196"/>
         <source>RSh~1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="206"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="216"/>
         <source>RSh~2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="226"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="236"/>
         <source>RSh~3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="246"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="256"/>
         <source>RSh~4</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="266"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="276"/>
         <source>RSh~5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="286"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="296"/>
         <source>RSh~6</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="306"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="316"/>
         <source>RSh~7</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="326"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="336"/>
         <source>RSh~8</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="346"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="356"/>
         <source>RSh~9</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="366"/>
+        <location filename="../src/res/qml/utilities_page/keyboard_utils/KeyboardGroupBox.qml" line="376"/>
         <source>RSh~0</source>
         <translation></translation>
     </message>
@@ -984,12 +1885,12 @@
 <context>
     <name>MyStackViewPage</name>
     <message>
-        <location filename="../src/res/qml/common/MyStackViewPage.qml" line="16"/>
+        <location filename="../src/res/qml/common/MyStackViewPage.qml" line="21"/>
         <source>Header Title</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/MyStackViewPage.qml" line="67"/>
+        <location filename="../src/res/qml/common/MyStackViewPage.qml" line="73"/>
         <source>Content</source>
         <translation></translation>
     </message>
@@ -1090,6 +1991,353 @@
     </message>
 </context>
 <context>
+    <name>PerformanceTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="14"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="35"/>
+        <source>Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="16"/>
+        <source>Rendering on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="17"/>
+        <source>Frame timing, resolution and refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="19"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="20"/>
+        <source>Optimization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="19"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="20"/>
+        <source>Session statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="19"/>
+        <source>VRChat PCVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="33"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="34"/>
+        <source>SteamVR picks the render resolution for your GPU.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="36"/>
+        <source>80 % resolution, motion smoothing on, filtering off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="37"/>
+        <source>Balanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="38"/>
+        <source>100 % resolution, motion smoothing and filtering on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="39"/>
+        <source>Visual quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="40"/>
+        <source>150 % resolution with filtering. Needs GPU headroom.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="53"/>
+        <source>Frame timing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="55"/>
+        <source>Averaged over the last half second, measured by the SteamVR compositor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="56"/>
+        <source>No VR application is rendering. Readings appear when one starts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="58"/>
+        <source>Reset counters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="72"/>
+        <source>Application</source>
+        <translation type="unfinished">应用程式</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="75"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="83"/>
+        <source>fps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="80"/>
+        <source>Compositor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="88"/>
+        <source>GPU frame time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="97"/>
+        <source>CPU frame time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="106"/>
+        <source>Dropped frames</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="108"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="115"/>
+        <source>This session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="113"/>
+        <source>Reprojected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="126"/>
+        <source>Application GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="127"/>
+        <source>Application CPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="128"/>
+        <source>Frame budget %1 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="151"/>
+        <source>Compositor GPU %1 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="172"/>
+        <source>The frame time history is recorded while a VR application renders and this panel is open.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="181"/>
+        <source>Rendering preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="182"/>
+        <source>Presets only change SteamVR&apos;s own rendering settings and can be changed back at any time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="242"/>
+        <source>Suggested for this session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="252"/>
+        <source>%1 preset applied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="263"/>
+        <source>Assessment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="277"/>
+        <source>Resolution and smoothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="279"/>
+        <source>Applications render %1 × %2 per eye</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="280"/>
+        <source>Render size not reported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="284"/>
+        <source>Manual resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="285"/>
+        <source>Override SteamVR&apos;s automatic render resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="286"/>
+        <source>Off: SteamVR chooses a resolution from a GPU benchmark. On: the value below is used for every application, multiplied by any per-application setting made in SteamVR.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="297"/>
+        <source>Render resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="299"/>
+        <source>Percentage of the headset&apos;s recommended resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="300"/>
+        <source>Turn on manual resolution to change it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="314"/>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="325"/>
+        <source>Motion smoothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="316"/>
+        <source>Active: synthesizing frames the application misses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="317"/>
+        <source>Synthesizes frames when the application can&apos;t keep up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="326"/>
+        <source>Not supported by this headset or GPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="330"/>
+        <source>Advanced</source>
+        <translation type="unfinished">进阶</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="332"/>
+        <source>Supersample filtering on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="332"/>
+        <source>Supersample filtering off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="335"/>
+        <source>Advanced supersample filtering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="336"/>
+        <source>Sharper downsampling when rendering above 100 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="350"/>
+        <source>Refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="352"/>
+        <source>The headset runs at %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="353"/>
+        <source>Not reported by the headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="369"/>
+        <source>Refresh rate set to %1 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="378"/>
+        <source>Frame budget at this rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="384"/>
+        <source>This headset doesn&apos;t offer selectable refresh rates through OpenVR. Use the headset vendor&apos;s software to change it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="395"/>
+        <source>Change pending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PerformanceTab.qml" line="396"/>
+        <source>%1 Hz is requested. Some headsets switch only after SteamVR restarts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PlayspaceTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="10"/>
+        <source>Playspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="11"/>
+        <source>Move, turn and align your space, and tune the chaperone bounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="12"/>
+        <source>Movement</source>
+        <translation type="unfinished">移动</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="12"/>
+        <source>Orientation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="12"/>
+        <source>Turning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/PlayspaceTab.qml" line="12"/>
+        <source>Chaperone</source>
+        <translation type="unfinished">导护系统</translation>
+    </message>
+</context>
+<context>
     <name>ProfileButtons</name>
     <message>
         <location filename="../src/res/qml/audio_page/profiles/ProfileButtons.qml" line="27"/>
@@ -1110,6 +2358,292 @@
         <location filename="../src/res/qml/audio_page/profiles/ProfileButtons.qml" line="82"/>
         <source>New Profile</source>
         <translation>新建配置</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="12"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="13"/>
+        <source>Switch your whole setup at once: gaming, simulation, social VR…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="36"/>
+        <source>New profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="44"/>
+        <source>Gaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="45"/>
+        <source>Simulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="46"/>
+        <source>Social VR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="47"/>
+        <source>General</source>
+        <translation type="unfinished">一般</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="48"/>
+        <source>Custom</source>
+        <translation type="unfinished">自订</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="76"/>
+        <source>Not linked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="96"/>
+        <source>New profile from current settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="97"/>
+        <source>Choose what the profile remembers. You can update it later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="106"/>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="403"/>
+        <source>Name</source>
+        <translation type="unfinished">名称</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="111"/>
+        <source>My profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="115"/>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="409"/>
+        <source>Description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="120"/>
+        <source>Optional</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="124"/>
+        <source>Category</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="138"/>
+        <source>Include</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="169"/>
+        <source>Cancel</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="174"/>
+        <source>Create profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="201"/>
+        <source>Your profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="202"/>
+        <source>1 profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="203"/>
+        <source>%1 profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="249"/>
+        <source>Built-in · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="260"/>
+        <source>Active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="289"/>
+        <source>Apply again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="289"/>
+        <source>Apply profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="295"/>
+        <source>Duplicate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="303"/>
+        <source>Export</source>
+        <translation type="unfinished">导出</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="314"/>
+        <source>Delete “%1”?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="315"/>
+        <source>The profile is removed. Settings already applied stay as they are.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="316"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="328"/>
+        <source>Built-in profiles can&apos;t be changed. Duplicate this one to make your own version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="333"/>
+        <source>Applies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="346"/>
+        <source>1 setting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="346"/>
+        <source>%1 settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="361"/>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="368"/>
+        <source>Update from current settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="369"/>
+        <source>Saves what is set right now into the sections this profile already contains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="371"/>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="375"/>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="373"/>
+        <source>Update “%1”?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="374"/>
+        <source>The stored values are replaced by the current settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="383"/>
+        <source>Name and description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="385"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="385"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="412"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="424"/>
+        <source>Video profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="425"/>
+        <source>Chaperone profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="426"/>
+        <source>Audio profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="432"/>
+        <source>Also applied with this profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="454"/>
+        <source>Import and share</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="455"/>
+        <source>Exported profiles are saved in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="459"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="465"/>
+        <source>Open folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="480"/>
+        <source>Import</source>
+        <translation type="unfinished">导入</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="506"/>
+        <source>No profiles to import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/ProfilesTab.qml" line="513"/>
+        <source>Put .ovrasprofile.json files received from others in this folder, then select Refresh.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1182,6 +2716,109 @@
     </message>
 </context>
 <context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="138"/>
+        <source>Settings were recovered from a backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="139"/>
+        <source>The settings file was unreadable at start-up and the newest backup was used instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="146"/>
+        <source>Headset not detected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="147"/>
+        <source>SteamVR doesn&apos;t report a connected HMD. Check the cable, power and link box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="153"/>
+        <source>Settings can&apos;t be saved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="154"/>
+        <source>The settings file is read-only. Changes will be lost when the app exits.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="160"/>
+        <source>Last session didn&apos;t close cleanly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="161"/>
+        <source>The previous run ended unexpectedly. If it keeps happening, start once in Safe Mode and export a diagnostic report.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="170"/>
+        <source>Very high supersampling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="171"/>
+        <source>Render resolution is set to %1%. This costs a lot of GPU time on most systems.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="179"/>
+        <source>Very low supersampling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="180"/>
+        <source>Render resolution is set to %1%. The image will be visibly blurry.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="188"/>
+        <source>Slow update rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="189"/>
+        <source>VSync is off and the custom tick rate is %1 ms. Motion features will feel sluggish.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="198"/>
+        <source>Low battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="199"/>
+        <source>%1 is at %2%.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="206"/>
+        <source>Overlay is very transparent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="207"/>
+        <source>Panel opacity is %1%, text may be hard to read in bright scenes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="217"/>
+        <source>Refresh rate change pending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="218"/>
+        <source>%1 Hz is requested but the headset runs at %2 Hz. Some headsets need a SteamVR restart.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RedirectedGroupBox</name>
     <message>
         <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="11"/>
@@ -1189,32 +2826,32 @@
         <translation>连续重导向行走</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="21"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="23"/>
         <source>On/Off</source>
         <translation>激活/关闭</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="36"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="41"/>
         <source>Imperceptable</source>
         <translation>无察觉</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="44"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="48"/>
         <source>Light</source>
         <translation>轻</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="52"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="55"/>
         <source>Strong</source>
         <translation>强</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="60"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="62"/>
         <source>Extreme</source>
         <translation>极端</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="67"/>
+        <location filename="../src/res/qml/rotation_page/redirected/RedirectedGroupBox.qml" line="73"/>
         <source>Radius </source>
         <translation>半径</translation>
     </message>
@@ -1351,52 +2988,52 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="19"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="18"/>
         <source>Sound</source>
         <translation>音频</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="25"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="24"/>
         <source>Application Volume</source>
         <translation>应用程式音量</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="93"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="92"/>
         <source>General</source>
         <translation>一般</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="101"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="100"/>
         <source>Autostart</source>
         <translation>自动启动</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="113"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="112"/>
         <source>Desktop Mode (restart required)</source>
         <translation>桌面模式(需要重启)</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="125"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="124"/>
         <source>Universe-Centered Rotation (Disables HMD Centering)</source>
         <translation>以区间居中转向(取消以HMD居中转向)</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="137"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="136"/>
         <source>Enable Automatic Crash Recovery of Chaperone Config</source>
         <translation>激活自动恢复导护系统设置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="149"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="148"/>
         <source>Disable Notification of Newer Version Availability</source>
         <translation>关闭版本更新通知</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="161"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="160"/>
         <source>Exclusive Input</source>
         <translation>独占输入</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="173"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="172"/>
         <source>Hide Socials</source>
         <translation>隐藏社交</translation>
     </message>
@@ -1405,59 +3042,319 @@
         <translation type="vanished">重制翻译警告</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="185"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="184"/>
         <source>Chaperone</source>
         <translation>导护系统</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="193"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="192"/>
         <source>Force Use SteamVR Chaperone (SteamVR restart required)</source>
         <translation>强制使用SteamVR导护系统(需要重启SteamVR)</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="257"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="256"/>
         <source>Force Use SteamVR (Disable Oculus API)</source>
         <translation>强制使用SteamVR(禁用Oculus API)</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="208"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="207"/>
         <source>Auto Apply Chaperone Profile</source>
         <translation>自动套用导护系统配置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="9"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="8"/>
         <source>OVRAS Settings</source>
         <translation>OVRAS设置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="234"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="233"/>
         <source>Select</source>
         <translation>选择</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="249"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="248"/>
         <source>Advanced</source>
         <translation>进阶</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="272"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="271"/>
         <source>Custom Update Rate</source>
         <translation>自订更新率</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="296"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="295"/>
         <source>ms</source>
         <translation>毫秒</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="325"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="324"/>
         <source>Debug</source>
         <translation>调试</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/SettingsPage.qml" line="338"/>
+        <location filename="../src/res/qml/SettingsPage.qml" line="333"/>
+        <source>Open Log Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/SettingsPage.qml" line="346"/>
         <source>Shutdown OVRAS</source>
         <translation>关闭OVRAS</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="12"/>
+        <source>Settings</source>
+        <translation type="unfinished">设置</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="13"/>
+        <source>Language, startup, backups and application behavior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="14"/>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="26"/>
+        <source>General</source>
+        <translation type="unfinished">一般</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="14"/>
+        <source>Advanced</source>
+        <translation type="unfinished">进阶</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="32"/>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="34"/>
+        <source>Follows your PC: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="38"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="47"/>
+        <source>Start with SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="48"/>
+        <source>Launches Advanced Settings automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="56"/>
+        <source>Desktop window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="57"/>
+        <source>Also open this interface as a desktop window. Takes effect at next start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="65"/>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="66"/>
+        <source>Confirmations, disconnects and low battery warnings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="73"/>
+        <source>Interface sounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="74"/>
+        <source>Volume of clicks and focus sounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="80"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="93"/>
+        <source>About</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="94"/>
+        <source>Free software under the GPL-3.0 license</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="99"/>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="101"/>
+        <source>Update check disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="107"/>
+        <source>Update available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="111"/>
+        <source>Development build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="118"/>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="125"/>
+        <source>Community links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="126"/>
+        <source>Show the Discord and YouTube buttons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="158"/>
+        <source>Credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="165"/>
+        <source>Interface icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="169"/>
+        <source>Brand logos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="170"/>
+        <source>Simple Icons, CC0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="173"/>
+        <source>Typeface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="174"/>
+        <source>Inter, SIL Open Font License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="179"/>
+        <source>Third-party notices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="187"/>
+        <source>Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="188"/>
+        <source>Controller shortcuts (space drag, turning, push-to-talk, keyboard keys…) are SteamVR bindings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="193"/>
+        <source>Edit shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="198"/>
+        <source>Keyboard utilities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="217"/>
+        <source>Backups &amp; data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="221"/>
+        <source>Daily automatic backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="228"/>
+        <source>Backups, restore and reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="230"/>
+        <source>Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="237"/>
+        <source>Log files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="239"/>
+        <source>Open folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="251"/>
+        <source>Application</source>
+        <translation type="unfinished">应用程式</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="255"/>
+        <source>Safe Mode at next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="256"/>
+        <source>For troubleshooting: skips automatic profiles and per-game bindings once</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="263"/>
+        <source>Quit Advanced Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="264"/>
+        <source>Settings are saved. SteamVR restarts it next time if autostart is on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="266"/>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="271"/>
+        <source>Quit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="269"/>
+        <source>Quit Advanced Settings?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/SettingsTab.qml" line="270"/>
+        <source>Features such as space drag and push-to-talk stop until it&apos;s started again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1468,17 +3365,17 @@
         <translation>转向绑定</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="22"/>
+        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="29"/>
         <source>Snap Turn Angle</source>
         <translation>瞬时转向角度</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="79"/>
+        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="96"/>
         <source>Smooth Turn Rate</source>
         <translation>平滑转向速率</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="112"/>
+        <location filename="../src/res/qml/rotation_page/snap_turn/SnapTurnGroupBox.qml" line="135"/>
         <source>Open Bindings</source>
         <translation>按键绑定</translation>
     </message>
@@ -1674,6 +3571,27 @@
     </message>
 </context>
 <context>
+    <name>Sparkline</name>
+    <message>
+        <location filename="../src/res/qml/v2/Sparkline.qml" line="68"/>
+        <source>%1 s ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/Sparkline.qml" line="75"/>
+        <source>now</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StatTile</name>
+    <message>
+        <location filename="../src/res/qml/v2/StatTile.qml" line="48"/>
+        <source>Not reported</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StatisticsPage</name>
     <message>
         <location filename="../src/res/qml/StatisticsPage.qml" line="9"/>
@@ -1777,32 +3695,32 @@
         <translation>激活/关闭</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="44"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="47"/>
         <source>Application</source>
         <translation>应用程式</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="50"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="53"/>
         <source>steam.overlay.1009850</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="62"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="65"/>
         <source>Open Bindings</source>
         <translation>开启绑定</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="77"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="80"/>
         <source>Save Current Binding</source>
         <translation>保存当前绑定</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="84"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="87"/>
         <source>Game</source>
         <translation>游戏</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="92"/>
+        <location filename="../src/res/qml/steamvr_page/steamvrbind/SteamVRBindGroupBox.qml" line="95"/>
         <source>Default</source>
         <translation>预设</translation>
     </message>
@@ -1906,27 +3824,27 @@
         <translation>将装置设为配对模式，并在想要的接收器按下&quot;配对&quot;。如想要使用已配对的接收器，请将以配对的装置关闭并刷新列表。</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="102"/>
+        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="105"/>
         <source>Device ID</source>
         <translation>装置ID</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="121"/>
+        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="124"/>
         <source>Dongle ID</source>
         <translation>接收器ID</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="145"/>
+        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="148"/>
         <source>Dongle Type</source>
         <translation>接收器类型</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="164"/>
+        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="167"/>
         <source>Pair</source>
         <translation>配对</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="177"/>
+        <location filename="../src/res/qml/steamvr_page/steamvr_additional/SteamVRTXRXPage.qml" line="180"/>
         <source>No dongles found.</source>
         <translation>找不到接收器</translation>
     </message>
@@ -1950,6 +3868,1370 @@
         <location filename="../src/res/qml/utilities_page/UtilitiesPage.qml" line="13"/>
         <source>Utilities</source>
         <translation>其他功能</translation>
+    </message>
+</context>
+<context>
+    <name>VRChatPage</name>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="26"/>
+        <source>Not applicable on this PC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="27"/>
+        <source>%1 of %2 applied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="30"/>
+        <source>Waiting for SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="32"/>
+        <source>Applied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="33"/>
+        <source>Not applied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="34"/>
+        <source>Not applicable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="35"/>
+        <source>Not verified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="58"/>
+        <source>This PC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="60"/>
+        <source>Read only. Nothing changes until you apply a setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="61"/>
+        <source>Checking this PC…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="63"/>
+        <source>Check again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="96"/>
+        <source>Apply</source>
+        <translation type="unfinished">套用</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="97"/>
+        <source>Every change is saved first, read back after writing and can be undone with Restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="101"/>
+        <source>Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="103"/>
+        <source>Safe: power and Windows settings, NVIDIA profile, VRChat cache, SteamVR without the resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="104"/>
+        <source>Max: everything on this page, including the render resolution, high priority and clearing the shader cache.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="106"/>
+        <source>Safe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="106"/>
+        <source>Max</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="113"/>
+        <source>Windows restore point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="114"/>
+        <source>Created before applying the preset. Windows allows one every 24 hours and needs System Protection turned on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="127"/>
+        <source>Apply preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="134"/>
+        <source>Simulate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="140"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="145"/>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="143"/>
+        <source>Restore previous values?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="144"/>
+        <source>Every setting changed on this page goes back to the value it had before. SteamVR settings wait until SteamVR is closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="150"/>
+        <source>Backups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="156"/>
+        <source>Open log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="171"/>
+        <source>Working…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="195"/>
+        <source>SteamVR has to be closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="197"/>
+        <source>SteamVR rewrites its settings file while it runs, so its previous values can only be put back once it is closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="198"/>
+        <source>SteamVR rewrites its settings file while it runs, so these settings can only be written once it is closed. This overlay closes with it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="200"/>
+        <source>Close SteamVR and finish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="202"/>
+        <source>Close SteamVR?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="203"/>
+        <source>SteamVR and this overlay close. The settings are written, checked and logged as soon as SteamVR has exited.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="204"/>
+        <source>Close SteamVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="211"/>
+        <source>Restart Windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="212"/>
+        <source>GPU scheduling and power throttling take effect after a restart.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="223"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="432"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="489"/>
+        <source>Hide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="223"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="432"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="489"/>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="238"/>
+        <source>Now: %1   Target: %2   Effect: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="245"/>
+        <source>Moderate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="308"/>
+        <source>Windows power and processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="313"/>
+        <source>NVIDIA shader cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="314"/>
+        <source>%1 MB. Only clear it after a driver update or when shaders look wrong: every game compiles its shaders again on its next start, which stutters at first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="317"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="322"/>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="320"/>
+        <source>Clear the shader cache?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="321"/>
+        <source>Files in use are kept. The next start of VRChat takes longer and can stutter until its shaders are compiled again. This can&apos;t be undone, the cache simply rebuilds.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="329"/>
+        <source>NVIDIA profile for VRChat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="333"/>
+        <source>Only the profile of vrchat.exe is changed; other games and the global settings stay as they are. Antialiasing and anisotropic filtering are left to VRChat.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="336"/>
+        <source>Worth checking yourself in the NVIDIA app or Control Panel:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="339"/>
+        <source>Image Sharpening: off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="340"/>
+        <source>DSR factors: off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="341"/>
+        <source>Shader cache size: unlimited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="342"/>
+        <source>Threaded optimization: auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="351"/>
+        <source>Cache size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="352"/>
+        <source>Up to %1 GB, the free space of its drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="358"/>
+        <source>%1 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="362"/>
+        <source>Keep downloads for</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="368"/>
+        <source>%1 days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="372"/>
+        <source>Set these in VRChat itself, the module never writes its graphics settings:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="375"/>
+        <source>Antialiasing: MSAA 4x, 8x if the graphics card has headroom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="376"/>
+        <source>Anisotropic filtering: Force enable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="377"/>
+        <source>Pixel light count: low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="378"/>
+        <source>Avatar culling, maximum shown: 10 to 24</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="379"/>
+        <source>Hide avatars rated Poor and Very Poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="380"/>
+        <source>Particle limiter: on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="381"/>
+        <source>Lower PhysBones limits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="382"/>
+        <source>Mirrors: off unless you need one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="385"/>
+        <source>Launch options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="386"/>
+        <source>Asks VRChat itself for high priority, which works even when Easy Anti-Cheat refuses the change from outside. Paste in Steam &gt; VRChat &gt; Properties &gt; Launch options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="394"/>
+        <source>Copy</source>
+        <translation type="unfinished">复制</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="406"/>
+        <source>Render resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="407"/>
+        <source>Used by the fixed render resolution. Raise it only if you already hold your refresh rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="412"/>
+        <source>%1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="420"/>
+        <source>SteamVR settings are only written while SteamVR is closed. Settings this SteamVR version doesn&apos;t have are marked Not applicable and never added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="429"/>
+        <source>Guided settings, PICO Connect has no documented settings file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="430"/>
+        <source>PICO Connect wasn&apos;t found on this PC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="443"/>
+        <source>Set these in PICO Connect on the PC. Resolution and bitrate apply after PICO Connect restarts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
+        <source>Resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
+        <source>Ultra HD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
+        <source>Bitrate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
+        <source>150 Mbps. Try 200 to 250 with the PC on Ethernet, 300 only on a dedicated, stable Wi-Fi 6 or 6E network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
+        <source>Codec</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
+        <source>HEVC when offered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
+        <source>Frame interpolation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="454"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
+        <source>Color enhancement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
+        <source>Off or Standard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
+        <source>Frame buffering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
+        <source>Image sharpening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
+        <source>30 to 40 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="454"/>
+        <source>Video super resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="455"/>
+        <source>Gamma</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="467"/>
+        <source>Files found, read only. None of them is changed because their format isn&apos;t documented:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="486"/>
+        <source>Diagnostics and advice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="487"/>
+        <source>Read only, nothing here is changed automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="499"/>
+        <source>Busiest programs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="511"/>
+        <source>%1 % CPU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="516"/>
+        <source>In the BIOS, to test yourself</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="523"/>
+        <source>EXPO or XMP on. For DDR5 on Ryzen 9000: 6000 MT/s CL30, FCLK 2000 MHz.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="524"/>
+        <source>Resizable BAR on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="525"/>
+        <source>PBO and Curve Optimizer: test step by step for stability, results vary from one chip to the next.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="529"/>
+        <source>VRChat is limited by its main thread. The settings above remove obstacles, but the biggest gain comes from showing fewer avatars and lowering PhysBones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="536"/>
+        <source>Log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="537"/>
+        <source>Every change with its previous and new value. Simulations are only shown here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="541"/>
+        <source>Nothing changed yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="585"/>
+        <source>Simulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>VRChatPerformance</name>
+    <message>
+        <location filename="../src/vrchat_performance/json_file.cpp" line="27"/>
+        <source>Can&apos;t read %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/json_file.cpp" line="44"/>
+        <source>%1 isn&apos;t valid JSON, it was left untouched.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/json_file.cpp" line="63"/>
+        <source>Can&apos;t write %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/json_file.cpp" line="75"/>
+        <source>%1 changed while it was being written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="33"/>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="33"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="43"/>
+        <source>Not set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="51"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="180"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="640"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="651"/>
+        <source>%1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="58"/>
+        <source>This Ryzen has V-Cache on only one of its two core groups. Windows has to be able to park the other one, so this setting would lower the frame rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="67"/>
+        <source>Ultimate Performance power plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="68"/>
+        <source>Keeps Windows from slowing the processor down between two frames.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="70"/>
+        <source>Windows hides this plan, so the module adds one copy of it and reuses that copy afterwards. The PC uses more power when idle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="73"/>
+        <source>Latency, small FPS gain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="75"/>
+        <source>Ultimate Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="96"/>
+        <source>AMD Ryzen Balanced power plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="97"/>
+        <source>Alternative to Ultimate Performance for X3D processors.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="99"/>
+        <source>Installed by some versions of the AMD chipset driver. Only one power plan is active at a time, so this replaces Ultimate Performance. Compare both in your usual worlds.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="103"/>
+        <source>Latency, depends on the processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="105"/>
+        <source>AMD Ryzen Balanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="107"/>
+        <source>Only for AMD X3D processors.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="109"/>
+        <source>The AMD chipset driver didn&apos;t install this plan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="120"/>
+        <source>Processor at full speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="121"/>
+        <source>Minimum and maximum processor state at 100 % on mains power.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="123"/>
+        <source>The processor no longer drops its clock when the load falls. It runs warmer and uses more power when idle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="126"/>
+        <source>Latency, steadier frame times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="128"/>
+        <source>100 % to 100 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="134"/>
+        <source>%1 % to %2 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="143"/>
+        <source>Aggressive processor boost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="145"/>
+        <source>Asks for the highest boost clock right away.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="146"/>
+        <source>VRChat is limited by one main thread, which follows the boost clock. Many processors already boost this way by themselves, so the gain can be nil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="150"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="323"/>
+        <source>FPS, small</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="152"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="164"/>
+        <source>Aggressive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="160"/>
+        <source>Disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="162"/>
+        <source>Enabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="166"/>
+        <source>Mode %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="174"/>
+        <source>Keep every core awake</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="175"/>
+        <source>Turns off core parking.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="176"/>
+        <source>Waking a parked core takes time and can show up as a short stutter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="178"/>
+        <source>Latency, fewer stutters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="190"/>
+        <source>USB selective suspend off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="191"/>
+        <source>Keeps dongles, base station receivers and trackers awake.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="193"/>
+        <source>Doesn&apos;t change the frame rate. It avoids tracker or dongle dropouts caused by a USB port going to sleep.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="196"/>
+        <source>Tracking stability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="207"/>
+        <source>PCI Express power saving off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="208"/>
+        <source>The link to the graphics card stays at full speed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="210"/>
+        <source>Avoids the short delay when the link wakes up. The average frame rate stays the same.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="213"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="261"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="300"/>
+        <source>Latency, small</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="221"/>
+        <source>Moderate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="222"/>
+        <source>Maximum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="229"/>
+        <source>Wi-Fi power saving off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="231"/>
+        <source>The wireless adapter stays at full performance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="232"/>
+        <source>Useful when the PC hosts the Wi-Fi of the headset or is itself on Wi-Fi. A cable between the PC and the router is still better.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="236"/>
+        <source>Streaming latency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="238"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="247"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="438"/>
+        <source>Maximum performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="241"/>
+        <source>This PC has no Wi-Fi adapter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="248"/>
+        <source>Power saving</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="255"/>
+        <source>Hardware-accelerated GPU scheduling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="256"/>
+        <source>The graphics card manages its own queue instead of Windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="258"/>
+        <source>Takes a little work off the processor. The effect depends on the driver: if SteamVR stutters more afterwards, turn it off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="267"/>
+        <source>Needs Windows 10 2004 or later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="278"/>
+        <source>Windows Game Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="279"/>
+        <source>Holds back updates and background work while a game runs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="281"/>
+        <source>Windows turns this on by default. The module makes sure it is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="283"/>
+        <source>Fewer stutters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="294"/>
+        <source>Power throttling off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="295"/>
+        <source>Windows no longer slows down programs it considers in the background.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="297"/>
+        <source>In VR the game window often isn&apos;t in front, and streaming apps run in the background. This keeps them at full speed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="303"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="309"/>
+        <source>Throttling off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="310"/>
+        <source>Throttling on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="317"/>
+        <source>Background game recording off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="318"/>
+        <source>Turns off the captures of the Xbox Game Bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="321"/>
+        <source>Frees the video encoder, which also streams to your headset. Win+Alt+R no longer records.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="339"/>
+        <source>VR on the dedicated graphics card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="340"/>
+        <source>VRChat and SteamVR never start on the integrated graphics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="342"/>
+        <source>Same choice as Settings &gt; System &gt; Display &gt; Graphics in Windows. Changes nothing if they already use the right card.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="345"/>
+        <source>FPS, large if the wrong card was used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="347"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="380"/>
+        <source>High performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="368"/>
+        <source>Only one graphics card is active, Windows can&apos;t pick the wrong one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="371"/>
+        <source>Neither VRChat nor SteamVR was found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="381"/>
+        <source>Windows decides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="389"/>
+        <source>No NVIDIA graphics card.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="391"/>
+        <source>The NVIDIA driver interface isn&apos;t available. Set this in the NVIDIA Control Panel instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="418"/>
+        <source>Driver default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="429"/>
+        <source>Prefer maximum performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="430"/>
+        <source>The card keeps its 3D clocks while VRChat runs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="431"/>
+        <source>VRChat often waits for the processor. Without this the driver can lower the clocks in the meantime, which makes frame times uneven. Only applies to VRChat.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="435"/>
+        <source>Steadier frame times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="440"/>
+        <source>Vertical sync off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="441"/>
+        <source>The desktop window no longer holds VRChat back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="442"/>
+        <source>The headset has its own synchronization, handled by SteamVR. That one stays on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="444"/>
+        <source>Latency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="447"/>
+        <source>Force off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="449"/>
+        <source>High quality texture filtering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="450"/>
+        <source>Cleaner textures in the distance and at an angle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="452"/>
+        <source>Turns off the driver&apos;s filtering shortcuts. The cost is very low on a recent card.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="454"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="624"/>
+        <source>Sharpness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="457"/>
+        <source>High quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="468"/>
+        <source>VRChat wasn&apos;t found on this PC.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="474"/>
+        <source>Larger VRChat cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="475"/>
+        <source>Avatars and worlds you already saw aren&apos;t downloaded again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="477"/>
+        <source>Written to VRChat&apos;s own config.json. Shortens loading, doesn&apos;t raise the frame rate. VRChat&apos;s minimum and default are 30 GB and 30 days.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="481"/>
+        <source>Loading times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="488"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="502"/>
+        <source>%1 GB, %2 days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="492"/>
+        <source>Less than 30 GB is free on the drive of the VRChat cache.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="511"/>
+        <source>High priority for VRChat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="512"/>
+        <source>Sets VRChat to High when it starts, never to Realtime.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="514"/>
+        <source>Works while Advanced Settings is open. Easy Anti-Cheat can refuse the change; the log says so and nothing is forced. In that case use VRChat&apos;s own launch option below. Only helps when other programs compete for the processor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="519"/>
+        <source>Fewer stutters under load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="520"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="527"/>
+        <source>High</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="528"/>
+        <source>Normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="560"/>
+        <source>SteamVR&apos;s settings file wasn&apos;t found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="567"/>
+        <source>This SteamVR version doesn&apos;t have the &quot;%1&quot; setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="600"/>
+        <source>Motion smoothing off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="601"/>
+        <source>SteamVR no longer halves the frame rate to draw frames in between.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="603"/>
+        <source>Removes the wobble around moving avatars. If your PC is far below the refresh rate, movement can look less smooth.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="607"/>
+        <source>Sharpness, latency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="611"/>
+        <source>Interleaved reprojection off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="612"/>
+        <source>SteamVR no longer locks VRChat to half the refresh rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="614"/>
+        <source>Recent SteamVR versions no longer have this option. It is only written if yours does.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="616"/>
+        <source>FPS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="620"/>
+        <source>Advanced supersample filtering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="621"/>
+        <source>Smoother edges when the render resolution is above the panel&apos;s.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="623"/>
+        <source>Very low cost on the graphics card.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="631"/>
+        <source>Fixed render resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="633"/>
+        <source>SteamVR uses the resolution chosen below instead of its automatic value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="635"/>
+        <source>Raise it only if you already hold your refresh rate. 140 % asks the graphics card for 40 % more pixels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="638"/>
+        <source>Sharpness, costs FPS above 100 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="653"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="242"/>
+        <source>Not applicable: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="260"/>
+        <source>Not changed, the current value can&apos;t be read: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="285"/>
+        <source>Already set, nothing to change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="294"/>
+        <source>Not changed because %1 is running. Close SteamVR first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="329"/>
+        <source>Would be changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="357"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="617"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="41"/>
+        <source>Backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="364"/>
+        <source>The backup failed, so nothing was changed. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="377"/>
+        <source>Previous values saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="392"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="575"/>
+        <source>The write was refused.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="416"/>
+        <source>Applied and checked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="424"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="585"/>
+        <source>Written, but reading it back gives %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="540"/>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="542"/>
+        <source>The module changed nothing here, so there is nothing to put back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="563"/>
+        <source>Already back to this value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="568"/>
+        <source>Not restored because SteamVR is running. Close it first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="584"/>
+        <source>Restored and checked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="124"/>
+        <source>Accept the Windows administrator request on your desktop screen. It doesn&apos;t show in the headset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="133"/>
+        <source>Administrator rights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="137"/>
+        <source>Settings that need them were left unchanged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="144"/>
+        <source>Checking this PC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="204"/>
+        <source>Creating a Windows restore point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="207"/>
+        <source>Windows restore point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="211"/>
+        <source>Created.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="216"/>
+        <source>Simulating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="217"/>
+        <source>Saving, applying and checking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="226"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="252"/>
+        <source>NVIDIA shader cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="228"/>
+        <source>%1 MB would be deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="243"/>
+        <source>Clearing the shader cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="255"/>
+        <source>%1 MB deleted, %2 files in use were kept. The next start of each game compiles its shaders again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="264"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="266"/>
+        <source>Putting the previous values back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="333"/>
+        <source>SteamVR was still open after ten minutes, so its settings were left unchanged.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2060,95 +5342,1068 @@
     </message>
 </context>
 <context>
+    <name>VisualsTab</name>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="13"/>
+        <source>Visuals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="14"/>
+        <source>Customize this overlay and adjust the headset image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="15"/>
+        <source>Interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="15"/>
+        <source>Headset display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="18"/>
+        <source>Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="18"/>
+        <source>Default</source>
+        <translation type="unfinished">预设</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="19"/>
+        <source>Light</source>
+        <translation type="unfinished">轻</translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="19"/>
+        <source>Bright rooms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="20"/>
+        <source>AMOLED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="20"/>
+        <source>True black for OLED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="23"/>
+        <source>Graphite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="24"/>
+        <source>Slate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="25"/>
+        <source>Neutral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="31"/>
+        <source>Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="32"/>
+        <source>Applies to this window and to the panel in the headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="122"/>
+        <source>Surface tint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="123"/>
+        <source>Slight color cast of backgrounds and panels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="134"/>
+        <source>Accent color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="135"/>
+        <source>Marks selections, switches that are on, sliders and focus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="182"/>
+        <source>Custom color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="183"/>
+        <source>Six-digit hex code, for example #3b8eea</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="201"/>
+        <source>“%1” isn&apos;t a valid color code.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="218"/>
+        <source>Layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="219"/>
+        <source>Density, corners and card style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="223"/>
+        <source>Card style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="225"/>
+        <source>Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="225"/>
+        <source>Outlined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="225"/>
+        <source>Flat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="231"/>
+        <source>Density</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="232"/>
+        <source>Spacing between controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="234"/>
+        <source>Compact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="234"/>
+        <source>Normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="234"/>
+        <source>Spacious</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="240"/>
+        <source>Corner radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="257"/>
+        <source>Readability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="258"/>
+        <source>Sizes are tuned for reading in the headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="262"/>
+        <source>Text size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="271"/>
+        <source>Control size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="272"/>
+        <source>Height of buttons, switches and rows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="281"/>
+        <source>Animations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="282"/>
+        <source>Page transitions and fades. Turn off for a calmer interface.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="293"/>
+        <source>Dashboard overlay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="295"/>
+        <source>Size and opacity of this panel in the SteamVR dashboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="296"/>
+        <source>Available when Advanced Settings runs inside the SteamVR dashboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="301"/>
+        <source>Panel width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="302"/>
+        <source>Physical width of the panel in the headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="314"/>
+        <source>Panel opacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="315"/>
+        <source>See your surroundings through the panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="325"/>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="326"/>
+        <source>Short messages after actions, disconnects and low batteries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="338"/>
+        <source>Restore default appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="341"/>
+        <source>Restore default appearance?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="342"/>
+        <source>Theme, accent, sizes and overlay settings go back to their defaults.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="343"/>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/VisualsTab.qml" line="346"/>
+        <source>Default appearance restored</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>advsettings::DiagnosticsTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="222"/>
+        <source>Headset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="225"/>
+        <source>Left controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="226"/>
+        <source>Right controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="227"/>
+        <source>Controller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="230"/>
+        <source>Tracker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="233"/>
+        <source>Base station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="236"/>
+        <source>Device</source>
+        <translation type="unfinished">装置</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="282"/>
+        <source>%1 disconnected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="294"/>
+        <source>%1 connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="305"/>
+        <source>%1 battery low (%2%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="506"/>
+        <source>Could not create the diagnostics folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="516"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="523"/>
+        <source>Could not write the report: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="528"/>
+        <source>Diagnostic report saved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="550"/>
+        <source>Backup failed, see the log for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="553"/>
+        <source>Settings backed up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="570"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="571"/>
+        <source>Before profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="572"/>
+        <source>Before reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="573"/>
+        <source>Manual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="595"/>
+        <source>Restore scheduled for the next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="596"/>
+        <source>This backup can&apos;t be read.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="606"/>
+        <source>Reset scheduled for the next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="607"/>
+        <source>Unknown settings section.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="616"/>
+        <source>Scheduled maintenance cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="789"/>
+        <source>Appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="790"/>
+        <source>Playspace &amp; motion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="791"/>
+        <source>Rotation</source>
+        <translation type="unfinished">转向</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="792"/>
+        <source>Chaperone</source>
+        <translation type="unfinished">导护系统</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="793"/>
+        <source>Audio</source>
+        <translation type="unfinished">音频</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="794"/>
+        <source>Display color &amp; brightness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="795"/>
+        <source>Utilities</source>
+        <translation type="unfinished">其他功能</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="796"/>
+        <source>Keyboard shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="797"/>
+        <source>SteamVR bindings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="798"/>
+        <source>Application</source>
+        <translation type="unfinished">应用程式</translation>
+    </message>
+</context>
+<context>
     <name>advsettings::OverlayController</name>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="145"/>
-        <location filename="../src/overlaycontroller.cpp" line="427"/>
+        <location filename="../src/overlaycontroller.cpp" line="169"/>
+        <location filename="../src/overlaycontroller.cpp" line="550"/>
         <source>OpenVR Advanced Settings Overlay</source>
         <translation>OVRAS叠加介面</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="146"/>
+        <location filename="../src/overlaycontroller.cpp" line="170"/>
         <source>Is OpenVR running?</source>
         <translation>已启动OVRAS?</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="428"/>
+        <location filename="../src/overlaycontroller.cpp" line="551"/>
         <source>Another instance is already running.</source>
         <translation>已啟動OVRAS</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="1973"/>
+        <location filename="../src/overlaycontroller.cpp" line="1673"/>
+        <source>The headset doesn&apos;t support the requested refresh rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/overlaycontroller.cpp" line="2187"/>
         <source>Newer version (%1.%2.%3) available.</source>
         <translation>有可用的新版本(%1.%2.%3)</translation>
     </message>
 </context>
 <context>
+    <name>advsettings::PerformanceTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="295"/>
+        <source>%1 Hz is not offered by this headset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="305"/>
+        <source>SteamVR refused the refresh rate change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="490"/>
+        <source>The application is CPU bound (%1 ms for a %2 ms budget). Lowering resolution won&apos;t help much, reduce in-game CPU settings or the refresh rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="496"/>
+        <source>The GPU misses its frame budget (%1 ms for %2 ms). Use the Performance preset or a lower refresh rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="501"/>
+        <source>Frame timing is close to the limit. Balanced keeps reprojection rare.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="506"/>
+        <source>Plenty of GPU headroom (%1 ms used of %2 ms). Visual Quality should stay smooth.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="511"/>
+        <source>Frame timing is healthy for this application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/PerformanceTabController.cpp" line="513"/>
+        <source>Start a VR application to get advice based on its measured frame timing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>advsettings::ProfilesTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="91"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="100"/>
+        <source>Profiles could not be saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="134"/>
+        <source>Rendering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="135"/>
+        <source>Refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="136"/>
+        <source>Appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="137"/>
+        <source>Chaperone</source>
+        <translation type="unfinished">导护系统</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="138"/>
+        <source>Locomotion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="140"/>
+        <source>Linked tab profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="226"/>
+        <source>Give the profile a name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="231"/>
+        <source>Choose at least one section to save.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="258"/>
+        <source>Profile &quot;%1&quot; created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="288"/>
+        <source>Profile updated from the current settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="339"/>
+        <source>%1 (copy)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="350"/>
+        <source>Profile duplicated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="375"/>
+        <source>Profile deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="433"/>
+        <source>Profile not found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="563"/>
+        <source>&quot;%1&quot; applied, %2 setting(s) not supported here were skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="571"/>
+        <source>&quot;%1&quot; applied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="594"/>
+        <source>Could not create %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="604"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="610"/>
+        <source>Export failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="614"/>
+        <source>Exported to Documents/OVR Advanced Settings/Profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="651"/>
+        <source>Could not read %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="658"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="664"/>
+        <source>%1 is not a valid profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="677"/>
+        <source>Imported &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="489"/>
+        <source>Gaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="491"/>
+        <source>Highest refresh rate the headset offers, native resolution and motion smoothing as a safety net.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="509"/>
+        <source>Simulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="511"/>
+        <source>Sharper cockpit instruments with a higher render resolution, motion smoothing on, discreet chaperone for seated play.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="529"/>
+        <source>VRChat &amp; social</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="531"/>
+        <source>Native resolution for crowded worlds, motion smoothing on, comfortable smooth turning for long sessions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="547"/>
+        <source>General use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="549"/>
+        <source>Lets SteamVR pick the render resolution for your GPU, with motion smoothing on. A safe default for everything.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>advsettings::VRChatTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="235"/>
+        <source>Simulation done, nothing was written. Settings that would change: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="260"/>
+        <source>Applied: %1. Not applied: %2, see the log.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="267"/>
+        <source>Applied: %1. The SteamVR settings wait for SteamVR to close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="275"/>
+        <source>Applied and checked: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="276"/>
+        <source>Everything was already set.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="311"/>
+        <source>This was already set before you used this page, so there is no earlier value to go back to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="359"/>
+        <source>Previous values are back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="363"/>
+        <source>The SteamVR settings wait for SteamVR to close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="369"/>
+        <source>Not restored: %1, see the log.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="384"/>
+        <source>Shader cache cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="405"/>
+        <source>The waiting step couldn&apos;t be started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="413"/>
+        <source>SteamVR is closing. Its settings are written right after.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="419"/>
+        <source>Close SteamVR yourself within ten minutes. Its settings are written right after.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="454"/>
+        <source>High priority for VRChat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="459"/>
+        <source>VRChat now runs with high priority.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="460"/>
+        <source>Refused, probably by Easy Anti-Cheat. Use the launch option of VRChat instead. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="555"/>
+        <source>Copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="615"/>
+        <source>Not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="616"/>
+        <source>Windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="617"/>
+        <source>%1, build %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="618"/>
+        <source>Administrator rights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="619"/>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="620"/>
+        <source>Asked when a setting needs them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="621"/>
+        <source>Power plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="622"/>
+        <source>Processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="623"/>
+        <source>%1, %2 cores, %3 threads</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="630"/>
+        <source>Integrated graphics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="631"/>
+        <source>Graphics card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="632"/>
+        <source>%1, driver %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="635"/>
+        <source>Memory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="636"/>
+        <source>%1 GB, %2 % used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="640"/>
+        <source>Network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="641"/>
+        <source>Wi-Fi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="642"/>
+        <source>Ethernet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="643"/>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="677"/>
+        <source>This PC is on Wi-Fi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="678"/>
+        <source>Connect the PC to the router with an Ethernet cable. Only the headset should use Wi-Fi.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="690"/>
+        <source>%1 (%2 %)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="694"/>
+        <source>Other programs use %1 % of the processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="696"/>
+        <source>Mostly %1. Close what you don&apos;t need while playing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="702"/>
+        <source>%1 % of the memory is in use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="704"/>
+        <source>VRChat stutters when Windows starts moving memory to the disk. Close programs or browser tabs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="710"/>
+        <source>Integrated graphics are active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="711"/>
+        <source>Plug your monitors into the graphics card. If nothing uses the integrated graphics, you can turn them off in the BIOS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="718"/>
+        <source>AMD chipset driver not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="719"/>
+        <source>It handles power management and core parking on Ryzen. It can be downloaded from amd.com.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>hardware</name>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="18"/>
+        <source>Disconnected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="19"/>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="21"/>
+        <source>Tracking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="22"/>
+        <source>Out of range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="23"/>
+        <source>Calibrating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="24"/>
+        <source>Rotation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/v2/hardware.js" line="25"/>
+        <source>Not tracking</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>mainwidget</name>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="61"/>
         <source>Home</source>
-        <translation>首页</translation>
+        <translation type="vanished">首页</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="62"/>
         <source>Motion</source>
-        <translation>运动</translation>
+        <translation type="vanished">运动</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="63"/>
         <source>Orient</source>
-        <translation>面向</translation>
+        <translation type="vanished">面向</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="64"/>
         <source>Rotation</source>
-        <translation>转向</translation>
+        <translation type="vanished">转向</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="65"/>
-        <source>SteamVR</source>
-        <translation></translation>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="47"/>
+        <source>Dashboard</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="66"/>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="48"/>
+        <source>Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="49"/>
+        <source>Visuals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="50"/>
+        <source>Diagnostics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="51"/>
+        <source>Playspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="52"/>
         <source>Audio</source>
         <translation>音频</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="67"/>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="53"/>
+        <source>Controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="54"/>
+        <source>Profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="144"/>
+        <source>for OpenVR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="251"/>
+        <source>SteamVR not running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="252"/>
+        <source>SteamVR running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="253"/>
+        <source>Headset not detected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="273"/>
+        <source>Safe Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Video</source>
-        <translation>影像</translation>
+        <translation type="vanished">影像</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="68"/>
         <source>Chaperone</source>
-        <translation>导护系统</translation>
+        <translation type="vanished">导护系统</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="69"/>
         <source>Utilities</source>
-        <translation>其他功能</translation>
+        <translation type="vanished">其他功能</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="70"/>
         <source>Statistics</source>
-        <translation>统计数据</translation>
+        <translation type="vanished">统计数据</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="71"/>
+        <location filename="../src/res/qml/common/mainwidget.qml" line="55"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="72"/>
         <source>Bindings</source>
-        <translation>快捷键</translation>
-    </message>
-    <message>
-        <location filename="../src/res/qml/common/mainwidget.qml" line="125"/>
-        <source>OVR Advanced Settings</source>
-        <translation></translation>
+        <translation type="vanished">快捷键</translation>
     </message>
 </context>
 </TS>

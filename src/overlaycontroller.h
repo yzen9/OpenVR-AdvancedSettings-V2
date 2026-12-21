@@ -44,6 +44,7 @@
 #include "tabcontrollers/PerformanceTabController.h"
 #include "tabcontrollers/DiagnosticsTabController.h"
 #include "tabcontrollers/ProfilesTabController.h"
+#include "tabcontrollers/VRChatTabController.h"
 
 #include "openvr/ivrinput.h"
 
@@ -98,6 +99,9 @@ class OverlayController : public QObject
                     hideSocialsChanged )
     Q_PROPERTY( QString language READ language WRITE setLanguage NOTIFY
                     languageChanged )
+    // The language follows the PC instead of a saved choice.
+    Q_PROPERTY(
+        bool languageAutomatic READ languageAutomatic NOTIFY languageChanged )
 
 private:
     vr::VROverlayHandle_t m_ulOverlayHandle = vr::k_ulOverlayHandleInvalid;
@@ -186,6 +190,7 @@ public:
     PerformanceTabController m_performanceTabController;
     DiagnosticsTabController m_diagnosticsTabController;
     ProfilesTabController m_profilesTabController;
+    VRChatTabController m_vrchatTabController;
     bool m_incomingReset = false;
     uint64_t m_currentUniverseId = 0;
 
@@ -299,6 +304,7 @@ public:
     bool desktopModeToggle() const;
     bool hideSocials() const;
     QString language() const;
+    bool languageAutomatic() const;
 
 public slots:
     void renderOverlay();

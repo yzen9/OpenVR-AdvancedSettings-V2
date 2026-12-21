@@ -30,12 +30,15 @@ TabPage {
                     divider: false
                     iconName: "globe"
                     label: qsTr("Language")
+                    description: OverlayController.languageAutomatic
+                                 ? qsTr("Follows your PC: %1").arg(root.languageModel[root.currentLanguageIndex].name)
+                                 : ""
                     MyComboBox {
                         Layout.preferredWidth: 200
-                        model: root.languageModel.map(function(l) { return l.name })
-                        currentIndex: root.currentLanguageIndex
+                        model: [qsTr("Automatic")].concat(root.languageModel.map(function(l) { return l.name }))
+                        currentIndex: OverlayController.languageAutomatic ? 0 : root.currentLanguageIndex + 1
                         onActivated: function(i) {
-                            OverlayController.setLanguage(root.languageModel[i].locale, true)
+                            OverlayController.setLanguage(i === 0 ? "" : root.languageModel[i - 1].locale, true)
                         }
                     }
                 }

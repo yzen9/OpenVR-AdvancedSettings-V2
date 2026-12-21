@@ -1,12 +1,13 @@
 #include "translations.h"
 #include "paths.h"
+#include "system_language.h"
 #include "../settings/settings.h"
 #include <QCoreApplication>
+#include <QDir>
 #include <QFileInfo>
 #include <QFont>
 #include <QFontDatabase>
 #include <QGuiApplication>
-#include <QLocale>
 #include <QTranslator>
 #include <array>
 #include <string>
@@ -134,55 +135,47 @@ bool install( const QString& locale )
     return true;
 }
 
-// Tries the full locale (e.g. "pt_BR"), then just its language ("pt").
-bool installForLocale( const QLocale& locale )
+// Languages bundled with the application, source language not included.
+QStringList availableLanguages()
 {
-    //Fix for Undeclared language/locale on unix
-    if ( locale.language() == QLocale::C
-         || QLocale::languageToCode( locale.language() )
-                == QLatin1String( translations::kSourceLanguage ) )
+    QStringList languages;
+    const QString prefix = QString( kFileBaseName ) + "_";
+    const auto files
+        = QDir( kResourceDir ).entryList( { prefix + "*.qm" }, QDir::Files );
+    for ( const auto& file : files )
     {
-        return install( translations::kSourceLanguage );
+        languages.append(
+            QFileInfo( file ).completeBaseName().mid( prefix.size() ) );
     }
-    if ( install( locale.name() ) )
-    {
-        return true;
-    }
-    // Chinese translations are split by script rather than language, so e.g.
-    // zh_HK/zh_MO use Traditional and zh_SG uses Simplified.
-    if ( locale.language() == QLocale::Chinese )
-    {
-        return install( locale.script() == QLocale::TraditionalChineseScript
-                            ? QStringLiteral( "zh_TW" )
-                            : QStringLiteral( "zh_CN" ) );
-    }
-    return install( QLocale::languageToCode( locale.language() ) );
+    return languages;
+}
+
+QString savedLanguage()
+{
+    return QString::fromStdString(
+        settings::getSetting( settings::StringSetting::APPLICATION_language ) );
+}
+
+void installFromSystem()
+{
+    const auto languages = system_language::preferred();
+    const auto picked = system_language::pick(
+        languages, availableLanguages(), translations::kSourceLanguage );
+    qInfo() << "Language: automatic, system languages" << languages << "give"
+            << picked;
+    install( picked );
 }
 
 void installFromSettingsOrSystem()
 {
-    const auto saved = QString::fromStdString(
-        settings::getSetting( settings::StringSetting::APPLICATION_language ) );
-    if ( !saved.isEmpty() )
+    const auto saved = savedLanguage();
+    if ( saved.isEmpty() )
     {
-        qInfo() << "Language: using saved setting" << saved;
-        install( saved );
+        installFromSystem();
         return;
     }
-
-    // No saved choice: follow the OS display languages in order of preference
-    // (not the regional format), using the first one that has a translation.
-    const auto uiLanguages = QLocale::system().uiLanguages();
-    qInfo() << "Language: no saved setting, trying system languages"
-            << uiLanguages;
-    for ( const auto& uiLanguage : uiLanguages )
-    {
-        if ( installForLocale( QLocale( uiLanguage ) ) )
-        {
-            return;
-        }
-    }
-    install( translations::kSourceLanguage );
+    qInfo() << "Language: using saved setting" << saved;
+    install( saved );
 }
 } // namespace
 
@@ -214,6 +207,18 @@ bool setLanguage( const QString& locale )
                    << locale << "- now using" << g_currentLanguage;
     }
     return ok;
+}
+
+void setAutomatic()
+{
+    settings::setSetting( settings::StringSetting::APPLICATION_language, "" );
+    installFromSystem();
+    applyFont();
+}
+
+bool isAutomatic()
+{
+    return savedLanguage().isEmpty();
 }
 
 QString currentLanguage()

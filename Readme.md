@@ -127,14 +127,14 @@ You need PipeWire, X11, the C/C++ runtime, Vulkan/OpenGL drivers and SteamVR.
 | Section | What you can do |
 |---|---|
 | **Dashboard** | See SteamVR, headset, controller and tracker state, refresh rate, resolution, frame rate and frame times at a glance. Jump to problems and apply a profile. The classic home page is under *Quick actions*. |
-| **Performance** | Watch frame timing live, pick a rendering preset, set render resolution, motion smoothing, supersample filtering and refresh rate. Session statistics are under *Session statistics*. |
+| **Performance** | Watch frame timing live, pick a rendering preset, set render resolution, motion smoothing, supersample filtering and refresh rate. Session statistics are under *Session statistics*. On Windows, *VRChat PCVR* applies and restores the system settings for VRChat on a streaming headset. |
 | **Visuals** | Theme, surface tint, accent color, card style, density, corner radius, text size, control size, animations, overlay width and opacity, notifications. Headset brightness and color are under *Headset display*. |
 | **Diagnostics** | Health checks, tracked devices, connection events, warning and error log, diagnostic report, backups, restore, section reset, Safe Mode. |
 | **Playspace** | Space drag, space turn, gravity, height and floor adjustment, orientation, rotation, chaperone and proximity warnings. |
 | **Audio** | Playback and microphone devices, volumes, audio mirroring, push-to-talk and push-to-mute. |
 | **Controllers** | Controller and tracker state with batteries, vibration test, SteamVR bindings, SteamVR input options, keyboard and media utilities, alarm clock. |
 | **Profiles** | Create, edit, rename, duplicate, delete, apply, import and export global profiles. |
-| **Settings** | Language, start with SteamVR, desktop window, sounds, update check, shortcuts, backups, advanced options, about and credits. |
+| **Settings** | Language (automatic from your PC or chosen), start with SteamVR, desktop window, sounds, update check, shortcuts, backups, advanced options, about and credits. |
 
 ## Guides
 
@@ -151,6 +151,20 @@ You need PipeWire, X11, the C/C++ runtime, Vulkan/OpenGL drivers and SteamVR.
 
 The *Assessment* under the presets summarizes the current session from the
 measured frame times.
+
+### Tune Windows for VRChat on a streaming headset (Windows)
+
+1. Open **Performance > VRChat PCVR**. *This PC* lists what was detected and
+   alerts you about Wi-Fi, background load, memory or the integrated GPU.
+2. Select **Simulate** to see in the log what would change, then **Apply
+   preset** (*Safe* or *Max*), or use the switch of each setting. Windows asks
+   for administrator rights on the desktop screen for machine-wide settings.
+3. Every previous value is saved first and every new value is read back.
+   **Restore** puts everything back. SteamVR settings are written once
+   SteamVR is closed.
+
+Nothing in VRChat's game files or memory is touched. Details, the full list
+of settings and how to check them by hand: [docs/vrchat-pcvr.md](docs/vrchat-pcvr.md).
 
 ### Use profiles
 

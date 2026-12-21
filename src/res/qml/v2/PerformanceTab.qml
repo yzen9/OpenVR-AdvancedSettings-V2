@@ -15,7 +15,9 @@ TabPage {
     subtitle: PerformanceTabController.gpuName.length > 0
               ? qsTr("Rendering on %1").arg(PerformanceTabController.gpuName)
               : qsTr("Frame timing, resolution and refresh rate")
-    tabs: [qsTr("Optimization"), qsTr("Session statistics")]
+    tabs: VRChatTabController.supported
+          ? [qsTr("Optimization"), qsTr("Session statistics"), qsTr("VRChat PCVR")]
+          : [qsTr("Optimization"), qsTr("Session statistics")]
 
     function fmt(v, d) { return (v === undefined || isNaN(v)) ? "–" : Number(v).toFixed(d) }
 
@@ -403,5 +405,11 @@ TabPage {
     StatisticsPage {
         stackView: mainView
         embedded: true
+    }
+
+    // System settings for VRChat with a streaming headset (Windows only).
+    Loader {
+        active: VRChatTabController.supported
+        sourceComponent: VRChatPage {}
     }
 }
