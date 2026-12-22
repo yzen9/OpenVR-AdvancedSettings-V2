@@ -1,6 +1,6 @@
 # Patch notes
 
-## Next version
+## 2.1.0
 
 [+] Performance > VRChat PCVR: Windows power and processor settings, NVIDIA
 profile for vrchat.exe, VRChat cache, SteamVR settings, with backup, read

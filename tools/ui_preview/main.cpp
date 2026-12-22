@@ -102,7 +102,7 @@ int main( int argc, char* argv[] )
 
     QQmlEngine engine;
     engine.rootContext()->setContextProperty( "applicationVersion",
-                                              "2.0.0-preview" );
+                                              "2.1.0-preview" );
     engine.rootContext()->setContextProperty( "vrRuntimePath", QUrl() );
 
     QQmlComponent component(

@@ -7,7 +7,7 @@
 # OpenVR Advanced Settings Overlay
 Adds an overlay to the OpenVR dashboard that allows access to advanced settings and useful utilities.
 
-**Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](v2.md) for the details and [the release notes](release-notes.md) for every change since 6.2.4.
+**Version 2** brings a redesigned interface (Dark, Light and AMOLED themes, accent colors, adjustable sizes), live performance tools (frame timing, presets, resolution, refresh rate), diagnostics with backups, restore and Safe Mode, and global profiles. See [docs/v2.md](v2.md) for the details and [the 2.0.0 release notes](release-notes-2.0.0.md) for every change since 6.2.4.
 
 ## Contact
 
