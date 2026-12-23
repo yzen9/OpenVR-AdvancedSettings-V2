@@ -51,6 +51,11 @@ struct
 
 static PulseAudioLoopControl loopControl = PulseAudioLoopControl::Run;
 
+// False until the server answers, and again once the connection is lost. No
+// callback comes anymore then, so nothing may wait for one.
+static bool isConnected = false;
+static bool connectionFailed = false;
+
 // Every pa_context_* request returns an operation we hold a reference to
 void unrefOperation( pa_operation* operation )
 {
@@ -62,12 +67,18 @@ void unrefOperation( pa_operation* operation )
 
 void customPulseLoop()
 {
-    while ( loopControl == PulseAudioLoopControl::Run )
+    while ( loopControl == PulseAudioLoopControl::Run && !connectionFailed )
     {
         constexpr auto noReturnValue = nullptr;
         constexpr auto blockForEvents = 1;
-        pa_mainloop_iterate(
-            pulseAudioPointers.mainLoop, blockForEvents, noReturnValue );
+        if ( pa_mainloop_iterate(
+                 pulseAudioPointers.mainLoop, blockForEvents, noReturnValue )
+             < 0 )
+        {
+            qCritical() << "PulseAudio main loop failed.";
+            connectionFailed = true;
+            isConnected = false;
+        }
     }
 
     loopControl = PulseAudioLoopControl::Run;
@@ -247,12 +258,15 @@ void getDefaultDevicesCallback( pa_context* c,
         qCritical() << "i == 0";
         pulseAudioData.defaultSinkOutputDeviceId = "DDO:ERROR";
         pulseAudioData.defaultSourceInputDeviceId = "DDI:ERROR";
+        loopControl = PulseAudioLoopControl::Stop;
         return;
     }
 
     // Copy because we don't know how long the pa_server_info* lives for
-    pulseAudioData.defaultSinkOutputDeviceId.assign( i->default_sink_name );
-    pulseAudioData.defaultSourceInputDeviceId.assign( i->default_source_name );
+    pulseAudioData.defaultSinkOutputDeviceId.assign(
+        i->default_sink_name ? i->default_sink_name : "" );
+    pulseAudioData.defaultSourceInputDeviceId.assign(
+        i->default_source_name ? i->default_source_name : "" );
 
     loopControl = PulseAudioLoopControl::Stop;
 
@@ -273,7 +287,8 @@ void stateCallbackFunction( pa_context* c, void* userdata )
     {
     case PA_CONTEXT_TERMINATED:
         qCritical() << "PA_CONTEXT_TERMINATED in stateCallbackFunction";
-        dumpPulseAudioState();
+        connectionFailed = true;
+        isConnected = false;
         return;
     case PA_CONTEXT_CONNECTING:
         qDebug() << "PA_CONTEXT_CONNECTING";
@@ -288,11 +303,15 @@ void stateCallbackFunction( pa_context* c, void* userdata )
         qDebug() << "PA_CONTEXT_UNCONNECTED";
         return;
     case PA_CONTEXT_FAILED:
-        qDebug() << "PA_CONTEXT_FAILED";
+        qCritical() << "No connection to PulseAudio, audio features are off:"
+                    << pa_strerror( pa_context_errno( c ) );
+        connectionFailed = true;
+        isConnected = false;
         return;
 
     case PA_CONTEXT_READY:
         qDebug() << "PA_CONTEXT_READY";
+        isConnected = true;
         loopControl = PulseAudioLoopControl::Stop;
         return;
     }
@@ -300,6 +319,11 @@ void stateCallbackFunction( pa_context* c, void* userdata )
 
 void updateAllPulseData()
 {
+    if ( !isConnected )
+    {
+        return;
+    }
+
     constexpr auto noCustomUserdata = nullptr;
 
     unrefOperation( pa_context_get_server_info( pulseAudioPointers.context,
@@ -342,6 +366,11 @@ void successCallback( pa_context* c, int success, void* successVariable )
 
 void setPlaybackDeviceInternal( const std::string& id )
 {
+    if ( !isConnected )
+    {
+        return;
+    }
+
     updateAllPulseData();
 
     auto success = false;
@@ -373,7 +402,10 @@ std::string getCurrentDefaultPlaybackDeviceName()
             return dev.name();
         }
     }
-    qCritical() << "Unable to find default playback device.";
+    if ( isConnected )
+    {
+        qCritical() << "Unable to find default device.";
+    }
 
     return "ERROR";
 }
@@ -401,7 +433,10 @@ std::string getCurrentDefaultRecordingDeviceName()
             return dev.name();
         }
     }
-    qCritical() << "Unable to find default playback device.";
+    if ( isConnected )
+    {
+        qCritical() << "Unable to find default device.";
+    }
 
     return "ERROR";
 }
@@ -442,6 +477,10 @@ bool isMicrophoneValid()
 float getMicrophoneVolume()
 {
     updateAllPulseData();
+    if ( !isConnected )
+    {
+        return 0.0f;
+    }
 
     const auto linearVolume = pa_sw_volume_to_linear(
         pa_cvolume_avg( &pulseAudioData.currentDefaultSourceInfo.volume ) );
@@ -471,6 +510,7 @@ void sourceOutputCallback( pa_context* c,
     {
         qCritical() << "Error in sourceOutputCallback function.";
         dumpPulseAudioState();
+        loopControl = PulseAudioLoopControl::Stop;
         return;
     }
 
@@ -482,11 +522,16 @@ void sourceOutputCallback( pa_context* c,
              << "' with source output name " << i->name << ".";
 
     unrefOperation( pa_context_move_source_output_by_index(
-        c, sourceOutputIndex, sourceIndex, successCallback, &success ) );
+        c, sourceOutputIndex, sourceIndex, successCallback, success ) );
 }
 
 void setMicrophoneDevice( const std::string& id )
 {
+    if ( !isConnected )
+    {
+        return;
+    }
+
     qDebug() << "setMicrophoneDevice called with 'id': " << id;
 
     updateAllPulseData();
@@ -521,6 +566,11 @@ void setMicrophoneDevice( const std::string& id )
 
 bool setPlaybackVolume( const float volume )
 {
+    if ( !isConnected )
+    {
+        return false;
+    }
+
     qDebug() << "setPlaybackVolume called with 'volume': " << volume;
 
     updateAllPulseData();
@@ -554,6 +604,11 @@ bool setPlaybackVolume( const float volume )
 
 bool setMicrophoneVolume( const float volume )
 {
+    if ( !isConnected )
+    {
+        return false;
+    }
+
     qDebug() << "setMicrophoneVolume called with 'volume': " << volume;
 
     updateAllPulseData();
@@ -587,6 +642,11 @@ bool setMicrophoneVolume( const float volume )
 
 bool setMicMuteState( const bool muted )
 {
+    if ( !isConnected )
+    {
+        return false;
+    }
+
     qDebug() << "setMicMuteState called with 'muted': " << muted;
     bool success = false;
 
@@ -613,6 +673,11 @@ bool setMicMuteState( const bool muted )
 
 void restorePulseAudioState()
 {
+    if ( !isConnected )
+    {
+        return;
+    }
+
     qDebug() << "restorePulseAudioState called.";
 
     setPlaybackDeviceInternal( pulseAudioData.originalDefaultOutputDeviceId );
@@ -647,6 +712,11 @@ void initializePulseAudio()
                         useDefaultSpawnApi );
     customPulseLoop();
 
+    if ( !isConnected )
+    {
+        return;
+    }
+
     pulseAudioData.originalDefaultInputDeviceId
         = getCurrentDefaultRecordingDeviceId();
 
@@ -667,6 +737,9 @@ void deinitializePulseAudio()
 {
     if ( pulseAudioPointers.context )
     {
+        // Closing on purpose isn't an error to report
+        pa_context_set_state_callback(
+            pulseAudioPointers.context, nullptr, nullptr );
         pa_context_disconnect( pulseAudioPointers.context );
         pa_context_unref( pulseAudioPointers.context );
         pulseAudioPointers.context = nullptr;
