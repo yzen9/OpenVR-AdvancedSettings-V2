@@ -1460,6 +1460,7 @@ void OverlayController::OnTimeoutPumpEvents()
         else if ( m_vsyncTooLateCounter >= k_nonVsyncTickRate )
         {
             mainEventLoop();
+            updateRate.incrementCounter();
             // m_lastFrame = m_currentFrame + 1 skips the next vsync frame
             // in case it was just about to trigger, to prevent double
             // updates faster than 11ms.
