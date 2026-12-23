@@ -257,7 +257,8 @@ cmake --build --preset linux-clang-Release
 
 Unit tests: configure with `-DOVRAS_BUILD_TESTS=ON`, build `tst_v2logic`, run
 `ctest`. Design notes and the code map are in [docs/v2.md](docs/v2.md), and
-the changes are listed in [docs/release-notes.md](docs/release-notes.md) (2.1.0),
+the changes are listed in [docs/release-notes.md](docs/release-notes.md) (2.1.1),
+[docs/release-notes-2.1.0.md](docs/release-notes-2.1.0.md) (2.1.0),
 [docs/release-notes-2.0.0.md](docs/release-notes-2.0.0.md) (2.0.0, every change since 6.2.4) and
 [docs/patch-notes.md](docs/patch-notes.md).
 
