@@ -36,6 +36,24 @@ jobs:
           clang-format --version
           git ls-files 'src/*.cpp' 'src/*.h' | xargs clang-format --dry-run --Werror
 
+  announced-version:
+    name: Announced version
+    # The release branch is checked at the end, once its release exists
+    if: github.ref != 'refs/heads/release'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare with the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(sed -nE 's/^ *set\(OVRAS_VERSION ([0-9.]+)\).*/\1/p' CMakeLists.txt | head -1)
+          announced=$(jq -r '"\(.major).\(.minor).\(.patch)"' ver/versioncheck.json)
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '[.[] | select((.draft or .prerelease) | not)][0].tag_name // ""')
+          .github/scripts/check-announced-version.sh "$source" "$announced" "$latest"
+
   windows:
     name: Windows x64
     runs-on: windows-2025-vs2026
@@ -112,7 +130,9 @@ jobs:
         run: |
           cmake -S . -B out/build/tests -G Ninja -DCMAKE_BUILD_TYPE=Release \
                 -DOVRAS_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
-          cmake --build out/build/tests --target tst_vrchat_performance
+          cmake --build out/build/tests --target tst_vrchat_performance tst_regressions
+          PATH="$QT_ROOT_DIR/bin:$PWD/third-party/openvr/bin/win64:$PATH" QT_QPA_PLATFORM=offscreen \
+              out/build/tests/tst_regressions.exe
           PATH="$QT_ROOT_DIR/bin:$PATH" out/build/tests/tst_vrchat_performance.exe \
               -o out/build/tests/results.txt,txt -o -,txt
           # Fails the step if the results are missing or the system test was skipped
@@ -299,7 +319,7 @@ jobs:
 
       - name: Unit tests
         run: |
-          cmake --build --preset linux-clang-Release --target tst_v2logic tst_vrchat_performance
+          cmake --build --preset linux-clang-Release --target tst_v2logic tst_regressions tst_vrchat_performance
           ctest --test-dir out/build/linux-clang-Release --output-on-failure
 
       # Every shared library the deployed binary needs must resolve, either
@@ -388,3 +408,15 @@ jobs:
           body_path: docs/release-notes.md
           generate_release_notes: true
           files: release/*
+
+      # Fails until ver/versioncheck.json on master announces this release.
+      # Update that file only now: installed copies react to it right away.
+      - name: Check the announced version
+        if: github.ref == 'refs/heads/release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          announced=$(gh api "repos/$GITHUB_REPOSITORY/contents/ver/versioncheck.json?ref=master" \
+            -H 'Accept: application/vnd.github.raw+json' | jq -r '"\(.major).\(.minor).\(.patch)"')
+          .github/scripts/check-announced-version.sh "${{ steps.ver.outputs.version }}" \
+            "$announced" "${{ steps.ver.outputs.version }}"
