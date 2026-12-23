@@ -5,6 +5,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QtTest>
 #include <cmath>
@@ -95,8 +96,8 @@ private slots:
     {
         // Settings go to a throw-away folder, never the user's real file.
         QVERIFY( m_config.isValid() );
-        qputenv( "XDG_CONFIG_HOME", m_config.path().toUtf8() );
-        qputenv( "HOME", m_config.path().toUtf8() );
+        QSettings::setPath(
+            QSettings::IniFormat, QSettings::UserScope, m_config.path() );
     }
 
     // ------------------------------------------------------ settings file
