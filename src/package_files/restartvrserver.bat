@@ -21,4 +21,8 @@ taskkill /im vrserver.exe /f >nul 2>nul
 
 REM Start vrmonitor.exe
 REM start "" "%steamVRPath%\bin\win32\vrmonitor.exe"
-start "" "%steamVRPath%\bin\win32\vrstartup.exe"
+IF EXIST "%steamVRPath%\bin\win64\vrstartup.exe" (
+	start "" "%steamVRPath%\bin\win64\vrstartup.exe"
+) ELSE (
+	start "" "%steamVRPath%\bin\win32\vrstartup.exe"
+)

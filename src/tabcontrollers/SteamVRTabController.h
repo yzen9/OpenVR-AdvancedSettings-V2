@@ -211,6 +211,8 @@ public slots:
     void onApplyBindingResponse( QNetworkReply* reply );
 
 signals:
+    // Shown as a toast. Severity: 0 info, 1 success, 2 warning, 3 error.
+    void notify( QString message, int severity );
 
     void performanceGraphChanged( bool value );
     void multipleDriverChanged( bool value );

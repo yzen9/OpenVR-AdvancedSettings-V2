@@ -55,6 +55,8 @@ MyStackViewPage {
             MyPushButton {
                 id: steamVRRestartButton
                 text: qsTr("Restart SteamVR")
+                // Done by a batch file
+                visible: Qt.platform.os === "windows"
                 Layout.preferredWidth: Math.max(250, implicitWidth)
                 onClicked: {
                     SteamVRTabController.restartSteamVR()

@@ -4,7 +4,9 @@
 #include <QtDebug>
 #include "../overlaycontroller.h"
 #include "../utils/update_rate.h"
+#include <QCoreApplication>
 #include <QDesktopServices>
+#include <QDir>
 
 namespace
 {
@@ -557,11 +559,20 @@ QString SteamVRTabController::getSceneAppID()
 
 void SteamVRTabController::restartSteamVR()
 {
-    QString cmd = QString( "cmd.exe /C restartvrserver.bat \"" )
-                  + parent->getVRRuntimePathUrl().toLocalFile()
-                  + QString( "\"" );
-    qInfo() << "SteamVR Restart Command: " << cmd;
-    QProcess::startDetached( cmd );
+    // The script is named without its folder: cmd.exe drops the quotes of the
+    // other argument when the first one is quoted too.
+    const QStringList arguments{
+        "/C",
+        "restartvrserver.bat",
+        QDir::toNativeSeparators( parent->getVRRuntimePathUrl().toLocalFile() )
+    };
+    qInfo() << "SteamVR Restart Command: cmd.exe" << arguments;
+    if ( !QProcess::startDetached(
+             "cmd.exe", arguments, QCoreApplication::applicationDirPath() ) )
+    {
+        qCritical() << "Could not start the SteamVR restart script.";
+        emit notify( tr( "SteamVR could not be restarted." ), 3 );
+    }
 }
 
 Q_INVOKABLE unsigned SteamVRTabController::getRXTXCount()
