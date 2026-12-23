@@ -1,45 +1,32 @@
 #include "ovr_application_wrapper.h"
 #include <QtLogging>
 #include <QtDebug>
-constexpr uint32_t bufferLen = 4096;
 namespace ovr_application_wrapper
 {
 std::string getSceneAppID()
 {
-    uint32_t pidScene = vr::VRApplications()->GetCurrentSceneProcessId();
-    char key[bufferLen];
-    vr::EVRApplicationError error
-        = vr::VRApplications()->GetApplicationKeyByProcessId(
-            pidScene, key, bufferLen );
-    std::string keys = key;
+    const auto pid = vr::VRApplications()->GetCurrentSceneProcessId();
+    if ( pid == 0 )
+    {
+        return "";
+    }
+    char key[vr::k_unMaxApplicationKeyLength] = {};
+    const auto error = vr::VRApplications()->GetApplicationKeyByProcessId(
+        pid, key, vr::k_unMaxApplicationKeyLength );
     if ( error != vr::VRApplicationError_None )
     {
-        qWarning() << "Could not Get App ID by PID: " + std::to_string( error );
-        qWarning() << "Attempting to find through Enumeration";
-        auto appCount = vr::VRApplications()->GetApplicationCount();
-        const uint32_t bufferMax = vr::k_unMaxApplicationKeyLength;
-        char cStringOut[bufferMax];
-        for ( uint32_t i = 0; i < appCount; i++ )
+        // Called every second by the Performance page, report a process once
+        static uint32_t lastUnknownPid = 0;
+        if ( pid != lastUnknownPid )
         {
-            auto error2 = vr::VRApplications()->GetApplicationKeyByIndex(
-                i, cStringOut, bufferMax );
-            std::string appID( cStringOut );
-            if ( appID.find( "steam.app" ) != std::string::npos )
-            {
-                qWarning() << "Found App ID through Enumeration (only "
-                              "steam apps caught): "
-                           << appID;
-                if ( error2 == vr::VRApplicationError_None )
-                {
-                    return appID;
-                }
-                qWarning() << "Error getting app id via Enum: " << error2;
-            }
+            lastUnknownPid = pid;
+            qWarning() << "Could not get the app ID of process" << pid << ":"
+                       << vr::VRApplications()
+                              ->GetApplicationsErrorNameFromEnum( error );
         }
-        qCritical() << "Unable to Find App ID by PID or by Enumeration";
-        return "error";
+        return "";
     }
-    return keys;
+    return key;
 }
 
 } // namespace ovr_application_wrapper

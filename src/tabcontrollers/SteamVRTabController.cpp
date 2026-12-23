@@ -523,9 +523,10 @@ void SteamVRTabController::GatherDeviceInfo( DeviceInfo& device )
 // handles as well)
 void SteamVRTabController::launchBindingUI( QString appID )
 {
-    if ( appID.isEmpty() || appID == "error" )
+    if ( appID.isEmpty() )
     {
         qWarning() << "No valid app ID to open bindings for";
+        emit notify( tr( "No game is running." ), 2 );
         return;
     }
     vr::VRActionSetHandle_t actionHandle = 0;
@@ -871,7 +872,7 @@ void SteamVRTabController::onGetBindingDataResponse( QNetworkReply* reply,
     case BindingRequestMode::Save:
     {
         std::string sceneAppID = ovr_application_wrapper::getSceneAppID();
-        if ( sceneAppID == "error" )
+        if ( sceneAppID.empty() )
         {
             qCritical() << "aborting bind save, could not find scene app ID";
             return;
@@ -1105,9 +1106,10 @@ QString SteamVRTabController::gameBindingFilePath( std::string appID,
 void SteamVRTabController::exportGameBinding()
 {
     std::string sceneAppID = ovr_application_wrapper::getSceneAppID();
-    if ( sceneAppID == "error" || sceneAppID == "" )
+    if ( sceneAppID.empty() )
     {
         qWarning() << "No Scene App Detected unable to export bindings";
+        emit notify( tr( "No game is running." ), 2 );
         return;
     }
     BindingRequest req;
@@ -1127,9 +1129,10 @@ void SteamVRTabController::logCurrentBinding()
 void SteamVRTabController::importGameBinding()
 {
     std::string sceneAppID = ovr_application_wrapper::getSceneAppID();
-    if ( sceneAppID == "error" || sceneAppID == "" )
+    if ( sceneAppID.empty() )
     {
         qWarning() << "No Scene App Detected unable to import bindings";
+        emit notify( tr( "No game is running." ), 2 );
         return;
     }
     // Files are named <controller>_<appid>.json
