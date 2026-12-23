@@ -1,7 +1,7 @@
 #include <string>
+#include <chrono>
 #include <thread>
 #include <openvr.h>
-#include <QMessageBox>
 #include "openvr_init.h"
 #include <QtLogging>
 #include <QtDebug>
@@ -42,11 +42,6 @@ bool initializeProperly( const OpenVrInitializationType initType )
                            + std::string(
                                vr::VR_GetVRInitErrorAsEnglishDescription(
                                    initError ) );
-        // Going to stop Exiting App, This may lead to crashes if OpenVR
-        // actually fails to start, HOWEVER based on the HMD errors we are
-        // probably pre-maturely killing ourselves from some sort of OpenVR race
-        // condition
-        // exit( EXIT_FAILURE );
         return false;
     }
 
@@ -54,86 +49,76 @@ bool initializeProperly( const OpenVrInitializationType initType )
     return true;
 }
 
-void initializeOpenVR( const OpenVrInitializationType initType, int count )
+// The interfaces used without checking for null everywhere in the application.
+bool requiredInterfacesAvailable( const OpenVrInitializationType initType )
 {
-    bool success = initializeProperly( initType );
-
-    // The function call and error message was the same for all version checks.
-    // Specific error messages are unlikely to be necessary since both the type
-    // and version are in the string and will be output.
-    auto reportVersionError
-        = []( const char* const interfaceAndVersion, const int trynumber )
+    if ( initType == OpenVrInitializationType::Utility )
     {
-        // as of 5.8.1 Based on some information from valve, if ANY interface
-        // fails to load we should have issues. we will re-initialize a few
-        // times if that is the case and hope that fixes things
-        qWarning() << "OpenVR version is invalid: Interface version "
-                   << interfaceAndVersion << " not found. attempt number: "
-                   << std::to_string( trynumber );
-    };
+        return vr::VRApplications() != nullptr;
+    }
+    return vr::VRSystem() && vr::VRSettings() && vr::VROverlay()
+           && vr::VRApplications() && vr::VRChaperone()
+           && vr::VRChaperoneSetup() && vr::VRInput();
+}
+
+bool tryToInitialize( const OpenVrInitializationType initType,
+                      const int attempt )
+{
+    const bool success = initializeProperly( initType );
 
     // Check whether OpenVR is too outdated
+    for ( const auto* const version : { vr::IVRSystem_Version,
+                                        vr::IVRSettings_Version,
+                                        vr::IVROverlay_Version,
+                                        vr::IVRApplications_Version,
+                                        vr::IVRChaperone_Version,
+                                        vr::IVRChaperoneSetup_Version,
+                                        vr::IVRCompositor_Version,
+                                        vr::IVRNotifications_Version,
+                                        vr::IVRInput_Version } )
+    {
+        if ( !vr::VR_IsInterfaceVersionValid( version ) )
+        {
+            // as of 5.8.1 Based on some information from valve, if ANY
+            // interface fails to load we should have issues. we will
+            // re-initialize a few times if that is the case and hope that fixes
+            // things
+            qWarning() << "OpenVR version is invalid: Interface version "
+                       << version << " not found. attempt number: " << attempt;
+            return false;
+        }
+    }
+    return success;
+}
 
-    // Sleep duration is an attempt to hopefully alleviate a possible race
-    // condition in steamvr
-    if ( !vr::VR_IsInterfaceVersionValid( vr::IVRSystem_Version ) )
+bool initializeOpenVR( const OpenVrInitializationType initType )
+{
+    constexpr int k_attempts = 4;
+    for ( int attempt = 1; attempt <= k_attempts; ++attempt )
     {
-        reportVersionError( vr::IVRSystem_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRSettings_Version ) )
-    {
-        reportVersionError( vr::IVRSettings_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVROverlay_Version ) )
-    {
-        reportVersionError( vr::IVROverlay_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRApplications_Version ) )
-    {
-        reportVersionError( vr::IVRApplications_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRChaperone_Version ) )
-    {
-        reportVersionError( vr::IVRChaperone_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRChaperoneSetup_Version ) )
-    {
-        reportVersionError( vr::IVRChaperoneSetup_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRCompositor_Version ) )
-    {
-        reportVersionError( vr::IVRCompositor_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRNotifications_Version ) )
-    {
-        reportVersionError( vr::IVRNotifications_Version, count );
-        success = false;
-    }
-    else if ( !vr::VR_IsInterfaceVersionValid( vr::IVRInput_Version ) )
-    {
-        reportVersionError( vr::IVRInput_Version, count );
-        success = false;
-    }
-    if ( !success && count < 3 )
-    {
-        qWarning() << "An error occured on initialization of "
-                      "openvr/steamvr attempting again "
-                   << std::to_string( count + 1 ) << " of 3 Attempts";
-        std::this_thread::sleep_for( std::chrono::seconds( 5 ) );
+        if ( attempt > 1 )
+        {
+            qWarning() << "An error occured on initialization of "
+                          "openvr/steamvr, attempt"
+                       << attempt << "of" << k_attempts;
+            // Sleep duration is an attempt to hopefully alleviate a possible
+            // race condition in steamvr
+            std::this_thread::sleep_for( std::chrono::seconds( 5 ) );
+        }
         // 5.8.1 Unknown if VR shutdown needs to be callled if vr init fails
-        initializeOpenVR( initType, ( count + 1 ) );
+        if ( tryToInitialize( initType, attempt ) )
+        {
+            return true;
+        }
     }
-    if ( count >= 3 )
+
+    if ( requiredInterfacesAvailable( initType ) )
     {
         qCritical() << "initialization errors persist proceeding anyways";
+        return true;
     }
+    qCritical() << "OpenVR could not be initialized.";
+    return false;
 }
 
 } // namespace openvr_init

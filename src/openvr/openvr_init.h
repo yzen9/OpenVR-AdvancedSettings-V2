@@ -8,6 +8,8 @@ enum class OpenVrInitializationType
     Utility,
 };
 
-void initializeOpenVR( const OpenVrInitializationType initType, int count = 0 );
+// Tries a few times. Returns false when the interfaces the application can't
+// work without are still missing: calling any of them would crash.
+[[nodiscard]] bool initializeOpenVR( const OpenVrInitializationType initType );
 
 } // namespace openvr_init

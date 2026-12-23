@@ -118,24 +118,30 @@ OverlayController::OverlayController( bool desktopMode,
           settings::IntSetting::APPLICATION_customTickRateMs ) ) ),
       m_actions(), m_alarm()
 {
-    // Arbitrarily chosen Max Length of Directory path, should be sufficient for
-    // Any set-up
-    const uint32_t maxLength = 16192;
-    uint32_t requiredLength;
-
-    char tempRuntimePath[maxLength];
-    bool pathIsGood
-        = vr::VR_GetRuntimePath( tempRuntimePath, maxLength, &requiredLength );
-
-    // Throw Error If over 16k characters in path string
-    if ( !pathIsGood )
+    std::vector<char> runtimePath( 4096, '\0' );
+    uint32_t requiredLength = 0;
+    const auto readRuntimePath = [&]()
     {
-        qCritical() << "Error Finding VR Runtime Path, Attempting Recovery: ";
-        uint32_t maxLengthRe = requiredLength;
-        qInfo() << "Open VR reporting Required path length of: " << maxLengthRe;
+        return vr::VR_GetRuntimePath(
+            runtimePath.data(),
+            static_cast<uint32_t>( runtimePath.size() ),
+            &requiredLength );
+    };
+    bool pathIsGood = readRuntimePath();
+    if ( !pathIsGood && requiredLength > runtimePath.size() )
+    {
+        runtimePath.assign( requiredLength, '\0' );
+        pathIsGood = readRuntimePath();
     }
 
-    m_runtimePathUrl = QUrl::fromLocalFile( tempRuntimePath );
+    if ( pathIsGood )
+    {
+        m_runtimePathUrl = QUrl::fromLocalFile( runtimePath.data() );
+    }
+    else
+    {
+        qCritical() << "Error Finding VR Runtime Path";
+    }
     qInfo() << "VR Runtime Path: " << m_runtimePathUrl.toLocalFile();
 
     //Makes a Thread for Sound, to prevent stalls
@@ -161,14 +167,6 @@ OverlayController::OverlayController( bool desktopMode,
     if ( !m_desktopMode )
     {
         m_desktopMode = desktopModeToggle();
-    }
-
-    if ( !vr::VROverlay() )
-    {
-        QMessageBox::critical( nullptr,
-                               tr( "OpenVR Advanced Settings Overlay" ),
-                               tr( "Is OpenVR running?" ) );
-        throw std::runtime_error( std::string( "No Overlay interface" ) );
     }
 
     // Init controllers

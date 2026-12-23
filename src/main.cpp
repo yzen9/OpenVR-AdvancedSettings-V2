@@ -4,10 +4,12 @@
 #include "utils/translations.h"
 #include "vrchat_performance/perf_session.h"
 
+#include <QMessageBox>
 #include <QQuickStyle>
 #include <QtLogging>
 #include <QtDebug>
 #include <memory>
+#include <stdexcept>
 
 #ifdef _WIN64
 #    include <windows.h>
@@ -95,8 +97,21 @@ int main( int argc, char* argv[] )
                                    commandLineArgs.forceRemoveManifest );
     }
 
-    openvr_init::initializeOpenVR(
-        openvr_init::OpenVrInitializationType::Overlay );
+    if ( !openvr_init::initializeOpenVR(
+             openvr_init::OpenVrInitializationType::Overlay ) )
+    {
+        QMessageBox::critical(
+            nullptr,
+            QCoreApplication::translate( "advsettings::OverlayController",
+                                         "OpenVR Advanced Settings Overlay" ),
+            QCoreApplication::translate( "advsettings::OverlayController",
+                                         "Is OpenVR running?" ) );
+        return ReturnErrorCode::OPENVR_INIT_ERROR;
+    }
+
+    // exitApp() is the only way out: it saves the settings and puts back what
+    // was changed for the session.
+    mainEventLoop.setQuitOnLastWindowClosed( false );
     try
     {
         QQmlEngine qmlEngine;
@@ -118,17 +133,21 @@ int main( int argc, char* argv[] )
         //    = QUrl( ":/qt/qml/AdvancedSettings/qml/common/mainwidget.qml" );
         QQmlComponent component(
             &qmlEngine, ":/qt/qml/AdvancedSettings/qml/common/mainwidget.qml" );
-        auto errors = component.errors();
+        // Declared after the controller so they are destroyed before it
+        std::unique_ptr<QQuickWindow> desktopWindow;
+        std::unique_ptr<QObject> quickObjOwner( component.create() );
+        const auto errors = component.errors();
         for ( auto& e : errors )
         {
             qCritical() << "QML Error: "
                         << e.toString().toStdString(); //<< std::endl;
         }
-        // Declared after the controller so they are destroyed before it
-        std::unique_ptr<QQuickWindow> desktopWindow;
-        std::unique_ptr<QObject> quickObjOwner( component.create() );
-        auto quickObj = quickObjOwner.get();
-        controller->SetWidget( qobject_cast<QQuickItem*>( quickObj ),
+        auto quickObj = qobject_cast<QQuickItem*>( quickObjOwner.get() );
+        if ( !quickObj )
+        {
+            throw std::runtime_error( "The interface could not be loaded." );
+        }
+        controller->SetWidget( quickObj,
                                application_strings::applicationDisplayName,
                                application_strings::applicationKey );
 
@@ -164,15 +183,18 @@ int main( int argc, char* argv[] )
             //rendering system
             qDebug() << "Desktop MODE!";
             desktopWindow = std::make_unique<QQuickWindow>();
-            qobject_cast<QQuickItem*>( quickObj )
-                ->setParentItem( desktopWindow->contentItem() );
+            quickObj->setParentItem( desktopWindow->contentItem() );
             desktopWindow->setGeometry(
                 0,
                 0,
-                static_cast<int>(
-                    qobject_cast<QQuickItem*>( quickObj )->width() ),
-                static_cast<int>(
-                    qobject_cast<QQuickItem*>( quickObj )->height() ) );
+                static_cast<int>( quickObj->width() ),
+                static_cast<int>( quickObj->height() ) );
+            // Queued, the window must not be destroyed while it is closing
+            QObject::connect( desktopWindow.get(),
+                              &QQuickWindow::closing,
+                              controller.get(),
+                              &advsettings::OverlayController::exitApp,
+                              Qt::QueuedConnection );
             desktopWindow->show();
         }
         if ( commandLineArgs.resetSettings )

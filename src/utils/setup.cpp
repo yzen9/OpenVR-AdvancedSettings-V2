@@ -343,8 +343,13 @@ void forceRemoveApplicationManifest()
 [[noreturn]] void handleManifests( const bool installManifest,
                                    const bool removeManifest )
 {
-    openvr_init::initializeOpenVR(
-        openvr_init::OpenVrInitializationType::Utility );
+    // No message box: the installer runs this hidden and waits for it.
+    if ( !openvr_init::initializeOpenVR(
+             openvr_init::OpenVrInitializationType::Utility ) )
+    {
+        qCritical() << "Manifest not changed, SteamVR is not available.";
+        exit( ReturnErrorCode::OPENVR_INIT_ERROR );
+    }
 
     int exit_code = ReturnErrorCode::SUCCESS;
     try
@@ -386,6 +391,8 @@ QString logDirectory()
 
 void setUpLogging()
 {
+    // Doesn't exist yet on the very first start
+    QDir().mkpath( logDirectory() );
     const auto logPath = logDirectory() + "/AdvancedSettings.log";
     trimLogFile( logPath );
 #ifdef _WIN32
