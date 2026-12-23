@@ -220,6 +220,9 @@ void cancelPendingOperations();
 [[nodiscard]] std::string pendingOperationsSummary();
 // Set when the previous settings file was unreadable and a backup was used.
 [[nodiscard]] bool recoveredFromCorruption();
+// Path of the copy made of an unreadable settings file that had no backup to
+// recover from. Empty when nothing was lost.
+[[nodiscard]] std::string unreadableSettingsCopy();
 // The QSettings groups that a category reset may target.
 [[nodiscard]] std::vector<std::string> resettableGroups();
 

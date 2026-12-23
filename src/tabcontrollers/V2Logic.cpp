@@ -7,7 +7,10 @@
 #include "ProfilesTabController.h"
 #include <QColor>
 #include <QCoreApplication>
+#include <QFile>
 #include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <algorithm>
 #include <array>
@@ -139,6 +142,15 @@ QVariantList runConfigChecks( const ConfigCheckInput& in )
                       QObject::tr( "The settings file was unreadable at "
                                    "start-up and the newest backup was "
                                    "used instead." ) );
+    }
+    if ( !in.unreadableSettingsCopy.isEmpty() )
+    {
+        out << issue( 2,
+                      QObject::tr( "Settings were reset" ),
+                      QObject::tr( "The settings file was unreadable at "
+                                   "start-up and there was no backup. The old "
+                                   "file was kept as %1." )
+                          .arg( in.unreadableSettingsCopy ) );
     }
     if ( !in.hmdConnected )
     {
@@ -559,6 +571,35 @@ QJsonArray ProfilesTabController::builtinProfiles()
                   { "chaperone", QJsonObject{ { "fadeDistance", 0.7 } } },
               } ) );
     return a;
+}
+
+QString profileExportFileName( const QString& folder,
+                               const QString& name,
+                               const QString& id )
+{
+    QString base = name;
+    base.replace( QRegularExpression( "[^\\p{L}\\p{N} _-]" ), "_" );
+    base = base.trimmed();
+    for ( int i = 1;; ++i )
+    {
+        const auto fileName
+            = ( i == 1 ? base : base + " " + QString::number( i ) )
+              + profile_rules::k_exchangeSuffix;
+        QFile f( folder + "/" + fileName );
+        if ( !f.exists() )
+        {
+            return fileName;
+        }
+        if ( f.open( QIODevice::ReadOnly )
+             && QJsonDocument::fromJson( f.readAll() )
+                        .object()
+                        .value( "id" )
+                        .toString()
+                    == id )
+        {
+            return fileName;
+        }
+    }
 }
 
 } // namespace advsettings

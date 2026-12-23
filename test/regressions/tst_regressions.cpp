@@ -1,12 +1,20 @@
 // One test per bug that was found in an audit or reported by a user, so that
 // it can't come back unnoticed. Nothing here needs SteamVR.
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTemporaryDir>
 #include <QtTest>
 #include <cmath>
 #include <limits>
 
+#include "../../src/application_strings.h"
 #include "../../src/settings/settings.h"
 #include "../../src/tabcontrollers/ChaperoneProfile.h"
+#include "../../src/tabcontrollers/DiagnosticsTabController.h"
+#include "../../src/tabcontrollers/ProfilesTabController.h"
 #include "../../src/utils/ChaperoneDimmer.h"
 #include "../../src/utils/ChaperoneUtils.h"
 
@@ -88,6 +96,109 @@ private slots:
         QVERIFY( m_config.isValid() );
         qputenv( "XDG_CONFIG_HOME", m_config.path().toUtf8() );
         qputenv( "HOME", m_config.path().toUtf8() );
+    }
+
+    // ------------------------------------------------------ settings file
+    // Must run first: the settings file is read once per process.
+    void unreadableSettingsAreKeptWhenThereIsNoBackup()
+    {
+        const QByteArray damaged = "[audioSettings\nsomething=1\n";
+        const QDir dir( m_config.filePath( "AdvancedSettings-Team" ) );
+        QVERIFY( QDir().mkpath( dir.path() ) );
+        const auto path = dir.filePath(
+            QString( application_strings::applicationName ) + ".ini" );
+        QFile f( path );
+        QVERIFY( f.open( QIODevice::WriteOnly ) );
+        f.write( damaged );
+        f.close();
+
+        QCOMPARE(
+            QString::fromStdString( settings::initializeAndGetSettingsPath() ),
+            path );
+        QVERIFY( !settings::recoveredFromCorruption() );
+
+        // The damaged file is still there for the user to repair
+        const auto copy
+            = QString::fromStdString( settings::unreadableSettingsCopy() );
+        QVERIFY( !copy.isEmpty() );
+        QFile kept( copy );
+        QVERIFY( kept.open( QIODevice::ReadOnly ) );
+        QCOMPARE( kept.readAll(), damaged );
+
+        // and the rest of the session works, backups included
+        settings::setSetting(
+            settings::BoolSetting::APPLICATION_previousShutdownSafe, false );
+        const auto backup = settings::createBackup( "manual" );
+        QVERIFY( !backup.empty() );
+        QVERIFY( settings::deleteBackup( backup ) );
+    }
+
+    void lostSettingsAreReportedInDiagnostics()
+    {
+        ConfigCheckInput in;
+        in.hmdConnected = true;
+        const auto before = runConfigChecks( in ).size();
+        in.unreadableSettingsCopy = "/tmp/settings.ini.broken";
+        const auto issues = runConfigChecks( in );
+        QCOMPARE( issues.size(), before + 1 );
+        QVERIFY( issues.first().toMap()["detail"].toString().contains(
+            in.unreadableSettingsCopy ) );
+    }
+
+    void backupsMadeBeforeAChangeRotate()
+    {
+        const QDir dir( QString::fromStdString( settings::backupDirectory() ) );
+        QVERIFY( QDir().mkpath( dir.path() ) );
+        const auto base = QDateTime::currentDateTime().addDays( -30 );
+        QStringList names;
+        for ( int i = 0; i < 14; ++i )
+        {
+            const auto when = base.addDays( i );
+            names << QString( "settings-%1-before-profile.ini" )
+                         .arg( when.toString( "yyyyMMdd-HHmmss" ) );
+            QFile f( dir.filePath( names.last() ) );
+            QVERIFY( f.open( QIODevice::WriteOnly ) );
+            f.write( "[x]\ny=1\n" );
+            f.flush();
+            QVERIFY( f.setFileTime( when, QFileDevice::FileModificationTime ) );
+        }
+        // The oldest one is about to be restored, it must survive
+        QVERIFY( settings::stageRestore( names.first().toStdString() ) );
+
+        QVERIFY( !settings::createBackup( "before-restore" ).empty() );
+
+        QCOMPARE( dir.entryList( { "*-before-*.ini" } ).size(), 11 );
+        QVERIFY( QFile::exists( dir.filePath( names.first() ) ) );
+        QVERIFY( !QFile::exists( dir.filePath( names.at( 1 ) ) ) );
+        QVERIFY( QFile::exists( dir.filePath( names.last() ) ) );
+        settings::cancelPendingOperations();
+    }
+
+    // --------------------------------------------------- exported profiles
+    void exportedProfilesDontOverwriteEachOther()
+    {
+        const QTemporaryDir dir;
+        const auto save = [&dir]( const QString& name, const QString& id )
+        {
+            const auto file = profileExportFileName( dir.path(), name, id );
+            QFile f( dir.filePath( file ) );
+            if ( f.open( QIODevice::WriteOnly ) )
+            {
+                f.write(
+                    QJsonDocument( QJsonObject{ { "id", id } } ).toJson() );
+            }
+            return file;
+        };
+        const auto first = save( "Race: night", "user-1" );
+        const auto second = save( "Race? night", "user-2" );
+        QVERIFY( first != second );
+        QVERIFY( second.endsWith( ".ovrasprofile.json" ) );
+        // Exporting the same profile again replaces its own file
+        QCOMPARE( save( "Race: night", "user-1" ), first );
+        QCOMPARE( save( "Race? night", "user-2" ), second );
+        // Letters of every alphabet are kept
+        QCOMPARE( save( QString::fromUtf8( "Soir\xC3\xA9" ), "user-3" ),
+                  QString::fromUtf8( "Soir\xC3\xA9.ovrasprofile.json" ) );
     }
 
     // ------------------------------------------------- chaperone profiles

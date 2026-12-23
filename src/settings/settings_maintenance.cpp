@@ -22,7 +22,10 @@ namespace
     constexpr auto k_pendingFile = "pending_maintenance.json";
     constexpr auto k_backupPrefix = "settings-";
     constexpr auto k_backupSuffix = ".ini";
+    constexpr auto k_beforeChangeTag = "-before-";
+    constexpr std::size_t k_maxBeforeChangeBackups = 10;
     bool g_recoveredFromCorruption = false;
+    std::string g_unreadableSettingsCopy;
 
     QString settingsDir()
     {
@@ -124,6 +127,26 @@ namespace
             { return a.modifiedMsecsSinceEpoch > b.modifiedMsecsSinceEpoch; } );
         return out;
     }
+
+    // Keeps the newest maxCount backups whose name contains tag. Manual ones
+    // are the user's to keep, and one staged for a restore is still needed.
+    void rotateBackups( const char* const tag, std::size_t maxCount )
+    {
+        const auto staged
+            = readPending().value( "restore" ).toString().toStdString();
+        std::size_t count = 0;
+        for ( const auto& b : sortedBackups() )
+        {
+            if ( b.fileName.find( tag ) == std::string::npos )
+            {
+                continue;
+            }
+            if ( ++count > maxCount && b.fileName != staged )
+            {
+                deleteBackup( b.fileName );
+            }
+        }
+    }
 } // namespace
 
 // Called once, before the settings controller reads any value.
@@ -146,6 +169,22 @@ bool applyPendingOperations()
     if ( corrupted )
     {
         qCritical() << "Settings file is unreadable:" << s.fileName();
+        // Everything below overwrites it, so keep what the user had.
+        QString copy;
+        if ( settingsFile.size() > 0 )
+        {
+            copy = s.fileName() + ".broken";
+            QFile::remove( copy );
+            if ( QFile::copy( s.fileName(), copy ) )
+            {
+                qCritical() << "Kept a copy as" << copy;
+            }
+            else
+            {
+                qCritical() << "Could not keep a copy as" << copy;
+                copy.clear();
+            }
+        }
         for ( const auto& b : sortedBackups() )
         {
             const auto path = QString::fromStdString( b.fullPath );
@@ -158,6 +197,10 @@ bool applyPendingOperations()
                 qCritical() << "Settings recovered from backup" << path;
                 break;
             }
+        }
+        if ( !g_recoveredFromCorruption )
+        {
+            g_unreadableSettingsCopy = copy.toStdString();
         }
     }
 
@@ -210,7 +253,10 @@ std::string createBackup( const std::string& reason )
     // Make sure the file on disk reflects the current values.
     saveAllSettings();
     auto& s = getQSettings();
-    if ( s.status() != QSettings::NoError )
+    // A file that was unreadable at startup keeps the status at FormatError for
+    // the whole session, so look at the file that was just written instead.
+    if ( s.status() == QSettings::AccessError
+         || !backupIsReadable( s.fileName() ) )
     {
         qWarning() << "Settings not written, backup skipped.";
         return {};
@@ -241,6 +287,10 @@ std::string createBackup( const std::string& reason )
         return {};
     }
     qInfo() << "Settings backup created:" << name;
+    if ( name.contains( k_beforeChangeTag ) )
+    {
+        rotateBackups( k_beforeChangeTag, k_maxBeforeChangeBackups );
+    }
     return name.toStdString();
 }
 
@@ -262,19 +312,7 @@ bool deleteBackup( const std::string& fileName )
 
 void pruneBackups( std::size_t maxCount )
 {
-    std::size_t autoCount = 0;
-    for ( const auto& b : sortedBackups() )
-    {
-        // Only automatic backups rotate, manual ones are the user's to keep.
-        if ( b.fileName.find( "-auto" ) == std::string::npos )
-        {
-            continue;
-        }
-        if ( ++autoCount > maxCount )
-        {
-            deleteBackup( b.fileName );
-        }
-    }
+    rotateBackups( "-auto", maxCount );
 }
 
 void autoBackupIfDue( int maxAgeHours, std::size_t maxCount )
@@ -360,6 +398,11 @@ std::string pendingOperationsSummary()
 bool recoveredFromCorruption()
 {
     return g_recoveredFromCorruption;
+}
+
+std::string unreadableSettingsCopy()
+{
+    return g_unreadableSettingsCopy;
 }
 
 std::vector<std::string> resettableGroups()

@@ -966,6 +966,8 @@ if (OVRAS_BUILD_TESTS)
     # Bugs that were fixed once and must stay fixed
     qt_add_executable(tst_regressions
         test/regressions/tst_regressions.cpp
+        src/tabcontrollers/V2Logic.cpp
+        src/tabcontrollers/ThemeController.cpp
         src/settings/settings.cpp
         src/settings/settings_maintenance.cpp
         src/settings/settings_object.cpp

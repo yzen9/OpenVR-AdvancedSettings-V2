@@ -24,7 +24,6 @@ namespace advsettings
 namespace
 {
     constexpr auto k_storageFile = "global_profiles.json";
-    constexpr auto k_exchangeSuffix = ".ovrasprofile.json";
 } // namespace
 
 void ProfilesTabController::initStage2( OverlayController* parent,
@@ -47,6 +46,7 @@ QString ProfilesTabController::storagePath() const
 void ProfilesTabController::load()
 {
     m_userProfiles = {};
+    m_storageUnreadable = false;
     QFile f( storagePath() );
     if ( !f.exists() )
     {
@@ -55,6 +55,7 @@ void ProfilesTabController::load()
     if ( !f.open( QIODevice::ReadOnly ) )
     {
         qWarning() << "Could not read global profiles:" << f.errorString();
+        m_storageUnreadable = true;
         return;
     }
     QJsonParseError err{};
@@ -65,7 +66,7 @@ void ProfilesTabController::load()
         const auto broken = storagePath() + ".broken";
         QFile::remove( broken );
         f.close();
-        QFile::copy( storagePath(), broken );
+        m_storageUnreadable = !QFile::copy( storagePath(), broken );
         qCritical() << "Global profiles file is corrupted, kept a copy as"
                     << broken << err.errorString();
         return;
@@ -84,6 +85,14 @@ void ProfilesTabController::load()
 
 bool ProfilesTabController::save()
 {
+    if ( m_storageUnreadable )
+    {
+        // Saving now would replace profiles that were never loaded.
+        qWarning()
+            << "Global profiles were not read, refusing to replace them.";
+        emit notify( tr( "Profiles could not be saved." ), 3 );
+        return false;
+    }
     QSaveFile f( storagePath() );
     if ( !f.open( QIODevice::WriteOnly ) )
     {
@@ -594,10 +603,10 @@ QString ProfilesTabController::exportProfile( QString id )
         emit notify( tr( "Could not create %1" ).arg( exchangeFolder() ), 3 );
         return {};
     }
-    QString base = p["name"].toString();
-    base.replace( QRegularExpression( "[^A-Za-z0-9 _-]" ), "_" );
-    const auto path
-        = exchangeFolder() + "/" + base.trimmed() + k_exchangeSuffix;
+    const auto path = exchangeFolder() + "/"
+                      + profileExportFileName( exchangeFolder(),
+                                               p["name"].toString(),
+                                               p["id"].toString() );
     QSaveFile f( path );
     if ( !f.open( QIODevice::WriteOnly ) )
     {
@@ -621,14 +630,16 @@ void ProfilesTabController::refreshImportableFiles()
     QVariantList list;
     QDir dir( exchangeFolder() );
     const auto entries = dir.entryInfoList(
-        { QString( "*" ) + k_exchangeSuffix }, QDir::Files, QDir::Time );
+        { QString( "*" ) + profile_rules::k_exchangeSuffix },
+        QDir::Files,
+        QDir::Time );
     for ( const auto& e : entries )
     {
         list << QVariantMap{
             { "fileName", e.fileName() },
             { "name",
-              e.fileName().chopped(
-                  static_cast<int>( strlen( k_exchangeSuffix ) ) ) },
+              e.fileName().chopped( static_cast<int>(
+                  strlen( profile_rules::k_exchangeSuffix ) ) ) },
             { "date", e.lastModified().toString( "yyyy-MM-dd HH:mm" ) },
         };
     }
@@ -640,7 +651,7 @@ bool ProfilesTabController::importProfile( QString fileName )
 {
     if ( fileName.contains( '/' ) || fileName.contains( '\\' )
          || fileName.contains( ".." )
-         || !fileName.endsWith( k_exchangeSuffix ) )
+         || !fileName.endsWith( profile_rules::k_exchangeSuffix ) )
     {
         return false;
     }

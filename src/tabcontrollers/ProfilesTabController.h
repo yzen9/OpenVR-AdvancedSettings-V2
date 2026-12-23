@@ -33,6 +33,7 @@ namespace profile_rules
     constexpr int k_maxNameLength = 48;
     constexpr int k_maxDescriptionLength = 160;
     constexpr int k_formatVersion = 1;
+    constexpr auto k_exchangeSuffix = ".ovrasprofile.json";
     // gaming, simulation, social, general, custom
     const QStringList& categories();
 } // namespace profile_rules
@@ -48,6 +49,12 @@ QVariant sanitizeProfileValue( const ProfileField& field,
 // Validates a whole profile document, dropping unknown sections and keys and
 // clamping values. Pure function, unit tested.
 QJsonObject sanitizeProfile( const QJsonObject& profile );
+
+// File name for exporting a profile into folder. A file that belongs to another
+// profile is never reused, exporting the same profile again replaces its file.
+QString profileExportFileName( const QString& folder,
+                               const QString& name,
+                               const QString& id );
 
 // Global profiles: named snapshots of settings across tabs (performance,
 // appearance, chaperone, playspace, and links to the existing video,
@@ -113,6 +120,8 @@ private:
 
     OverlayController* m_parent = nullptr;
     QJsonArray m_userProfiles;
+    // The file exists but couldn't be read, and no copy of it was made
+    bool m_storageUnreadable = false;
     QVariantList m_importable;
 };
 

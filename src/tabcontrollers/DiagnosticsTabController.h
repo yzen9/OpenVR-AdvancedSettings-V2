@@ -45,6 +45,8 @@ struct ConfigCheckInput
     double lowestBattery = 1.0;
     QString lowestBatteryDevice;
     bool recoveredSettings = false;
+    // See settings::unreadableSettingsCopy()
+    QString unreadableSettingsCopy;
     double refreshRate = 0.0;
     double preferredRefreshRate = 0.0;
     bool refreshRateKnown = false;

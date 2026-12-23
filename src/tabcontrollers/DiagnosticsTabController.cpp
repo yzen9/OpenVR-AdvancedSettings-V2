@@ -353,6 +353,8 @@ void DiagnosticsTabController::runChecks()
                           || !QFileInfo::exists( settingsFilePath() );
     in.previousShutdownSafe = m_previousShutdownSafe;
     in.recoveredSettings = settings::recoveredFromCorruption();
+    in.unreadableSettingsCopy = QDir::toNativeSeparators(
+        QString::fromStdString( settings::unreadableSettingsCopy() ) );
     if ( m_parent )
     {
         const auto& video = m_parent->m_videoTabController;
@@ -570,6 +572,7 @@ void DiagnosticsTabController::refreshBackups()
               name.contains( "-auto" )             ? tr( "Automatic" )
               : name.contains( "-before-profile" ) ? tr( "Before profile" )
               : name.contains( "-before-reset" )   ? tr( "Before reset" )
+              : name.contains( "-before-restore" ) ? tr( "Before restore" )
                                                    : tr( "Manual" ) },
             { "sizeKb", static_cast<double>( b.sizeBytes ) / 1024.0 },
         };
@@ -588,9 +591,13 @@ bool DiagnosticsTabController::deleteBackup( QString fileName )
 
 bool DiagnosticsTabController::stageRestore( QString fileName )
 {
-    // Keep the current state too, the restore itself can be undone.
-    settings::createBackup( "before-restore" );
     const bool ok = settings::stageRestore( fileName.toStdString() );
+    if ( ok )
+    {
+        // Keep the current state too, the restore itself can be undone. Done
+        // after staging, so that rotation leaves the chosen backup alone.
+        settings::createBackup( "before-restore" );
+    }
     refreshBackups();
     emit notify( ok ? tr( "Restore scheduled for the next start" )
                     : tr( "This backup can't be read." ),
