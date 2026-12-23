@@ -29,11 +29,14 @@ void callMethodForAllMediaPlayerAvailableServices( const QString& method )
     {
         if ( name.contains( "org.mpris.MediaPlayer2" ) )
         {
-            QDBusInterface iface( name,
-                                  "/org/mpris/MediaPlayer2",
-                                  "org.mpris.MediaPlayer2.Player",
-                                  QDBusConnection::sessionBus() );
-            iface.call( method );
+            // Not waiting for the answer: a player that hangs would freeze
+            // the overlay.
+            QDBusConnection::sessionBus().call(
+                QDBusMessage::createMethodCall( name,
+                                                "/org/mpris/MediaPlayer2",
+                                                "org.mpris.MediaPlayer2.Player",
+                                                method ),
+                QDBus::NoBlock );
         }
     }
 }
