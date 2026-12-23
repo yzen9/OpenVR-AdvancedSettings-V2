@@ -1,0 +1,228 @@
+// One test per bug that was found in an audit or reported by a user, so that
+// it can't come back unnoticed. Nothing here needs SteamVR.
+#include <QTemporaryDir>
+#include <QtTest>
+#include <cmath>
+#include <limits>
+
+#include "../../src/settings/settings.h"
+#include "../../src/tabcontrollers/ChaperoneProfile.h"
+#include "../../src/utils/ChaperoneDimmer.h"
+#include "../../src/utils/ChaperoneUtils.h"
+
+using namespace advsettings;
+
+namespace
+{
+// Four walls of a room, half a side long in every direction.
+std::vector<vr::HmdQuad_t> room( float half )
+{
+    const float x[4] = { -half, half, half, -half };
+    const float z[4] = { -half, -half, half, half };
+    std::vector<vr::HmdQuad_t> quads( 4 );
+    for ( std::size_t i = 0; i < 4; ++i )
+    {
+        const auto n = ( i + 1 ) % 4;
+        quads[i].vCorners[0] = { { x[i], 0.0f, z[i] } };
+        quads[i].vCorners[1] = { { x[i], 2.4f, z[i] } };
+        quads[i].vCorners[2] = { { x[n], 2.4f, z[n] } };
+        quads[i].vCorners[3] = { { x[n], 0.0f, z[n] } };
+    }
+    return quads;
+}
+
+vr::HmdMatrix34_t pose( float x, float y, float z )
+{
+    return { { { 1, 0, 0, x }, { 0, 1, 0, y }, { 0, 0, 1, z } } };
+}
+
+ChaperoneProfile geometryProfile( const std::vector<vr::HmdQuad_t>& quads )
+{
+    ChaperoneProfile p;
+    p.profileName = "Room";
+    p.includesChaperoneGeometry = true;
+    p.chaperoneGeometryQuads = quads;
+    p.standingCenter = pose( 0.5f, 1.0f, -0.25f );
+    p.playSpaceAreaX = 3.0f;
+    p.playSpaceAreaZ = 2.0f;
+    p.includesFadeDistance = true;
+    p.fadeDistance = 0.9f;
+    return p;
+}
+
+ChaperoneProfile reload( const ChaperoneProfile& p )
+{
+    auto data = p.saveSettings();
+    ChaperoneProfile out;
+    out.loadSettings( data );
+    return out;
+}
+
+void compareGeometry( const ChaperoneProfile& actual,
+                      const ChaperoneProfile& expected )
+{
+    QVERIFY( actual.includesChaperoneGeometry );
+    QCOMPARE( actual.chaperoneGeometryQuads.size(),
+              expected.chaperoneGeometryQuads.size() );
+    QCOMPARE( actual.chaperoneGeometryQuads.back().vCorners[0].v[0],
+              expected.chaperoneGeometryQuads.back().vCorners[0].v[0] );
+    QCOMPARE( actual.standingCenter.m[0][0], 1.0f );
+    QCOMPARE( actual.standingCenter.m[1][3], 1.0f );
+    QCOMPARE( actual.playSpaceAreaX, 3.0f );
+    QCOMPARE( actual.playSpaceAreaZ, 2.0f );
+    QCOMPARE( actual.fadeDistance, 0.9f );
+}
+} // namespace
+
+class TestRegressions : public QObject
+{
+    Q_OBJECT
+
+private:
+    QTemporaryDir m_config;
+
+private slots:
+    void initTestCase()
+    {
+        // Settings go to a throw-away folder, never the user's real file.
+        QVERIFY( m_config.isValid() );
+        qputenv( "XDG_CONFIG_HOME", m_config.path().toUtf8() );
+        qputenv( "HOME", m_config.path().toUtf8() );
+    }
+
+    // ------------------------------------------------- chaperone profiles
+    void chaperoneProfileKeepsItsGeometry()
+    {
+        const auto p = geometryProfile( room( 1.5f ) );
+        compareGeometry( reload( p ), p );
+    }
+
+    // Up to 2.1.0, saving over an existing profile wrote the walls of both
+    // rooms but the count of the new one, and everything after them was read
+    // from the wrong place.
+    void chaperoneProfileSavedTwiceBefore220IsRepaired()
+    {
+        const auto expected = geometryProfile( room( 1.5f ) );
+        auto damaged = expected;
+        const auto old = room( 9.0f );
+        damaged.chaperoneGeometryQuads.insert(
+            damaged.chaperoneGeometryQuads.end(), old.begin(), old.end() );
+
+        auto good = damaged.saveSettings();
+        settings::SettingsObjectData data;
+        data.addValue( good.getNextValueOrDefault( "" ) );
+        good.getNextValueOrDefault( 0 );
+        data.addValue( 4 );
+        while ( good.hasValuesOfType<bool>() )
+        {
+            data.addValue( good.getNextValueOrDefault( false ) );
+        }
+        while ( good.hasValuesOfType<int>() )
+        {
+            data.addValue( good.getNextValueOrDefault( 0 ) );
+        }
+        while ( good.hasValuesOfType<double>() )
+        {
+            data.addValue( good.getNextValueOrDefault( 0.0 ) );
+        }
+
+        ChaperoneProfile loaded;
+        loaded.loadSettings( data );
+        compareGeometry( loaded, expected );
+    }
+
+    void chaperoneGeometryThatWouldBreakTheRoomIsRefused()
+    {
+        QVERIFY( geometryProfile( room( 1.5f ) ).hasUsableGeometry() );
+        QVERIFY( !geometryProfile( {} ).hasUsableGeometry() );
+        // All walls in one point
+        QVERIFY( !geometryProfile( room( 0.0f ) ).hasUsableGeometry() );
+
+        auto zeroPose = geometryProfile( room( 1.5f ) );
+        zeroPose.standingCenter = {};
+        QVERIFY( !zeroPose.hasUsableGeometry() );
+
+        auto notFinite = geometryProfile( room( 1.5f ) );
+        notFinite.chaperoneGeometryQuads[2].vCorners[1].v[0]
+            = std::numeric_limits<float>::quiet_NaN();
+        QVERIFY( !notFinite.hasUsableGeometry() );
+
+        auto badArea = geometryProfile( room( 1.5f ) );
+        badArea.playSpaceAreaX = std::numeric_limits<float>::infinity();
+        QVERIFY( !badArea.hasUsableGeometry() );
+    }
+
+    // -------------------------------------------------- chaperone distance
+    // A wall without length gives no distance; the others must still count.
+    void nearestWallIgnoresWallsWithoutLength()
+    {
+        const float nan = std::numeric_limits<float>::quiet_NaN();
+        const auto quad = []( float distance )
+        {
+            utils::ChaperoneQuadData q{};
+            q.distance = distance;
+            return q;
+        };
+        QCOMPARE( utils::nearestQuad( { quad( nan ), quad( 0.4f ), quad( 2 ) } )
+                      .distance,
+                  0.4f );
+        QCOMPARE( utils::nearestQuad( { quad( 2 ), quad( 0.4f ), quad( nan ) } )
+                      .distance,
+                  0.4f );
+        QCOMPARE( utils::nearestQuad( { quad( 2 ), quad( nan ), quad( 0.4f ) } )
+                      .distance,
+                  0.4f );
+        QVERIFY( std::isnan( utils::nearestQuad( { quad( nan ) } ).distance ) );
+        QVERIFY( std::isnan( utils::nearestQuad( {} ).distance ) );
+    }
+
+    // ------------------------------------------------------- dim height
+    void dimmingFadesFromTheUsersDistanceAndRestoresIt()
+    {
+        using namespace std::chrono_literals;
+        const utils::ChaperoneDimmer::Clock::time_point start{};
+        utils::ChaperoneDimmer dimmer;
+
+        // Standing: nothing to do
+        QVERIFY( !dimmer.updateHeadHeight( 1.7f, 0.5f, 1.2f, start ) );
+        QVERIFY( !dimmer.isActive() );
+        QVERIFY( !dimmer.fade( start ) );
+
+        // Lying down: full distance for five seconds, gone after ten
+        QVERIFY( !dimmer.updateHeadHeight( 0.3f, 0.5f, 1.2f, start ) );
+        QVERIFY( dimmer.isActive() );
+        QCOMPARE( dimmer.userFadeDistance(), 1.2f );
+        QCOMPARE( dimmer.fade( start + 1s ).value(), 1.2f );
+        QCOMPARE( dimmer.fade( start + 7500ms ).value(), 0.6f );
+        QCOMPARE( dimmer.fade( start + 11s ).value(), 0.0f );
+        QVERIFY( !dimmer.fade( start + 12s ) );
+
+        // The faded value must not become the user's value
+        QVERIFY( !dimmer.updateHeadHeight( 0.3f, 0.5f, 0.0f, start + 12s ) );
+
+        // Standing up again
+        QCOMPARE(
+            dimmer.updateHeadHeight( 1.7f, 0.5f, 0.0f, start + 13s ).value(),
+            1.2f );
+        QVERIFY( !dimmer.isActive() );
+    }
+
+    void dimmingRestoresTheDistanceWhenItIsSwitchedOff()
+    {
+        const utils::ChaperoneDimmer::Clock::time_point start{};
+        utils::ChaperoneDimmer dimmer;
+        dimmer.updateHeadHeight( 0.3f, 0.5f, 1.2f, start );
+        // Dim height set to 0 while lying down
+        QCOMPARE( dimmer.updateHeadHeight( 0.3f, 0.0f, 0.1f, start ).value(),
+                  1.2f );
+
+        // Application closed while lying down
+        dimmer.updateHeadHeight( 0.3f, 0.5f, 1.2f, start );
+        dimmer.setUserFadeDistance( 0.8f );
+        QCOMPARE( dimmer.stop().value(), 0.8f );
+        QVERIFY( !dimmer.stop() );
+    }
+};
+
+QTEST_GUILESS_MAIN( TestRegressions )
+#include "tst_regressions.moc"

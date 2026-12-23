@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QDebug>
+#include <atomic>
 #include <map>
 #include <memory>
 #include <chrono>
@@ -10,8 +11,10 @@
 #include <openvr.h>
 #include <cmath>
 #include "../utils/FrameRateUtils.h"
+#include "../utils/ChaperoneDimmer.h"
 #include "../utils/ChaperoneUtils.h"
 #include "../settings/settings_object.h"
+#include "ChaperoneProfile.h"
 #include "MoveCenterTabController.h"
 #include "../openvr/ovr_overlay_wrapper.h"
 #include "../openvr/ovr_settings_wrapper.h"
@@ -24,266 +27,6 @@ namespace advsettings
 {
 // forward declaration
 class OverlayController;
-
-struct ChaperoneProfile : settings::ISettingsObject
-{
-    std::string profileName;
-
-    bool includesChaperoneGeometry = false;
-    // Upper bound on saved chaperone quads, This is an insane amount mainly
-    // just exists to trigger a sanity check
-    static constexpr std::size_t k_maxChaperoneQuads = 32768;
-
-    unsigned chaperoneGeometryQuadCount = 0;
-    std::vector<vr::HmdQuad_t> chaperoneGeometryQuads;
-    vr::HmdMatrix34_t standingCenter;
-    float playSpaceAreaX = 0.0f;
-    float playSpaceAreaZ = 0.0f;
-    bool includesVisibility = false;
-    float visibility = 0.6f;
-
-    bool includesFadeDistance = false;
-    float fadeDistance = 0.7f;
-
-    bool includesCenterMarker = false;
-    bool centerMarker = false;
-
-    bool includesPlaySpaceMarker = false;
-    bool playSpaceMarker = false;
-
-    bool includesFloorBoundsMarker = false;
-    bool floorBoundsMarker = false;
-
-    bool includesBoundsColor = false;
-    int boundsColor[3] = { 0, 0, 0 };
-
-    bool includesChaperoneStyle = false;
-    int chaperoneStyle = 0;
-
-    bool includesForceBounds = false;
-    bool forceBounds = false;
-
-    bool includesProximityWarningSettings = false;
-    bool enableChaperoneSwitchToBeginner = false;
-    float chaperoneSwitchToBeginnerDistance = 0.0f;
-    bool enableChaperoneHapticFeedback = false;
-    float chaperoneHapticFeedbackDistance = 0.0f;
-    bool enableChaperoneAlarmSound = false;
-    bool chaperoneAlarmSoundLooping = true;
-    bool chaperoneAlarmSoundAdjustVolume = false;
-    float chaperoneAlarmSoundDistance = 0.0f;
-    bool enableChaperoneShowDashboard = false;
-    float chaperoneShowDashboardDistance = 0.0f;
-    bool centerMarkerNew = false;
-    float chaperoneDimHeight = 0.0f;
-
-    virtual settings::SettingsObjectData saveSettings() const override
-    {
-        settings::SettingsObjectData o;
-
-        o.addValue( profileName );
-
-        o.addValue( includesChaperoneGeometry );
-        o.addValue( static_cast<int>( chaperoneGeometryQuadCount ) );
-
-        const auto chaperoneGeometryQuadsValid = chaperoneGeometryQuadCount > 0;
-        o.addValue( chaperoneGeometryQuadsValid );
-
-        if ( chaperoneGeometryQuadsValid )
-        {
-            for ( auto& arrayMember : chaperoneGeometryQuads )
-            {
-                for ( auto& corner : arrayMember.vCorners )
-                {
-                    for ( auto& vector : corner.v )
-                    {
-                        o.addValue( static_cast<double>( vector ) );
-                    }
-                }
-            }
-        }
-
-        for ( int i = 0; i < 3; ++i )
-        {
-            for ( int j = 0; j < 4; ++j )
-            {
-                o.addValue( static_cast<double>( standingCenter.m[i][j] ) );
-            }
-        }
-
-        o.addValue( static_cast<double>( playSpaceAreaX ) );
-        o.addValue( static_cast<double>( playSpaceAreaZ ) );
-
-        o.addValue( includesVisibility );
-        o.addValue( static_cast<double>( visibility ) );
-
-        o.addValue( includesFadeDistance );
-        o.addValue( static_cast<double>( fadeDistance ) );
-
-        o.addValue( includesCenterMarker );
-        o.addValue( centerMarker );
-
-        o.addValue( includesPlaySpaceMarker );
-        o.addValue( playSpaceMarker );
-
-        o.addValue( includesFloorBoundsMarker );
-        o.addValue( floorBoundsMarker );
-
-        o.addValue( includesBoundsColor );
-
-        for ( const auto& c : boundsColor )
-        {
-            o.addValue( c );
-        }
-
-        o.addValue( includesChaperoneStyle );
-        o.addValue( chaperoneStyle );
-
-        o.addValue( includesForceBounds );
-        o.addValue( forceBounds );
-
-        o.addValue( includesProximityWarningSettings );
-        o.addValue( enableChaperoneSwitchToBeginner );
-        o.addValue( static_cast<double>( chaperoneSwitchToBeginnerDistance ) );
-        o.addValue( enableChaperoneHapticFeedback );
-        o.addValue( static_cast<double>( chaperoneHapticFeedbackDistance ) );
-        o.addValue( enableChaperoneAlarmSound );
-        o.addValue( chaperoneAlarmSoundLooping );
-        o.addValue( chaperoneAlarmSoundAdjustVolume );
-        o.addValue( static_cast<double>( chaperoneAlarmSoundDistance ) );
-        o.addValue( enableChaperoneShowDashboard );
-        o.addValue( static_cast<double>( chaperoneShowDashboardDistance ) );
-        o.addValue( centerMarkerNew );
-        o.addValue( static_cast<double>( chaperoneDimHeight ) );
-
-        return o;
-    }
-
-    virtual void loadSettings( settings::SettingsObjectData& obj ) override
-    {
-        profileName = obj.getNextValueOrDefault( "" );
-
-        includesChaperoneGeometry = obj.getNextValueOrDefault( false );
-        const int savedQuadCount = obj.getNextValueOrDefault( 0 );
-
-        const auto chaperoneGeometryQuadsValid
-            = obj.getNextValueOrDefault( false );
-
-        chaperoneGeometryQuads.clear();
-        chaperoneGeometryQuadCount = 0;
-
-        //basic check against data corruption
-        if ( chaperoneGeometryQuadsValid )
-        {
-            constexpr std::size_t k_doublesPerQuad = 4 * 3;
-            const auto quadsAvailable
-                = obj.remainingValuesOfType<double>() / k_doublesPerQuad;
-
-            if ( savedQuadCount > 0
-                 && static_cast<std::size_t>( savedQuadCount )
-                        <= k_maxChaperoneQuads
-                 && static_cast<std::size_t>( savedQuadCount )
-                        <= quadsAvailable )
-            {
-                chaperoneGeometryQuads.resize(
-                    static_cast<std::size_t>( savedQuadCount ) );
-
-                for ( auto& arrayMember : chaperoneGeometryQuads )
-                {
-                    for ( auto& corner : arrayMember.vCorners )
-                    {
-                        for ( auto& vector : corner.v )
-                        {
-                            vector = static_cast<float>(
-                                obj.getNextValueOrDefault( 0.0 ) );
-                        }
-                    }
-                }
-                chaperoneGeometryQuadCount
-                    = static_cast<unsigned>( chaperoneGeometryQuads.size() );
-            }
-            else
-            {
-                qWarning() << "Chaperone profile" << profileName.c_str()
-                           << "has invalid geometry: saved quad count"
-                           << savedQuadCount << "(max" << k_maxChaperoneQuads
-                           << ", data for" << quadsAvailable
-                           << "). Geometry will be ignored.";
-            }
-        }
-
-        if ( includesChaperoneGeometry && chaperoneGeometryQuads.empty() )
-        {
-            qWarning() << "Chaperone profile" << profileName.c_str()
-                       << "has no usable geometry; disabling geometry for it.";
-            includesChaperoneGeometry = false;
-        }
-
-        for ( int i = 0; i < 3; ++i )
-        {
-            for ( int j = 0; j < 4; ++j )
-            {
-                standingCenter.m[i][j]
-                    = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-            }
-        }
-
-        playSpaceAreaX = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-        playSpaceAreaZ = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-
-        includesVisibility = obj.getNextValueOrDefault( false );
-        visibility = static_cast<float>( obj.getNextValueOrDefault( 0.6 ) );
-
-        includesFadeDistance = obj.getNextValueOrDefault( false );
-        fadeDistance = static_cast<float>( obj.getNextValueOrDefault( 0.7 ) );
-
-        includesCenterMarker = obj.getNextValueOrDefault( false );
-        centerMarker = obj.getNextValueOrDefault( false );
-
-        includesPlaySpaceMarker = obj.getNextValueOrDefault( false );
-        playSpaceMarker = obj.getNextValueOrDefault( false );
-
-        includesFloorBoundsMarker = obj.getNextValueOrDefault( false );
-        floorBoundsMarker = obj.getNextValueOrDefault( false );
-
-        includesBoundsColor = obj.getNextValueOrDefault( false );
-
-        for ( auto& c : boundsColor )
-        {
-            c = obj.getNextValueOrDefault( 0 );
-        }
-
-        includesChaperoneStyle = obj.getNextValueOrDefault( false );
-        chaperoneStyle = obj.getNextValueOrDefault( 0 );
-
-        includesForceBounds = obj.getNextValueOrDefault( false );
-        forceBounds = obj.getNextValueOrDefault( false );
-
-        includesProximityWarningSettings = obj.getNextValueOrDefault( false );
-        enableChaperoneSwitchToBeginner = obj.getNextValueOrDefault( false );
-        chaperoneSwitchToBeginnerDistance
-            = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-        enableChaperoneHapticFeedback = obj.getNextValueOrDefault( false );
-        chaperoneHapticFeedbackDistance
-            = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-        enableChaperoneAlarmSound = obj.getNextValueOrDefault( false );
-        chaperoneAlarmSoundLooping = obj.getNextValueOrDefault( true );
-        chaperoneAlarmSoundAdjustVolume = obj.getNextValueOrDefault( false );
-        chaperoneAlarmSoundDistance
-            = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-        enableChaperoneShowDashboard = obj.getNextValueOrDefault( false );
-        chaperoneShowDashboardDistance
-            = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-        centerMarkerNew = obj.getNextValueOrDefault( false );
-        chaperoneDimHeight
-            = static_cast<float>( obj.getNextValueOrDefault( 0.0 ) );
-    }
-
-    virtual std::string settingsName() const override
-    {
-        return "ChaperoneTabController::ChaperoneProfile";
-    }
-};
 
 class ChaperoneTabController : public QObject
 {
@@ -374,7 +117,8 @@ private:
     bool m_chaperoneSwitchToBeginnerActive = false;
     int32_t m_chaperoneSwitchToBeginnerLastStyle = 0;
 
-    bool m_chaperoneHapticFeedbackActive = false;
+    // Read by the haptic feedback thread
+    std::atomic<bool> m_chaperoneHapticFeedbackActive = false;
     std::thread m_chaperoneHapticFeedbackThread;
 
     bool m_chaperoneAlarmSoundActive = false;
@@ -422,9 +166,8 @@ private:
     int m_rotationCurrent = 0;
     bool m_centerMarkerOverlayIsInit = false;
 
-    bool m_dimmingActive = false;
-    std::optional<std::chrono::steady_clock::time_point>
-        m_dimNotificationTimestamp;
+    utils::ChaperoneDimmer m_dimmer;
+    void writeFadeDistance( float value );
 
     vr::ETrackingUniverseOrigin m_trackingUniverse
         = vr::TrackingUniverseRawAndUncalibrated;
@@ -562,6 +305,8 @@ public slots:
     void shutdown();
 
 signals:
+    // Shown as a toast. Severity: 0 info, 1 success, 2 warning, 3 error.
+    void notify( QString message, int severity );
     void boundsVisibilityChanged( float value );
     void fadeDistanceChanged( float value );
     void heightChanged( float value );

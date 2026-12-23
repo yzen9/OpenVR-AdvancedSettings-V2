@@ -363,6 +363,10 @@ Rectangle {
         function onNotify(message, severity) { root.toast(message, severity) }
     }
     Connections {
+        target: ChaperoneTabController
+        function onNotify(message, severity) { root.toast(message, severity) }
+    }
+    Connections {
         target: VRChatTabController
         function onNotify(message, severity) { root.toast(message, severity) }
     }

@@ -114,6 +114,7 @@ set(HEADERS
     src/settings/internal/settings_object_data.h
     src/settings/internal/specific_setting_value.h
     src/tabcontrollers/AudioTabController.h
+    src/tabcontrollers/ChaperoneProfile.h
     src/tabcontrollers/ChaperoneTabController.h
     src/tabcontrollers/FixFloorTabController.h
     src/tabcontrollers/MoveCenterTabController.h
@@ -128,6 +129,7 @@ set(HEADERS
     src/tabcontrollers/DiagnosticsTabController.h
     src/tabcontrollers/ProfilesTabController.h
     src/tabcontrollers/VRChatTabController.h
+    src/utils/ChaperoneDimmer.h
     src/utils/ChaperoneUtils.h
     src/utils/crash_handler.h
     src/utils/FrameRateUtils.h
@@ -960,6 +962,26 @@ if (OVRAS_BUILD_TESTS)
     # qt_add_executable makes Windows GUI programs, whose output is lost
     set_target_properties(tst_vrchat_performance PROPERTIES WIN32_EXECUTABLE FALSE)
     add_test(NAME tst_vrchat_performance COMMAND tst_vrchat_performance)
+
+    # Bugs that were fixed once and must stay fixed
+    qt_add_executable(tst_regressions
+        test/regressions/tst_regressions.cpp
+        src/settings/settings.cpp
+        src/settings/settings_maintenance.cpp
+        src/settings/settings_object.cpp
+        src/utils/ChaperoneUtils.cpp
+    )
+    target_include_directories(tst_regressions SYSTEM PRIVATE
+        third-party/openvr/headers ${Vulkan_INCLUDE_DIR})
+    target_compile_definitions(tst_regressions PRIVATE
+        APPLICATION_VERSION=\"${PROJECT_VERSION}\"
+        APPLICATION_COMMIT=\"${OVRAS_GIT_COMMIT}\")
+    target_link_libraries(tst_regressions PRIVATE
+        Qt::Core Qt::Gui Qt::GuiPrivate Qt::Qml Qt::Quick Qt::Widgets
+        Qt::Multimedia Qt::Test openvr_api)
+    set_target_properties(tst_regressions PROPERTIES WIN32_EXECUTABLE FALSE)
+    add_test(NAME tst_regressions COMMAND tst_regressions)
+
     set_tests_properties(tst_v2logic PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif ()

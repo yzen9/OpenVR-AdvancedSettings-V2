@@ -250,25 +250,11 @@ void ChaperoneTabController::eventLoopTick(
         checkCenterMarkerOverlayRotationCount();
     }
 
-    if ( m_dimmingActive && m_dimNotificationTimestamp )
+    // Originally this used opacity, but steam will override that it seems
+    if ( const auto fade
+         = m_dimmer.fade( utils::ChaperoneDimmer::Clock::now() ) )
     {
-        auto count = std::chrono::duration_cast<std::chrono::milliseconds>(
-                         std::chrono::steady_clock::now()
-                         - *m_dimNotificationTimestamp )
-                         .count();
-        if ( count > 10000 )
-        {
-            m_dimNotificationTimestamp.reset();
-            setFadeDistance( 0.0f, true );
-        }
-        else
-        {
-            float pct = std::min(
-                1.0f, 2.0f - static_cast<float>( count ) / 5000.0f );
-            // Originally this used opacity, but steam will override that it
-            // seems
-            setFadeDistance( pct * 0.4f, true );
-        }
+        writeFadeDistance( *fade );
     }
 
     if ( devicePoses )
@@ -300,25 +286,13 @@ void ChaperoneTabController::eventLoopTick(
             {
                 minDistance = distanceHmd.distance;
             }
-            if ( chaperoneDimHeight() > 0.0f )
+            if ( const auto restored = m_dimmer.updateHeadHeight(
+                     poseHmd.mDeviceToAbsoluteTracking.m[1][3],
+                     chaperoneDimHeight(),
+                     m_fadeDistance,
+                     utils::ChaperoneDimmer::Clock::now() ) )
             {
-                // Both of these only activate on state changes (e.g. when first
-                // going above/below chaperoneDimHeight())
-                if ( !m_dimmingActive
-                     && poseHmd.mDeviceToAbsoluteTracking.m[1][3]
-                            < chaperoneDimHeight() )
-                {
-                    m_dimmingActive = true;
-                    m_dimNotificationTimestamp.emplace(
-                        std::chrono::steady_clock::now() );
-                }
-                else if ( m_dimmingActive
-                          && poseHmd.mDeviceToAbsoluteTracking.m[1][3]
-                                 >= chaperoneDimHeight() )
-                {
-                    m_dimmingActive = false;
-                    setFadeDistance( 0.4f, true );
-                }
+                setFadeDistance( *restored, true );
             }
         }
         auto leftIndex = vr::VRSystem()->GetTrackedDeviceIndexForControllerRole(
@@ -403,6 +377,11 @@ void ChaperoneTabController::setBoundsVisibility( float value, bool notify )
 
 float ChaperoneTabController::fadeDistance()
 {
+    // SteamVR holds the dimmed distance, not the one the user chose
+    if ( m_dimmer.isActive() )
+    {
+        return m_dimmer.userFadeDistance();
+    }
     std::pair<ovr_settings_wrapper::SettingsError, float> p
         = ovr_settings_wrapper::getFloat(
             vr::k_pch_CollisionBounds_Section,
@@ -415,7 +394,7 @@ float ChaperoneTabController::fadeDistance()
     return m_fadeDistance;
 }
 
-void ChaperoneTabController::setFadeDistance( float value, bool notify )
+void ChaperoneTabController::writeFadeDistance( float value )
 {
     if ( fabs( static_cast<double>( m_fadeDistance - value ) ) > 0.005 )
     {
@@ -426,6 +405,20 @@ void ChaperoneTabController::setFadeDistance( float value, bool notify )
             m_fadeDistance,
             "" );
         // On failure do Nothing
+    }
+}
+
+void ChaperoneTabController::setFadeDistance( float value, bool notify )
+{
+    // While dimmed the new distance is applied when dimming ends
+    if ( m_dimmer.isActive() )
+    {
+        m_dimmer.setUserFadeDistance( value );
+        return;
+    }
+    if ( fabs( static_cast<double>( m_fadeDistance - value ) ) > 0.005 )
+    {
+        writeFadeDistance( value );
         if ( notify )
         {
             emit fadeDistanceChanged( m_fadeDistance );
@@ -1180,7 +1173,7 @@ void ChaperoneTabController::setDisableChaperone( bool value, bool notify )
         {
             settings::setSetting(
                 settings::DoubleSetting::CHAPERONE_fadeDistanceRemembered,
-                static_cast<double>( m_fadeDistance ) );
+                static_cast<double>( fadeDistance() ) );
 
             setFadeDistance( 0.0f, true );
         }
@@ -1260,18 +1253,31 @@ void ChaperoneTabController::addChaperoneProfile(
         uint32_t quadCount = 0;
         vr::VRChaperoneSetup()->GetLiveCollisionBoundsInfo( nullptr,
                                                             &quadCount );
-        profile->chaperoneGeometryQuadCount = quadCount;
-        for ( int i = 0; i < static_cast<int>( quadCount ); ++i )
+        // An existing profile is overwritten, not extended
+        profile->chaperoneGeometryQuads.assign( quadCount, vr::HmdQuad_t{} );
+        if ( quadCount > 0 )
         {
-            profile->chaperoneGeometryQuads.emplace_back();
+            vr::VRChaperoneSetup()->GetLiveCollisionBoundsInfo(
+                profile->chaperoneGeometryQuads.data(), &quadCount );
+            // The second call can report fewer quads than the first
+            profile->chaperoneGeometryQuads.resize( std::min<std::size_t>(
+                quadCount, profile->chaperoneGeometryQuads.size() ) );
         }
-
-        vr::VRChaperoneSetup()->GetLiveCollisionBoundsInfo(
-            profile->chaperoneGeometryQuads.data(), &quadCount );
         vr::VRChaperoneSetup()->GetWorkingStandingZeroPoseToRawTrackingPose(
             &profile->standingCenter );
         vr::VRChaperoneSetup()->GetWorkingPlayAreaSize(
             &profile->playSpaceAreaX, &profile->playSpaceAreaZ );
+        if ( !profile->hasUsableGeometry() )
+        {
+            qWarning() << "SteamVR returned no usable room for chaperone "
+                          "profile"
+                       << profile->profileName.c_str();
+            profile->includesChaperoneGeometry = false;
+            emit notify(
+                tr( "SteamVR has no room setup to save. The profile was saved "
+                    "without the chaperone geometry." ),
+                2 );
+        }
     }
     profile->includesVisibility = includeVisbility;
     if ( includeVisbility )
@@ -1281,7 +1287,7 @@ void ChaperoneTabController::addChaperoneProfile(
     profile->includesFadeDistance = includeFadeDistance;
     if ( includeFadeDistance )
     {
-        profile->fadeDistance = m_fadeDistance;
+        profile->fadeDistance = fadeDistance();
         profile->chaperoneDimHeight = chaperoneDimHeight();
     }
     profile->includesCenterMarker = includeCenterMarker;
@@ -1351,8 +1357,17 @@ void ChaperoneTabController::applyChaperoneProfile( unsigned index )
     if ( index < chaperoneProfiles.size() )
     {
         auto& profile = chaperoneProfiles[index];
-        if ( profile.includesChaperoneGeometry
-             && !profile.chaperoneGeometryQuads.empty() )
+        if ( profile.includesChaperoneGeometry && !profile.hasUsableGeometry() )
+        {
+            qWarning() << "Chaperone profile" << profile.profileName.c_str()
+                       << "has damaged geometry; keeping the current room.";
+            emit notify(
+                tr( "The room saved in \"%1\" is damaged and was not "
+                    "applied. Save the profile again." )
+                    .arg( QString::fromStdString( profile.profileName ) ),
+                3 );
+        }
+        else if ( profile.includesChaperoneGeometry )
         {
             qInfo() << "Applying chaperone profile"
                     << profile.profileName.c_str() << "with"
@@ -1728,6 +1743,10 @@ void ChaperoneTabController::shutdown()
          && m_chaperoneSwitchToBeginnerActive )
     {
         setCollisionBoundStyle( m_chaperoneSwitchToBeginnerLastStyle, false );
+    }
+    if ( const auto restored = m_dimmer.stop() )
+    {
+        writeFadeDistance( *restored );
     }
 }
 
