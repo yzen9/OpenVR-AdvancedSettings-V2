@@ -25,6 +25,26 @@ struct ChaperoneQuadData
     }
 };
 
+// The wall closest to the point the distances were computed for. Walls without
+// length have no distance and are ignored; the distance is NaN when no wall has
+// one.
+inline ChaperoneQuadData
+    nearestQuad( const std::vector<ChaperoneQuadData>& distances )
+{
+    ChaperoneQuadData nearest{};
+    nearest.distance = NAN;
+    for ( const auto& quad : distances )
+    {
+        if ( !std::isnan( quad.distance )
+             && ( std::isnan( nearest.distance )
+                  || quad.distance < nearest.distance ) )
+        {
+            nearest = quad;
+        }
+    }
+    return nearest;
+}
+
 class ChaperoneUtils
 {
 private:
@@ -74,22 +94,7 @@ public:
     ChaperoneQuadData getDistanceToChaperone( const vr::HmdVector3_t& point,
                                               bool doLock = false )
     {
-        auto distances = getDistancesToChaperone( point, doLock );
-        if ( distances.empty() )
-        {
-            ChaperoneQuadData ret;
-            ret.distance = NAN;
-            return ret;
-        }
-
-        return *std::min_element(
-            distances.begin(),
-            distances.end(),
-            []( const ChaperoneQuadData& quadA, const ChaperoneQuadData& quadB )
-            {
-                return std::isnan( quadA.distance )
-                       || ( quadA.distance < quadB.distance );
-            } );
+        return nearestQuad( getDistancesToChaperone( point, doLock ) );
     }
 };
 
