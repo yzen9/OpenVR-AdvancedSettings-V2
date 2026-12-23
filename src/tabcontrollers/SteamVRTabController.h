@@ -5,10 +5,8 @@
 #include "../utils/FrameRateUtils.h"
 #include "../openvr/ovr_settings_wrapper.h"
 #include "../openvr/ovr_application_wrapper.h"
-#include "../openvr/lh_console_util.h"
 #include <QStringListModel>
 #include <QTableWidget>
-#include "../openvr/lh_console_util.h"
 #include <QDir>
 #include "../openvr/ovr_system_wrapper.h"
 #include "../application_strings.h"
@@ -154,10 +152,6 @@ public:
     bool m_adjustBinding = true;
     void getBindingUrlReq( BindingRequest req );
     void getBindingDataReq( std::string steamURL, BindingRequest req );
-    bool customBindExists( std::string appID = "",
-                           std::string sceneAppID = "",
-                           std::string ctrl = "" );
-    bool defBindExists( std::string appID = "", std::string ctrl = "" );
     //    void setCustomBind( std::string appID,
     //                        std::string sceneAppID = "",
     //                        std::string ctrl = "" );

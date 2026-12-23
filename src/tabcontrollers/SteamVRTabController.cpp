@@ -34,6 +34,19 @@ namespace advsettings
 {
 void SteamVRTabController::initStage1()
 {
+    connect( &m_webSocket,
+             &QWebSocket::connected,
+             this,
+             &SteamVRTabController::onConnected );
+    connect( &m_webSocket,
+             &QWebSocket::disconnected,
+             this,
+             &SteamVRTabController::onDisconnect );
+    connect( &m_webSocket,
+             &QWebSocket::textMessageReceived,
+             this,
+             &SteamVRTabController::onMsgRec );
+
     dashboardLoopTick();
 }
 
@@ -620,19 +633,6 @@ Q_INVOKABLE void SteamVRTabController::pairDevice( QString sn )
         QByteArray(
             "http://localhost:27062/lighthouse/webinterface/pairing.html" ) );
     m_webSocket.open( req );
-    connect( &m_webSocket,
-             &QWebSocket::connected,
-             this,
-             &SteamVRTabController::onConnected );
-    connect( &m_webSocket,
-             &QWebSocket::disconnected,
-             this,
-             &SteamVRTabController::onDisconnect );
-    connect( &m_webSocket,
-             &QWebSocket::textMessageReceived,
-             this,
-             &SteamVRTabController::onMsgRec );
-    return;
 }
 bool SteamVRTabController::isSteamVRTracked( QString sn )
 {
@@ -929,52 +929,6 @@ bool SteamVRTabController::saveBind( std::string appID,
                        + "Binding File saved at:"
                 << absPath.toStdString();
         qInfo() << qba.constData();
-        return true;
-    }
-    return false;
-}
-
-bool SteamVRTabController::customBindExists( std::string appID,
-                                             std::string sceneAppID,
-                                             std::string ctrl )
-{
-    if ( appID == "" )
-    {
-        appID = m_lastAppID;
-    }
-    if ( sceneAppID == "" )
-    {
-        sceneAppID = ovr_application_wrapper::getSceneAppID();
-    }
-    if ( ctrl == "" )
-    {
-        ctrl = ovr_system_wrapper::getControllerName();
-    }
-    QFileInfo fi( QString::fromStdString(
-        settings::initializeAndGetSettingsPath() + "ovl" + appID + "scene"
-        + sceneAppID + "ctrl" + ctrl + ".json" ) );
-    if ( fi.exists() )
-    {
-        return true;
-    }
-    return false;
-}
-
-bool SteamVRTabController::defBindExists( std::string appID, std::string ctrl )
-{
-    if ( appID == "" )
-    {
-        appID = m_lastAppID;
-    }
-    if ( ctrl == "" )
-    {
-        ctrl = ovr_system_wrapper::getControllerName();
-    }
-    QFileInfo fi( QString::fromStdString(
-        settings::initializeAndGetSettingsPath() + "defovl" + appID + "ctrl"
-        + ctrl + ".json" ) );
-    if ( fi.exists() )
-    {
         return true;
     }
     return false;

@@ -39,7 +39,6 @@ set(SRCS
     src/keyboard_input/keyboard_input.cpp
     src/main.cpp
     src/openvr/ivrinput.cpp
-    src/openvr/lh_console_util.cpp
     src/openvr/openvr_init.cpp
     src/openvr/ovr_application_wrapper.cpp
     src/openvr/ovr_overlay_wrapper.cpp
@@ -99,7 +98,6 @@ set(HEADERS
     src/openvr/ivrinput_action.h
     src/openvr/ivrinput_input_source.h
     src/openvr/ivrinput_manifest.h
-    src/openvr/lh_console_util.h
     src/openvr/openvr_init.h
     src/openvr/ovr_application_wrapper.h
     src/openvr/ovr_overlay_wrapper.h
