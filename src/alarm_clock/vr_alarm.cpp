@@ -1,4 +1,5 @@
 #include "../tabcontrollers/UtilitiesTabController.h"
+#include "alarm_schedule.h"
 #include "vr_alarm.h"
 #include "../openvr/ovr_overlay_wrapper.h"
 #include "../utils/update_rate.h"
@@ -75,6 +76,10 @@ void VrAlarm::eventLoopTick()
     {
         checkAlarmStatus();
     }
+    else
+    {
+        m_lastAlarmCheck = {};
+    }
 }
 
 void VrAlarm::showAlarmNotification()
@@ -106,13 +111,9 @@ void VrAlarm::setAlarmEnabled( const bool enabled )
 
 void VrAlarm::checkAlarmStatus()
 {
-    const auto timeToAlarmActivation = QTime::currentTime().secsTo( m_alarm );
-    // Allow times to be set across the 24:00 hour line.
-    // Setting a timer at 0100 when it's 2359 should not trigger
-    // alarm immediately.
-    const auto secondsOfGracePeriod = 2;
-    const auto activateAlarm = timeToAlarmActivation < secondsOfGracePeriod
-                               && timeToAlarmActivation > 0;
+    const auto now = QDateTime::currentDateTime();
+    const auto activateAlarm = alarmDue( m_lastAlarmCheck, now, m_alarm );
+    m_lastAlarmCheck = now;
     if ( activateAlarm )
     {
         qInfo() << "Alarm fired at " << m_alarm.hour() << ":"
@@ -143,6 +144,7 @@ void VrAlarm::setAlarmTime( const int hour, const int minute, const int second )
     setSetting( IntSetting::UTILITY_alarmSecond, second );
 
     m_alarm.setHMS( hour, minute, second );
+    m_lastAlarmCheck = {};
     emit alarmTimeChanged();
 }
 

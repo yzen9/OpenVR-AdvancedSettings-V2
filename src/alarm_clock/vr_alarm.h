@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QDateTime>
 #include <QTime>
 #include <openvr.h>
 #include <chrono>
@@ -61,6 +62,8 @@ signals:
 
 private:
     QTime m_alarm;
+    // Invalid while the alarm is off
+    QDateTime m_lastAlarmCheck;
     vr::VROverlayHandle_t m_alarmOverlayHandle = 0;
 
     bool m_alarmActive = false;
