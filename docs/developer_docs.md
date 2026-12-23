@@ -17,5 +17,6 @@ For things that don't directly belong a single place in the source code.
    so it must never announce a version that can't be downloaded yet.
 
 CI compares `ver/versioncheck.json` with the latest published release and fails
-while they differ (`.github/scripts/check-announced-version.sh`). The last step
-of the release job is therefore red until step 5 is done.
+while they differ (`.github/scripts/check-announced-version.sh`). The
+"Announced release" job of the `release` branch is therefore red until step 5 is
+done; re-run that job alone afterwards.
