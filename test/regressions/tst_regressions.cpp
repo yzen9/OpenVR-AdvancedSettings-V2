@@ -15,6 +15,7 @@
 #include "../../src/tabcontrollers/ChaperoneProfile.h"
 #include "../../src/tabcontrollers/DiagnosticsTabController.h"
 #include "../../src/tabcontrollers/ProfilesTabController.h"
+#include "../../src/tabcontrollers/audiomanager/AudioManager.h"
 #include "../../src/utils/ChaperoneDimmer.h"
 #include "../../src/utils/ChaperoneUtils.h"
 
@@ -285,6 +286,18 @@ private slots:
                   0.4f );
         QVERIFY( std::isnan( utils::nearestQuad( { quad( nan ) } ).distance ) );
         QVERIFY( std::isnan( utils::nearestQuad( {} ).distance ) );
+    }
+
+    // ------------------------------------------------------------ audio
+    // The index of an unplugged device used to stay on whatever took its place.
+    void unpluggedAudioDeviceHasNoIndex()
+    {
+        const std::vector<AudioDevice> devices{ { "a", "Speakers" },
+                                                { "b", "Headset" } };
+        QCOMPARE( indexOfDevice( devices, "b" ), 1 );
+        QCOMPARE( indexOfDevice( devices, "c" ), -1 );
+        QCOMPARE( indexOfDevice( devices, "" ), -1 );
+        QCOMPARE( indexOfDevice( {}, "a" ), -1 );
     }
 
     // ------------------------------------------------------- dim height

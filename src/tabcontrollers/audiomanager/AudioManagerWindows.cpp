@@ -32,9 +32,15 @@ namespace
 
 AudioManagerWindows::~AudioManagerWindows()
 {
-    std::lock_guard<std::recursive_mutex> lock( _mutex );
+    // init() failed
+    if ( !audioDeviceEnumerator )
+    {
+        return;
+    }
+    // Not under the lock: this waits for running notifications, which take it
     audioDeviceEnumerator->UnregisterEndpointNotificationCallback(
         static_cast<IMMNotificationClient*>( this ) );
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     if ( mirrorAudioEndpointVolume )
     {
         mirrorAudioEndpointVolume->Release();
@@ -73,7 +79,7 @@ void AudioManagerWindows::init( AudioTabController* var_controller )
     playbackAudioDevice = getDefaultPlaybackDevice( audioDeviceEnumerator );
     if ( !playbackAudioDevice )
     {
-        qWarning() << "Could not find a default recording device.";
+        qWarning() << "Could not find a default playback device.";
     }
     micAudioDevice = getDefaultRecordingDevice( audioDeviceEnumerator );
     if ( micAudioDevice )
@@ -155,10 +161,6 @@ void AudioManagerWindows::setMirrorDevice( const std::string& id, bool notify )
     if ( id.empty() )
     {
         deleteMirrorDevice();
-        if ( notify )
-        {
-            controller->onNewMirrorDevice();
-        }
     }
     else
     {
@@ -197,6 +199,7 @@ void AudioManagerWindows::deleteMirrorDevice()
 
 bool AudioManagerWindows::isMirrorValid()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     return mirrorAudioEndpointVolume != nullptr;
 }
 
@@ -222,6 +225,7 @@ std::string AudioManagerWindows::getMirrorDevId()
 
 float AudioManagerWindows::getMirrorVolume()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     float value;
     if ( mirrorAudioEndpointVolume
          && mirrorAudioEndpointVolume->GetMasterVolumeLevelScalar( &value )
@@ -237,6 +241,7 @@ float AudioManagerWindows::getMirrorVolume()
 
 bool AudioManagerWindows::setMirrorVolume( float value )
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     if ( mirrorAudioEndpointVolume )
     {
         if ( mirrorAudioEndpointVolume->SetMasterVolumeLevelScalar( value,
@@ -251,6 +256,7 @@ bool AudioManagerWindows::setMirrorVolume( float value )
 
 bool AudioManagerWindows::getMirrorMuted()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     BOOL value;
     if ( mirrorAudioEndpointVolume
          && mirrorAudioEndpointVolume->GetMute( &value ) >= 0 )
@@ -265,6 +271,7 @@ bool AudioManagerWindows::getMirrorMuted()
 
 bool AudioManagerWindows::setMirrorMuted( bool value )
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     if ( mirrorAudioEndpointVolume )
     {
         if ( mirrorAudioEndpointVolume->SetMute( value, nullptr ) >= 0 )
@@ -277,6 +284,7 @@ bool AudioManagerWindows::setMirrorMuted( bool value )
 
 bool AudioManagerWindows::isMicValid()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     return micAudioEndpointVolume != nullptr;
 }
 
@@ -341,6 +349,7 @@ std::string AudioManagerWindows::getMicDevId()
 
 float AudioManagerWindows::getMicVolume()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     float value;
     if ( micAudioEndpointVolume
          && micAudioEndpointVolume->GetMasterVolumeLevelScalar( &value ) >= 0 )
@@ -355,6 +364,7 @@ float AudioManagerWindows::getMicVolume()
 
 bool AudioManagerWindows::setMicVolume( float value )
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     if ( micAudioEndpointVolume )
     {
         if ( micAudioEndpointVolume->SetMasterVolumeLevelScalar( value,
@@ -369,6 +379,7 @@ bool AudioManagerWindows::setMicVolume( float value )
 
 bool AudioManagerWindows::getMicMuted()
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     BOOL value;
     if ( micAudioEndpointVolume
          && micAudioEndpointVolume->GetMute( &value ) >= 0 )
@@ -383,6 +394,7 @@ bool AudioManagerWindows::getMicMuted()
 
 bool AudioManagerWindows::setMicMuted( bool value )
 {
+    std::lock_guard<std::recursive_mutex> lock( _mutex );
     if ( micAudioEndpointVolume )
     {
         if ( micAudioEndpointVolume->SetMute( value, nullptr ) >= 0 )

@@ -662,7 +662,9 @@ void AudioTabController::setPlaybackDeviceIndex( int index, bool notify )
 
 void AudioTabController::setMirrorDeviceIndex( int index, bool notify )
 {
-    if ( index != m_mirrorDeviceIndex )
+    // An unplugged mirror device has no index but is still set in SteamVR
+    if ( index != m_mirrorDeviceIndex
+         || ( index == -1 && audioManager->isMirrorValid() ) )
     {
         if ( index == -1 )
         {
@@ -754,79 +756,28 @@ void AudioTabController::setMicDeviceIndex( int index, bool notify )
 
 void AudioTabController::findPlaybackDeviceIndex( std::string id, bool notify )
 {
-    int i = 0;
-    bool deviceFound = false;
-    for ( auto d : m_playbackDevices )
+    m_playbackDeviceIndex = indexOfDevice( m_playbackDevices, id );
+    if ( notify )
     {
-        if ( d.id().compare( id ) == 0 )
-        {
-            deviceFound = true;
-            break;
-        }
-        else
-        {
-            ++i;
-        }
-    }
-    if ( deviceFound )
-    {
-        m_playbackDeviceIndex = i;
-        if ( notify )
-        {
-            emit playbackDeviceIndexChanged( i );
-        }
+        emit playbackDeviceIndexChanged( m_playbackDeviceIndex );
     }
 }
 
 void AudioTabController::findMirrorDeviceIndex( std::string id, bool notify )
 {
-    int i = 0;
-    bool deviceFound = false;
-    for ( auto d : m_playbackDevices )
+    m_mirrorDeviceIndex = indexOfDevice( m_playbackDevices, id );
+    if ( notify )
     {
-        if ( d.id().compare( id ) == 0 )
-        {
-            deviceFound = true;
-            break;
-        }
-        else
-        {
-            ++i;
-        }
-    }
-    if ( deviceFound && m_mirrorDeviceIndex != i )
-    {
-        m_mirrorDeviceIndex = i;
-        if ( notify )
-        {
-            emit mirrorDeviceIndexChanged( i );
-        }
+        emit mirrorDeviceIndexChanged( m_mirrorDeviceIndex );
     }
 }
 
 void AudioTabController::findMicDeviceIndex( std::string id, bool notify )
 {
-    int i = 0;
-    bool deviceFound = false;
-    for ( auto d : m_recordingDevices )
+    m_recordingDeviceIndex = indexOfDevice( m_recordingDevices, id );
+    if ( notify )
     {
-        if ( d.id().compare( id ) == 0 )
-        {
-            deviceFound = true;
-            break;
-        }
-        else
-        {
-            ++i;
-        }
-    }
-    if ( deviceFound )
-    {
-        m_recordingDeviceIndex = i;
-        if ( notify )
-        {
-            emit micDeviceIndexChanged( i );
-        }
+        emit micDeviceIndexChanged( m_recordingDeviceIndex );
     }
 }
 

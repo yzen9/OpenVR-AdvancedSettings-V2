@@ -31,6 +31,20 @@ private:
     const std::string m_name;
 };
 
+// -1 when no device has this id, for example because it was unplugged.
+[[nodiscard]] inline int indexOfDevice( const std::vector<AudioDevice>& devices,
+                                        const std::string& id )
+{
+    for ( std::size_t i = 0; i < devices.size(); ++i )
+    {
+        if ( devices[i].id() == id )
+        {
+            return static_cast<int>( i );
+        }
+    }
+    return -1;
+}
+
 class AudioManager
 {
 public:
