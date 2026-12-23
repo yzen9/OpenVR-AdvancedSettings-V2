@@ -2,6 +2,7 @@
 #include <QQuickWindow>
 #include <QtLogging>
 #include <QtDebug>
+#include <limits>
 #include "../overlaycontroller.h"
 #include "../application_strings.h"
 #include "../quaternion/quaternion.h"
@@ -322,16 +323,23 @@ void MoveCenterTabController::outputLogPoses()
     auto rightHand = vr::VRSystem()->GetTrackedDeviceIndexForControllerRole(
         vr::TrackedControllerRole_RightHand );
 
-    vr::HmdMatrix34_t leftHandMatrix
-        = devicePosesStanding[leftHand].mDeviceToAbsoluteTracking;
-    vr::HmdMatrix34_t rightHandMatrix
-        = devicePosesStanding[rightHand].mDeviceToAbsoluteTracking;
-
-    qInfo() << "LEFT Hand Controller Pose (standing universe)";
-    outputLogHmdMatrix( leftHandMatrix );
-
-    qInfo() << "RIGHT Hand Controller Pose (standing universe)";
-    outputLogHmdMatrix( rightHandMatrix );
+    // The index is out of range while a controller is off
+    const auto logHand = [this, &devicePosesStanding]( const char* const title,
+                                                       const uint32_t index )
+    {
+        qInfo() << title;
+        if ( index < vr::k_unMaxTrackedDeviceCount )
+        {
+            outputLogHmdMatrix(
+                devicePosesStanding[index].mDeviceToAbsoluteTracking );
+        }
+        else
+        {
+            qInfo() << "(not connected)";
+        }
+    };
+    logHand( "LEFT Hand Controller Pose (standing universe)", leftHand );
+    logHand( "RIGHT Hand Controller Pose (standing universe)", rightHand );
 
     vr::HmdMatrix34_t standingZero;
     vr::VRChaperoneSetup()->GetWorkingStandingZeroPoseToRawTrackingPose(
@@ -1844,7 +1852,7 @@ void MoveCenterTabController::setBoundsBasisHeight( float newHeight )
 
 float MoveCenterTabController::getBoundsBasisMaxY()
 {
-    float result = FP_NAN;
+    float result = std::numeric_limits<float>::quiet_NaN();
     if ( m_collisionBoundsCountForReset > 0 )
     {
         for ( unsigned b = 0; b < m_collisionBoundsCountForReset; b++ )
@@ -2669,7 +2677,13 @@ void MoveCenterTabController::updateHandDrag()
         if ( abs( diff[0] ) > 100.0 || abs( diff[1] ) > 100.0
              || abs( diff[2] ) > 100.0 )
         {
+            // The jump must not be applied on top of the reset. The drag starts
+            // over with the next update.
             reset();
+            m_velocity[0] = 0.0;
+            m_velocity[1] = 0.0;
+            m_velocity[2] = 0.0;
+            return;
         }
 
         // prevents updating if axis movement is locked
