@@ -11,7 +11,9 @@
 #include <cmath>
 #include <limits>
 
+#include "../../src/alarm_clock/alarm_schedule.h"
 #include "../../src/application_strings.h"
+#include "../../src/keyboard_input/key_scan.h"
 #include "../../src/settings/settings.h"
 #include "../../src/tabcontrollers/ChaperoneProfile.h"
 #include "../../src/tabcontrollers/DiagnosticsTabController.h"
@@ -299,6 +301,62 @@ private slots:
         QCOMPARE( indexOfDevice( devices, "c" ), -1 );
         QCOMPARE( indexOfDevice( devices, "" ), -1 );
         QCOMPARE( indexOfDevice( {}, "a" ), -1 );
+    }
+
+    // ------------------------------------------------------------ alarm
+    void alarmIsNotMissedBetweenTwoChecks()
+    {
+        using alarm_clock::alarmDue;
+        const auto at = []( int day, int h, int m, int s, int ms = 0 )
+        { return QDateTime( QDate( 2026, 3, day ), QTime( h, m, s, ms ) ); };
+        const QTime alarm( 7, 30, 0 );
+
+        QVERIFY(
+            !alarmDue( at( 5, 7, 29, 50 ), at( 5, 7, 29, 59, 999 ), alarm ) );
+        QVERIFY(
+            alarmDue( at( 5, 7, 29, 59, 999 ), at( 5, 7, 30, 0 ), alarm ) );
+        // Checks further apart than a second or two, or a loaded computer
+        QVERIFY( alarmDue( at( 5, 7, 29, 55 ), at( 5, 7, 30, 5 ), alarm ) );
+        // Fires once
+        QVERIFY( !alarmDue( at( 5, 7, 30, 0 ), at( 5, 7, 30, 1 ), alarm ) );
+
+        // Around midnight, on both sides
+        QVERIFY( alarmDue(
+            at( 5, 23, 59, 58 ), at( 6, 0, 0, 1 ), QTime( 0, 0, 0 ) ) );
+        QVERIFY( alarmDue(
+            at( 5, 23, 59, 58 ), at( 6, 0, 0, 1 ), QTime( 23, 59, 59 ) ) );
+        // 01:00 set at 23:59 waits an hour
+        QVERIFY( !alarmDue(
+            at( 5, 23, 59, 58 ), at( 5, 23, 59, 59 ), QTime( 1, 0, 0 ) ) );
+
+        // First check, and a clock that was set back
+        QVERIFY( !alarmDue( QDateTime(), at( 5, 7, 30, 0 ), alarm ) );
+        QVERIFY( !alarmDue( at( 5, 7, 31, 0 ), at( 5, 7, 29, 0 ), alarm ) );
+    }
+
+    // --------------------------------------------------------- keyboard
+    // What VkKeyScanW returns: key in the low byte, modifiers in the high one.
+    void typedCharactersUseTheRightModifiers()
+    {
+        const auto plain = decodeKeyScan( 0x0041, 'a' );
+        QCOMPARE( plain.key, 0x41 );
+        QVERIFY( !plain.shift && !plain.ctrl && !plain.alt );
+
+        // '1' on a French keyboard is Shift and the '1' key
+        const auto shifted = decodeKeyScan( 0x0131, '1' );
+        QCOMPARE( shifted.key, 0x31 );
+        QVERIFY( shifted.shift && !shifted.ctrl && !shifted.alt );
+
+        // AltGr is Ctrl and Alt
+        const auto altGr = decodeKeyScan( 0x0632, '~' );
+        QCOMPARE( altGr.key, 0x32 );
+        QVERIFY( !altGr.shift && altGr.ctrl && altGr.alt );
+
+        // No such character on the layout: letters and digits keep their key
+        QCOMPARE( decodeKeyScan( -1, 'q' ).key, 0x51 );
+        QCOMPARE( decodeKeyScan( -1, '7' ).key, 0x37 );
+        QVERIFY( !decodeKeyScan( -1, 'q' ).shift );
+        QCOMPARE( decodeKeyScan( -1, ';' ).key, 0 );
     }
 
     // ------------------------------------------------------- dim height

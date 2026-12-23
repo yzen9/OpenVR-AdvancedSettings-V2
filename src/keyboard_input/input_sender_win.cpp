@@ -1,4 +1,5 @@
 #include "input_sender.h"
+#include "key_scan.h"
 #include <vector>
 #include <Windows.h>
 #include <cctype>
@@ -6,13 +7,9 @@
 #include <QtDebug>
 #include <QString>
 
+// Characters depend on the keyboard layout, see sendCharacter()
 WORD convertToVirtualKeycode( const Token token )
 {
-    if ( isLiteralKey( token ) )
-    {
-        return static_cast<WORD>( VkKeyScan( static_cast<int>( token ) ) );
-    }
-
     switch ( token )
     {
     case Token::KEY_F1:
@@ -202,8 +199,57 @@ void sendKeyboardInputRaw( std::vector<INPUT> inputs )
     }
 }
 
+// Presses the modifiers the keyboard layout needs for this character, unless
+// they are held already, and releases the ones it pressed.
+void sendCharacter( const char character, const KeyStatus status )
+{
+    static std::vector<WORD> pressedModifiers;
+
+    const auto stroke = decodeKeyScan(
+        VkKeyScanW( static_cast<wchar_t>( character ) ), character );
+    if ( stroke.key == 0 )
+    {
+        qWarning() << "The keyboard layout can't type" << character;
+        return;
+    }
+
+    std::vector<INPUT> inputs;
+    const auto key = static_cast<WORD>( stroke.key );
+    if ( status == KeyStatus::Down )
+    {
+        const auto press = [&inputs]( const bool needed, const WORD modifier )
+        {
+            if ( needed && !( GetAsyncKeyState( modifier ) & 0x8000 ) )
+            {
+                inputs.push_back(
+                    createInputStruct( modifier, KeyStatus::Down ) );
+                pressedModifiers.push_back( modifier );
+            }
+        };
+        press( stroke.shift, VK_SHIFT );
+        press( stroke.ctrl, VK_CONTROL );
+        press( stroke.alt, VK_MENU );
+        inputs.push_back( createInputStruct( key, KeyStatus::Down ) );
+    }
+    else
+    {
+        inputs.push_back( createInputStruct( key, KeyStatus::Up ) );
+        for ( const auto modifier : pressedModifiers )
+        {
+            inputs.push_back( createInputStruct( modifier, KeyStatus::Up ) );
+        }
+        pressedModifiers.clear();
+    }
+    sendKeyboardInputRaw( inputs );
+}
+
 void sendKeyPress( const Token token, const KeyStatus status )
 {
+    if ( isLiteralKey( token ) )
+    {
+        sendCharacter( static_cast<char>( token ), status );
+        return;
+    }
     std::vector<INPUT> v
         = { createInputStruct( convertToVirtualKeycode( token ), status ) };
     sendKeyboardInputRaw( v );

@@ -85,9 +85,11 @@ set(SRCS
 )
 
 set(HEADERS
+    src/alarm_clock/alarm_schedule.h
     src/alarm_clock/vr_alarm.h
     src/application_strings.h
     src/keyboard_input/input_parser.h
+    src/keyboard_input/key_scan.h
     src/keyboard_input/keyboard_input.h
     #TODO, check if we need this
     #src/keyboard_input/keyboard_sender.h
