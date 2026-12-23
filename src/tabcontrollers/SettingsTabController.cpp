@@ -76,7 +76,7 @@ void SettingsTabController::setNativeChaperoneToggle( bool value, bool notify )
         // On Error Do Nothing
         if ( notify )
         {
-            emit nativeChaperoneToggleChanged( !value );
+            emit nativeChaperoneToggleChanged( value );
         }
     }
 }

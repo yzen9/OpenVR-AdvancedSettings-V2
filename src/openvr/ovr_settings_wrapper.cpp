@@ -72,7 +72,6 @@ std::pair<SettingsError, float> getFloat( std::string section,
     vr::EVRSettingsError error;
     value = vr::VRSettings()->GetFloat(
         section.c_str(), settingsKey.c_str(), &error );
-    handleErrors( settingsKey, error, customErrorMsg );
     SettingsError e = handleErrors( settingsKey, error, customErrorMsg );
     std::pair<SettingsError, float> p( e, value );
     return p;
@@ -91,7 +90,6 @@ std::pair<SettingsError, std::string> getString( std::string section,
 
     vr::VRSettings()->GetString(
         section.c_str(), settingsKey.c_str(), cStringOut, bufferMax, &error );
-    handleErrors( settingsKey, error, customErrorMsg );
     std::string value = cStringOut;
     SettingsError e = handleErrors( settingsKey, error, customErrorMsg );
     std::pair<SettingsError, std::string> p( e, value );

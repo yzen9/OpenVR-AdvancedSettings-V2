@@ -310,7 +310,7 @@ MyStackViewPage {
                     width: parent.width
                     wrapMode: Text.Wrap
                 }
-                height: 36
+                Layout.preferredHeight: 36
                 Layout.fillWidth: true
             }
 

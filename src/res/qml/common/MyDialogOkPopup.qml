@@ -53,7 +53,7 @@ Popup {
                 }
                 Rectangle {
                     color: Theme.control
-                    height: 1
+                    Layout.preferredHeight: 1
                     Layout.fillWidth: true
                 }
                 Item {

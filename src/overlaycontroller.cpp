@@ -750,9 +750,11 @@ void OverlayController::SetWidget( QQuickItem* quickItem,
             //TODO change for relocalization
             vr::VRChaperoneSetup()->CommitWorkingCopy(
                 vr::EChaperoneConfigFile_Live, true );
-            //return;
         }
-        qWarning() << "Profile Not Found for Auto Apply Chaperone!";
+        else
+        {
+            qWarning() << "Profile Not Found for Auto Apply Chaperone!";
+        }
     }
     auto indexList = ovr_system_wrapper::getAllConnectedDevices();
 

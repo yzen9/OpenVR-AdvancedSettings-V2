@@ -95,13 +95,14 @@ std::pair<SystemError, std::string>
     // This appears to be correct value as set in CVRSettingHelper as of
     // ovr 1.11.11
     const uint32_t bufferMax = 4096;
-    char cStringOut[bufferMax];
+    char cStringOut[bufferMax] = {};
     uint32_t unIndex = static_cast<uint32_t>( deviceIndex );
+    vr::ETrackedPropertyError error = vr::TrackedProp_Success;
     vr::VRSystem()->GetStringTrackedDeviceProperty(
-        unIndex, property, cStringOut, bufferMax );
-    std::string value = cStringOut;
-    SystemError e = handleTrackedPropertyErrors(
-        property, vr::TrackedProp_Success, customErrorMsg );
+        unIndex, property, cStringOut, bufferMax, &error );
+    SystemError e
+        = handleTrackedPropertyErrors( property, error, customErrorMsg );
+    std::string value = e == SystemError::NoError ? cStringOut : "";
     std::pair<SystemError, std::string> p( e, value );
     return p;
 }
@@ -131,7 +132,7 @@ std::string getDeviceName( int index )
         = getStringTrackedProperty( index, vr::Prop_ControllerType_String );
     if ( controllerNamePair.first != SystemError::NoError )
     {
-        return "Error";
+        return "Unknown";
     }
     std::string cn = controllerNamePair.second;
     if ( strcmp( cn.c_str(), "oculus_touch" ) == 0 )
