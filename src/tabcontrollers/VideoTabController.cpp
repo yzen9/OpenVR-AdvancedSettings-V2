@@ -15,7 +15,8 @@ void VideoTabController::initStage1()
     // In order to ensure gain is "normal" before applying to either overlay or
     // gain.
 
-    synchGain( true );
+    // With the overlay method the gain is always 1, it is not the user's color.
+    synchGain( !isOverlayMethodActive() );
     resetGain();
 
     initBrightnessOverlay();
