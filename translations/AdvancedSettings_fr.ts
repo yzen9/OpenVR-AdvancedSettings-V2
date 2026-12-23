@@ -2696,102 +2696,112 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="138"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="141"/>
         <source>Settings were recovered from a backup</source>
         <translation>Les réglages ont été récupérés depuis une sauvegarde</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="139"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="142"/>
         <source>The settings file was unreadable at start-up and the newest backup was used instead.</source>
         <translation>Le fichier de réglages était illisible au démarrage, la sauvegarde la plus récente a été utilisée à la place.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="146"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="149"/>
+        <source>Settings were reset</source>
+        <translation>Les réglages ont été réinitialisés</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="150"/>
+        <source>The settings file was unreadable at start-up and there was no backup. The old file was kept as %1.</source>
+        <translation>Le fichier de réglages était illisible au démarrage et il n&apos;y avait pas de sauvegarde. L&apos;ancien fichier a été conservé sous %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="158"/>
         <source>Headset not detected</source>
         <translation>Casque non détecté</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="147"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="159"/>
         <source>SteamVR doesn&apos;t report a connected HMD. Check the cable, power and link box.</source>
         <translation>SteamVR ne signale aucun casque connecté. Vérifie le câble, l&apos;alimentation et le boîtier de liaison.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="153"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="165"/>
         <source>Settings can&apos;t be saved</source>
         <translation>Les réglages ne peuvent pas être enregistrés</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="154"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="166"/>
         <source>The settings file is read-only. Changes will be lost when the app exits.</source>
         <translation>Le fichier de réglages est en lecture seule. Les changements seront perdus à la fermeture de l&apos;application.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="160"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="172"/>
         <source>Last session didn&apos;t close cleanly</source>
         <translation>La dernière session ne s&apos;est pas fermée correctement</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="161"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="173"/>
         <source>The previous run ended unexpectedly. If it keeps happening, start once in Safe Mode and export a diagnostic report.</source>
         <translation>L&apos;exécution précédente s&apos;est arrêtée de façon inattendue. Si cela se répète, démarre une fois en mode sans échec et exporte un rapport de diagnostic.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="170"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="182"/>
         <source>Very high supersampling</source>
         <translation>Suréchantillonnage très élevé</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="171"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="183"/>
         <source>Render resolution is set to %1%. This costs a lot of GPU time on most systems.</source>
         <translation>La résolution de rendu est réglée sur %1 %. Cela coûte beaucoup de temps GPU sur la plupart des systèmes.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="179"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="191"/>
         <source>Very low supersampling</source>
         <translation>Suréchantillonnage très bas</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="180"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="192"/>
         <source>Render resolution is set to %1%. The image will be visibly blurry.</source>
         <translation>La résolution de rendu est réglée sur %1 %. L&apos;image sera visiblement floue.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="188"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="200"/>
         <source>Slow update rate</source>
         <translation>Fréquence de mise à jour lente</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="189"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="201"/>
         <source>VSync is off and the custom tick rate is %1 ms. Motion features will feel sluggish.</source>
         <translation>La VSync est désactivée et la fréquence personnalisée est de %1 ms. Les fonctions de mouvement sembleront lentes.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="198"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="210"/>
         <source>Low battery</source>
         <translation>Batterie faible</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="199"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="211"/>
         <source>%1 is at %2%.</source>
         <translation>%1 est à %2 %.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="206"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="218"/>
         <source>Overlay is very transparent</source>
         <translation>Overlay très transparent</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="207"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="219"/>
         <source>Panel opacity is %1%, text may be hard to read in bright scenes.</source>
         <translation>L&apos;opacité du panneau est de %1 %, le texte peut être difficile à lire dans les scènes claires.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="217"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="229"/>
         <source>Refresh rate change pending</source>
         <translation>Changement de fréquence en attente</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="218"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="230"/>
         <source>%1 Hz is requested but the headset runs at %2 Hz. Some headsets need a SteamVR restart.</source>
         <translation>%1 Hz sont demandés mais le casque tourne à %2 Hz. Certains casques demandent un redémarrage de SteamVR.</translation>
     </message>
@@ -3843,545 +3853,545 @@
 <context>
     <name>VRChatPage</name>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="26"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="25"/>
         <source>Not applicable on this PC</source>
         <translation>Non applicable sur ce PC</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="27"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="26"/>
         <source>%1 of %2 applied</source>
         <translation>%1 sur %2 appliqués</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="30"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="29"/>
         <source>Waiting for SteamVR</source>
         <translation>En attente de SteamVR</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="32"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="31"/>
         <source>Applied</source>
         <translation>Appliqué</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="33"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="32"/>
         <source>Not applied</source>
         <translation>Non appliqué</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="34"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="33"/>
         <source>Not applicable</source>
         <translation>Non applicable</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="35"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="34"/>
         <source>Not verified</source>
         <translation>Non vérifié</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="58"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="57"/>
         <source>This PC</source>
         <translation>Ce PC</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="60"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="59"/>
         <source>Read only. Nothing changes until you apply a setting.</source>
         <translation>Lecture seule. Rien ne change tant que tu n&apos;appliques pas un réglage.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="61"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="60"/>
         <source>Checking this PC…</source>
         <translation>Analyse de ce PC…</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="63"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="62"/>
         <source>Check again</source>
         <translation>Vérifier à nouveau</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="96"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="95"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="97"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="96"/>
         <source>Every change is saved first, read back after writing and can be undone with Restore.</source>
         <translation>Chaque changement est d&apos;abord sauvegardé, relu après l&apos;écriture et peut être annulé avec Restaurer.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="101"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="100"/>
         <source>Preset</source>
         <translation>Préréglage</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="103"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="102"/>
         <source>Safe: power and Windows settings, NVIDIA profile, VRChat cache, SteamVR without the resolution.</source>
         <translation>Sûr : réglages d&apos;alimentation et de Windows, profil NVIDIA, cache VRChat, SteamVR sans la résolution.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="104"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="103"/>
         <source>Max: everything on this page, including the render resolution, high priority and clearing the shader cache.</source>
         <translation>Max : tout ce qui est sur cette page, y compris la résolution de rendu, la priorité haute et le vidage du cache de shaders.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="106"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="105"/>
         <source>Safe</source>
         <translation>Sûr</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="106"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="105"/>
         <source>Max</source>
         <translation>Max</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="113"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="112"/>
         <source>Windows restore point</source>
         <translation>Point de restauration Windows</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="114"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="113"/>
         <source>Created before applying the preset. Windows allows one every 24 hours and needs System Protection turned on.</source>
         <translation>Créé avant d&apos;appliquer le préréglage. Windows en autorise un toutes les 24 heures et demande que la protection du système soit activée.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="127"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="126"/>
         <source>Apply preset</source>
         <translation>Tout appliquer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="134"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="133"/>
         <source>Simulate</source>
         <translation>Simuler</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="140"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="145"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="139"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="144"/>
         <source>Restore</source>
         <translation>Restaurer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="143"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="142"/>
         <source>Restore previous values?</source>
         <translation>Restaurer les valeurs précédentes ?</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="144"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="143"/>
         <source>Every setting changed on this page goes back to the value it had before. SteamVR settings wait until SteamVR is closed.</source>
         <translation>Chaque réglage modifié sur cette page reprend la valeur qu&apos;il avait avant. Les réglages SteamVR attendent que SteamVR soit fermé.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="150"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="149"/>
         <source>Backups</source>
         <translation>Sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="156"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="155"/>
         <source>Open log</source>
         <translation>Ouvrir le journal</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="171"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="170"/>
         <source>Working…</source>
         <translation>En cours…</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="195"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="194"/>
         <source>SteamVR has to be closed</source>
         <translation>SteamVR doit être fermé</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="197"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="196"/>
         <source>SteamVR rewrites its settings file while it runs, so its previous values can only be put back once it is closed.</source>
         <translation>SteamVR réécrit son fichier de réglages pendant qu&apos;il tourne, ses valeurs précédentes ne peuvent donc être remises qu&apos;une fois fermé.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="198"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="197"/>
         <source>SteamVR rewrites its settings file while it runs, so these settings can only be written once it is closed. This overlay closes with it.</source>
         <translation>SteamVR réécrit son fichier de réglages pendant qu&apos;il tourne, ces réglages ne peuvent donc être écrits qu&apos;une fois fermé. Cet overlay se ferme avec lui.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="200"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="199"/>
         <source>Close SteamVR and finish</source>
         <translation>Fermer SteamVR et terminer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="202"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="201"/>
         <source>Close SteamVR?</source>
         <translation>Fermer SteamVR ?</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="203"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="202"/>
         <source>SteamVR and this overlay close. The settings are written, checked and logged as soon as SteamVR has exited.</source>
         <translation>SteamVR et cet overlay se ferment. Les réglages sont écrits, vérifiés et journalisés dès que SteamVR est sorti.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="204"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="203"/>
         <source>Close SteamVR</source>
         <translation>Fermer SteamVR</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="211"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="210"/>
         <source>Restart Windows</source>
         <translation>Redémarre Windows</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="212"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="211"/>
         <source>GPU scheduling and power throttling take effect after a restart.</source>
         <translation>La planification GPU et la limitation de puissance prennent effet après un redémarrage.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="223"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="432"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="489"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="222"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="431"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="488"/>
         <source>Hide</source>
         <translation>Masquer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="223"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="432"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="489"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="222"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="431"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="488"/>
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="238"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="237"/>
         <source>Now: %1   Target: %2   Effect: %3</source>
         <translation>Actuel : %1   Cible : %2   Effet : %3</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="245"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="244"/>
         <source>Moderate</source>
         <translation>Modéré</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="308"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="307"/>
         <source>Windows power and processor</source>
         <translation>Alimentation Windows et processeur</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="313"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="312"/>
         <source>NVIDIA shader cache</source>
         <translation>Cache de shaders NVIDIA</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="314"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="313"/>
         <source>%1 MB. Only clear it after a driver update or when shaders look wrong: every game compiles its shaders again on its next start, which stutters at first.</source>
         <translation>%1 Mo. À vider seulement après une mise à jour du pilote ou si des shaders s&apos;affichent mal : chaque jeu recompile ses shaders au lancement suivant, ce qui saccade au début.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="317"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="322"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="316"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="321"/>
         <source>Clear</source>
         <translation>Effacer</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="320"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="319"/>
         <source>Clear the shader cache?</source>
         <translation>Vider le cache de shaders ?</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="321"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="320"/>
         <source>Files in use are kept. The next start of VRChat takes longer and can stutter until its shaders are compiled again. This can&apos;t be undone, the cache simply rebuilds.</source>
         <translation>Les fichiers utilisés sont conservés. Le prochain lancement de VRChat prend plus de temps et peut saccader jusqu&apos;à ce que ses shaders soient recompilés. Ce n&apos;est pas annulable, le cache se reconstruit simplement.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="329"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="328"/>
         <source>NVIDIA profile for VRChat</source>
         <translation>Profil NVIDIA pour VRChat</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="333"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="332"/>
         <source>Only the profile of vrchat.exe is changed; other games and the global settings stay as they are. Antialiasing and anisotropic filtering are left to VRChat.</source>
         <translation>Seul le profil de vrchat.exe est modifié, les autres jeux et les réglages globaux restent tels quels. L&apos;anticrénelage et le filtrage anisotrope sont laissés à VRChat.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="336"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="335"/>
         <source>Worth checking yourself in the NVIDIA app or Control Panel:</source>
         <translation>À vérifier toi-même dans l&apos;application ou le panneau de configuration NVIDIA :</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="339"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="338"/>
         <source>Image Sharpening: off</source>
         <translation>Accentuation de l&apos;image (Image Sharpening) : désactivée</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="340"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="339"/>
         <source>DSR factors: off</source>
         <translation>Facteurs DSR : désactivés</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="341"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="340"/>
         <source>Shader cache size: unlimited</source>
         <translation>Taille du cache de shaders : illimitée</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="342"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="341"/>
         <source>Threaded optimization: auto</source>
         <translation>Optimisation de threads : auto</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="351"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="350"/>
         <source>Cache size</source>
         <translation>Taille du cache</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="352"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="351"/>
         <source>Up to %1 GB, the free space of its drive</source>
         <translation>Jusqu&apos;à %1 Go, l&apos;espace libre de son disque</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="358"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="357"/>
         <source>%1 GB</source>
         <translation>%1 Go</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="362"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="361"/>
         <source>Keep downloads for</source>
         <translation>Garder les téléchargements</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="368"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="367"/>
         <source>%1 days</source>
         <translation>%1 jours</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="372"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="371"/>
         <source>Set these in VRChat itself, the module never writes its graphics settings:</source>
         <translation>À régler dans VRChat même, le module n&apos;écrit jamais ses réglages graphiques :</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="375"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="374"/>
         <source>Antialiasing: MSAA 4x, 8x if the graphics card has headroom</source>
         <translation>Anticrénelage : MSAA 4x, 8x si la carte graphique a de la marge</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="376"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="375"/>
         <source>Anisotropic filtering: Force enable</source>
         <translation>Filtrage anisotrope : Force enable</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="377"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="376"/>
         <source>Pixel light count: low</source>
         <translation>Pixel Light Count : bas</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="378"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="377"/>
         <source>Avatar culling, maximum shown: 10 to 24</source>
         <translation>Avatar culling, maximum affiché : 10 à 24</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="379"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="378"/>
         <source>Hide avatars rated Poor and Very Poor</source>
         <translation>Masquer les avatars notés Poor et Very Poor</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="380"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="379"/>
         <source>Particle limiter: on</source>
         <translation>Particle Limiter : activé</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="381"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="380"/>
         <source>Lower PhysBones limits</source>
         <translation>Limites PhysBones réduites</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="382"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="381"/>
         <source>Mirrors: off unless you need one</source>
         <translation>Miroirs : désactivés sauf besoin</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="385"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="384"/>
         <source>Launch options</source>
         <translation>Options de lancement</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="386"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="385"/>
         <source>Asks VRChat itself for high priority, which works even when Easy Anti-Cheat refuses the change from outside. Paste in Steam &gt; VRChat &gt; Properties &gt; Launch options.</source>
         <translation>Demande la priorité haute à VRChat lui-même, ce qui marche même quand Easy Anti-Cheat refuse le changement depuis l&apos;extérieur. À coller dans Steam &gt; VRChat &gt; Propriétés &gt; Options de lancement.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="394"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="393"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="406"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="405"/>
         <source>Render resolution</source>
         <translation>Résolution de rendu</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="407"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="406"/>
         <source>Used by the fixed render resolution. Raise it only if you already hold your refresh rate.</source>
         <translation>Utilisée par la résolution de rendu fixe. À augmenter seulement si tu tiens déjà ta fréquence de rafraîchissement.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="412"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="411"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="420"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="419"/>
         <source>SteamVR settings are only written while SteamVR is closed. Settings this SteamVR version doesn&apos;t have are marked Not applicable and never added.</source>
         <translation>Les réglages SteamVR ne sont écrits que quand SteamVR est fermé. Ceux que cette version de SteamVR n&apos;a pas sont marqués Non applicable et ne sont jamais ajoutés.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="429"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="428"/>
         <source>Guided settings, PICO Connect has no documented settings file</source>
         <translation>Réglages guidés, PICO Connect n&apos;a pas de fichier de réglages documenté</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="430"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="429"/>
         <source>PICO Connect wasn&apos;t found on this PC</source>
         <translation>PICO Connect est introuvable sur ce PC</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="443"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="442"/>
         <source>Set these in PICO Connect on the PC. Resolution and bitrate apply after PICO Connect restarts.</source>
         <translation>À régler dans PICO Connect sur le PC. La résolution et le débit s&apos;appliquent après un redémarrage de PICO Connect.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="446"/>
         <source>Resolution</source>
         <translation>Résolution</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="446"/>
         <source>Ultra HD</source>
         <translation>Ultra HD</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
         <source>Bitrate</source>
         <translation>Débit</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="447"/>
         <source>150 Mbps. Try 200 to 250 with the PC on Ethernet, 300 only on a dedicated, stable Wi-Fi 6 or 6E network</source>
         <translation>150 Mbps. Essaie 200 à 250 avec le PC en Ethernet, 300 seulement sur un Wi-Fi 6 ou 6E dédié et stable</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
         <source>Codec</source>
         <translation>Codec</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="448"/>
         <source>HEVC when offered</source>
         <translation>HEVC si proposé</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
         <source>Frame interpolation</source>
         <translation>Interpolation d&apos;images</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="454"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="449"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
         <source>Off</source>
         <translation>Désactivé</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
         <source>Color enhancement</source>
         <translation>Amélioration des couleurs</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="450"/>
         <source>Off or Standard</source>
         <translation>Désactivée ou Standard</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="451"/>
         <source>Frame buffering</source>
         <translation>Mise en mémoire tampon des images</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
         <source>Image sharpening</source>
         <translation>Accentuation de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="452"/>
         <source>30 to 40 %</source>
         <translation>30 à 40 %</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="454"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="453"/>
         <source>Video super resolution</source>
         <translation>Super-résolution vidéo</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="455"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="454"/>
         <source>Gamma</source>
         <translation>Gamma</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="467"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="466"/>
         <source>Files found, read only. None of them is changed because their format isn&apos;t documented:</source>
         <translation>Fichiers trouvés, en lecture seule. Aucun n&apos;est modifié car leur format n&apos;est pas documenté :</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="486"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="485"/>
         <source>Diagnostics and advice</source>
         <translation>Diagnostics et conseils</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="487"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="486"/>
         <source>Read only, nothing here is changed automatically</source>
         <translation>Lecture seule, rien ici n&apos;est modifié automatiquement</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="499"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="498"/>
         <source>Busiest programs</source>
         <translation>Programmes les plus actifs</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="511"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="510"/>
         <source>%1 % CPU</source>
         <translation>%1 % CPU</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="516"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="515"/>
         <source>In the BIOS, to test yourself</source>
         <translation>Dans le BIOS, à tester toi-même</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="523"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="522"/>
         <source>EXPO or XMP on. For DDR5 on Ryzen 9000: 6000 MT/s CL30, FCLK 2000 MHz.</source>
         <translation>EXPO ou XMP activé. Pour de la DDR5 sur Ryzen 9000 : 6000 MT/s CL30, FCLK 2000 MHz.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="524"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="523"/>
         <source>Resizable BAR on.</source>
         <translation>Resizable BAR activé.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="525"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="524"/>
         <source>PBO and Curve Optimizer: test step by step for stability, results vary from one chip to the next.</source>
         <translation>PBO et Curve Optimizer : à tester pas à pas pour la stabilité, les résultats varient d&apos;une puce à l&apos;autre.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="529"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="528"/>
         <source>VRChat is limited by its main thread. The settings above remove obstacles, but the biggest gain comes from showing fewer avatars and lowering PhysBones.</source>
         <translation>VRChat est limité par son thread principal. Les réglages ci-dessus lèvent des obstacles, mais le gain le plus important vient d&apos;un nombre d&apos;avatars affichés plus bas et de PhysBones réduits.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="536"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="535"/>
         <source>Log</source>
         <translation>Journal</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="537"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="536"/>
         <source>Every change with its previous and new value. Simulations are only shown here.</source>
         <translation>Chaque changement avec son ancienne et sa nouvelle valeur. Les simulations sont seulement affichées ici.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="541"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="540"/>
         <source>Nothing changed yet.</source>
         <translation>Rien n&apos;a encore changé.</translation>
     </message>
     <message>
-        <location filename="../src/res/qml/v2/VRChatPage.qml" line="585"/>
+        <location filename="../src/res/qml/v2/VRChatPage.qml" line="584"/>
         <source>Simulation</source>
         <translation>Simulation</translation>
     </message>
@@ -4426,8 +4436,8 @@
     <message>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="51"/>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="180"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="640"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="651"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="638"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="648"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
@@ -4543,7 +4553,7 @@
     </message>
     <message>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="150"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="323"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="322"/>
         <source>FPS, small</source>
         <translation>FPS, faible</translation>
     </message>
@@ -4663,7 +4673,7 @@
     <message>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="238"/>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="247"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="438"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="437"/>
         <source>Maximum performance</source>
         <translation>Performances maximales</translation>
     </message>
@@ -4734,17 +4744,17 @@
     </message>
     <message>
         <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="303"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="309"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="308"/>
         <source>Throttling off</source>
         <translation>Limitation désactivée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="310"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="309"/>
         <source>Throttling on</source>
         <translation>Limitation activée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="317"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="316"/>
         <source>Background game recording off</source>
         <translation>Enregistrement de jeu en arrière-plan désactivé</translation>
     </message>
@@ -4754,291 +4764,291 @@
         <translation>Désactive les captures de la Xbox Game Bar.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="321"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="320"/>
         <source>Frees the video encoder, which also streams to your headset. Win+Alt+R no longer records.</source>
         <translation>Libère l&apos;encodeur vidéo, qui sert aussi au streaming vers ton casque. Win+Alt+R n&apos;enregistre plus.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="339"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="338"/>
         <source>VR on the dedicated graphics card</source>
         <translation>VR sur la carte graphique dédiée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="340"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="339"/>
         <source>VRChat and SteamVR never start on the integrated graphics.</source>
         <translation>VRChat et SteamVR ne démarrent jamais sur la puce graphique intégrée.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="342"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="341"/>
         <source>Same choice as Settings &gt; System &gt; Display &gt; Graphics in Windows. Changes nothing if they already use the right card.</source>
         <translation>Même choix que Paramètres &gt; Système &gt; Écran &gt; Graphiques dans Windows. Ne change rien s&apos;ils utilisent déjà la bonne carte.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="345"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="344"/>
         <source>FPS, large if the wrong card was used</source>
         <translation>FPS, important si la mauvaise carte était utilisée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="347"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="380"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="346"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="379"/>
         <source>High performance</source>
         <translation>Hautes performances</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="368"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="367"/>
         <source>Only one graphics card is active, Windows can&apos;t pick the wrong one.</source>
         <translation>Une seule carte graphique est active, Windows ne peut pas choisir la mauvaise.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="371"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="370"/>
         <source>Neither VRChat nor SteamVR was found.</source>
         <translation>Ni VRChat ni SteamVR n&apos;ont été trouvés.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="381"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="380"/>
         <source>Windows decides</source>
         <translation>Windows décide</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="389"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="388"/>
         <source>No NVIDIA graphics card.</source>
         <translation>Pas de carte graphique NVIDIA.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="391"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="390"/>
         <source>The NVIDIA driver interface isn&apos;t available. Set this in the NVIDIA Control Panel instead.</source>
         <translation>L&apos;interface du pilote NVIDIA n&apos;est pas disponible. Règle-le plutôt dans le panneau de configuration NVIDIA.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="418"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="417"/>
         <source>Driver default</source>
         <translation>Valeur par défaut du pilote</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="429"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="428"/>
         <source>Prefer maximum performance</source>
         <translation>Préférer les performances maximales</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="430"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="429"/>
         <source>The card keeps its 3D clocks while VRChat runs.</source>
         <translation>La carte garde ses fréquences 3D pendant que VRChat tourne.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="431"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="430"/>
         <source>VRChat often waits for the processor. Without this the driver can lower the clocks in the meantime, which makes frame times uneven. Only applies to VRChat.</source>
         <translation>VRChat attend souvent le processeur. Sans ce réglage le pilote peut baisser les fréquences entre-temps, ce qui rend les temps d&apos;image irréguliers. Ne s&apos;applique qu&apos;à VRChat.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="435"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="434"/>
         <source>Steadier frame times</source>
         <translation>Temps d&apos;image plus réguliers</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="440"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="439"/>
         <source>Vertical sync off</source>
         <translation>Synchronisation verticale désactivée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="441"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="440"/>
         <source>The desktop window no longer holds VRChat back.</source>
         <translation>La fenêtre du bureau ne freine plus VRChat.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="442"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="441"/>
         <source>The headset has its own synchronization, handled by SteamVR. That one stays on.</source>
         <translation>Le casque a sa propre synchronisation, gérée par SteamVR. Celle-là reste active.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="444"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="443"/>
         <source>Latency</source>
         <translation>Latence</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="447"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="446"/>
         <source>Force off</source>
         <translation>Forcer la désactivation</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="449"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="448"/>
         <source>High quality texture filtering</source>
         <translation>Filtrage de texture haute qualité</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="450"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="449"/>
         <source>Cleaner textures in the distance and at an angle.</source>
         <translation>Textures plus nettes au loin et en biais.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="452"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="451"/>
         <source>Turns off the driver&apos;s filtering shortcuts. The cost is very low on a recent card.</source>
         <translation>Désactive les raccourcis de filtrage du pilote. Le coût est très faible sur une carte récente.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="454"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="624"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="453"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="622"/>
         <source>Sharpness</source>
         <translation>Netteté</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="457"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="456"/>
         <source>High quality</source>
         <translation>Haute qualité</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="468"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="467"/>
         <source>VRChat wasn&apos;t found on this PC.</source>
         <translation>VRChat est introuvable sur ce PC.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="474"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="473"/>
         <source>Larger VRChat cache</source>
         <translation>Cache VRChat plus grand</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="475"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="474"/>
         <source>Avatars and worlds you already saw aren&apos;t downloaded again.</source>
         <translation>Les avatars et mondes déjà vus ne sont plus téléchargés à nouveau.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="477"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="476"/>
         <source>Written to VRChat&apos;s own config.json. Shortens loading, doesn&apos;t raise the frame rate. VRChat&apos;s minimum and default are 30 GB and 30 days.</source>
         <translation>Écrit dans le config.json de VRChat. Raccourcit les chargements, n&apos;augmente pas la fréquence d&apos;images. Le minimum et la valeur par défaut de VRChat sont 30 Go et 30 jours.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="481"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="480"/>
         <source>Loading times</source>
         <translation>Temps de chargement</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="488"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="502"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="487"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="500"/>
         <source>%1 GB, %2 days</source>
         <translation>%1 Go, %2 jours</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="492"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="491"/>
         <source>Less than 30 GB is free on the drive of the VRChat cache.</source>
         <translation>Moins de 30 Go sont libres sur le disque du cache VRChat.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="511"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="509"/>
         <source>High priority for VRChat</source>
         <translation>Priorité haute pour VRChat</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="512"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="510"/>
         <source>Sets VRChat to High when it starts, never to Realtime.</source>
         <translation>Passe VRChat en priorité Haute à son lancement, jamais en Temps réel.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="514"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="512"/>
         <source>Works while Advanced Settings is open. Easy Anti-Cheat can refuse the change; the log says so and nothing is forced. In that case use VRChat&apos;s own launch option below. Only helps when other programs compete for the processor.</source>
         <translation>Fonctionne tant qu&apos;Advanced Settings est ouvert. Easy Anti-Cheat peut refuser le changement : le journal l&apos;indique et rien n&apos;est forcé. Dans ce cas, utilise l&apos;option de lancement de VRChat ci-dessous. N&apos;aide que si d&apos;autres programmes se disputent le processeur.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="519"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="517"/>
         <source>Fewer stutters under load</source>
         <translation>Moins de saccades sous charge</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="520"/>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="527"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="518"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="525"/>
         <source>High</source>
         <translation>Haute</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="528"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="526"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="560"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="558"/>
         <source>SteamVR&apos;s settings file wasn&apos;t found.</source>
         <translation>Le fichier de réglages de SteamVR est introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="567"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="565"/>
         <source>This SteamVR version doesn&apos;t have the &quot;%1&quot; setting.</source>
         <translation>Cette version de SteamVR n&apos;a pas le réglage « %1 ».</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="600"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="598"/>
         <source>Motion smoothing off</source>
         <translation>Motion smoothing désactivé</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="601"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="599"/>
         <source>SteamVR no longer halves the frame rate to draw frames in between.</source>
         <translation>SteamVR ne divise plus la fréquence d&apos;images par deux pour générer des images intermédiaires.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="603"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="601"/>
         <source>Removes the wobble around moving avatars. If your PC is far below the refresh rate, movement can look less smooth.</source>
         <translation>Supprime l&apos;ondulation autour des avatars en mouvement. Si ton PC est très loin de la fréquence de rafraîchissement, les mouvements peuvent paraître moins fluides.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="607"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="605"/>
         <source>Sharpness, latency</source>
         <translation>Netteté, latence</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="611"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="609"/>
         <source>Interleaved reprojection off</source>
         <translation>Reprojection entrelacée désactivée</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="612"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="610"/>
         <source>SteamVR no longer locks VRChat to half the refresh rate.</source>
         <translation>SteamVR ne bloque plus VRChat à la moitié de la fréquence de rafraîchissement.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="614"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="612"/>
         <source>Recent SteamVR versions no longer have this option. It is only written if yours does.</source>
         <translation>Les versions récentes de SteamVR n&apos;ont plus cette option. Elle n&apos;est écrite que si la tienne l&apos;a.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="616"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="614"/>
         <source>FPS</source>
         <translation>FPS</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="620"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="618"/>
         <source>Advanced supersample filtering</source>
         <translation>Filtrage de suréchantillonnage avancé</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="621"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="619"/>
         <source>Smoother edges when the render resolution is above the panel&apos;s.</source>
         <translation>Bords plus lisses quand la résolution de rendu dépasse celle de l&apos;écran.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="623"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="621"/>
         <source>Very low cost on the graphics card.</source>
         <translation>Coût très faible pour la carte graphique.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="631"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="629"/>
         <source>Fixed render resolution</source>
         <translation>Résolution de rendu fixe</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="633"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="631"/>
         <source>SteamVR uses the resolution chosen below instead of its automatic value.</source>
         <translation>SteamVR utilise la résolution choisie ci-dessous au lieu de sa valeur automatique.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="635"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="633"/>
         <source>Raise it only if you already hold your refresh rate. 140 % asks the graphics card for 40 % more pixels.</source>
         <translation>À augmenter seulement si tu tiens déjà ta fréquence de rafraîchissement. 140 % demande 40 % de pixels en plus à la carte graphique.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="638"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="636"/>
         <source>Sharpness, costs FPS above 100 %</source>
         <translation>Netteté, coûte des FPS au-delà de 100 %</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="653"/>
+        <location filename="../src/vrchat_performance/perf_catalogue.cpp" line="650"/>
         <source>Automatic</source>
         <translation>Automatique</translation>
     </message>
@@ -5069,7 +5079,7 @@
     </message>
     <message>
         <location filename="../src/vrchat_performance/perf_engine.cpp" line="357"/>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="617"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="616"/>
         <location filename="../src/vrchat_performance/perf_session.cpp" line="41"/>
         <source>Backup</source>
         <translation>Sauvegarde</translation>
@@ -5086,7 +5096,7 @@
     </message>
     <message>
         <location filename="../src/vrchat_performance/perf_engine.cpp" line="392"/>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="575"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="574"/>
         <source>The write was refused.</source>
         <translation>L&apos;écriture a été refusée.</translation>
     </message>
@@ -5097,7 +5107,7 @@
     </message>
     <message>
         <location filename="../src/vrchat_performance/perf_engine.cpp" line="424"/>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="585"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="584"/>
         <source>Written, but reading it back gives %1.</source>
         <translation>Écrit, mais la relecture donne %1.</translation>
     </message>
@@ -5107,22 +5117,22 @@
         <translation>Restaurer</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="542"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="541"/>
         <source>The module changed nothing here, so there is nothing to put back.</source>
         <translation>Le module n&apos;a rien modifié ici, il n&apos;y a donc rien à remettre.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="563"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="562"/>
         <source>Already back to this value.</source>
         <translation>Déjà revenu à cette valeur.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="568"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="567"/>
         <source>Not restored because SteamVR is running. Close it first.</source>
         <translation>Non restauré car SteamVR est en cours. Ferme-le d&apos;abord.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_engine.cpp" line="584"/>
+        <location filename="../src/vrchat_performance/perf_engine.cpp" line="583"/>
         <source>Restored and checked.</source>
         <translation>Restauré et vérifié.</translation>
     </message>
@@ -5147,59 +5157,59 @@
         <translation>Analyse de ce PC</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="204"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="203"/>
         <source>Creating a Windows restore point</source>
         <translation>Création d&apos;un point de restauration Windows</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="207"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="206"/>
         <source>Windows restore point</source>
         <translation>Point de restauration Windows</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="211"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="210"/>
         <source>Created.</source>
         <translation>Créé.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="216"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="215"/>
         <source>Simulating</source>
         <translation>Simulation</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="217"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="216"/>
         <source>Saving, applying and checking</source>
         <translation>Sauvegarde, application et vérification</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="226"/>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="252"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="225"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="251"/>
         <source>NVIDIA shader cache</source>
         <translation>Cache de shaders NVIDIA</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="228"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="227"/>
         <source>%1 MB would be deleted.</source>
         <translation>%1 Mo seraient supprimés.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="243"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="242"/>
         <source>Clearing the shader cache</source>
         <translation>Vidage du cache de shaders</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="255"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="254"/>
         <source>%1 MB deleted, %2 files in use were kept. The next start of each game compiles its shaders again.</source>
         <translation>%1 Mo supprimés, %2 fichiers utilisés ont été conservés. Le prochain lancement de chaque jeu recompile ses shaders.</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="264"/>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="266"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="263"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="265"/>
         <source>Putting the previous values back</source>
         <translation>Remise des valeurs précédentes</translation>
     </message>
     <message>
-        <location filename="../src/vrchat_performance/perf_session.cpp" line="333"/>
+        <location filename="../src/vrchat_performance/perf_session.cpp" line="332"/>
         <source>SteamVR was still open after ten minutes, so its settings were left unchanged.</source>
         <translation>SteamVR était encore ouvert après dix minutes, ses réglages n&apos;ont donc pas été modifiés.</translation>
     </message>
@@ -5586,6 +5596,19 @@
     </message>
 </context>
 <context>
+    <name>advsettings::ChaperoneTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/ChaperoneTabController.cpp" line="1277"/>
+        <source>SteamVR has no room setup to save. The profile was saved without the chaperone geometry.</source>
+        <translation>SteamVR n&apos;a aucune configuration de pièce à enregistrer. Le profil a été enregistré sans la géométrie du chaperon.</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/ChaperoneTabController.cpp" line="1365"/>
+        <source>The room saved in &quot;%1&quot; is damaged and was not applied. Save the profile again.</source>
+        <translation>La pièce enregistrée dans «&#xa0;%1&#xa0;» est endommagée et n&apos;a pas été appliquée. Enregistrez à nouveau le profil.</translation>
+    </message>
+</context>
+<context>
     <name>advsettings::DiagnosticsTabController</name>
     <message>
         <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="222"/>
@@ -5638,123 +5661,128 @@
         <translation>%1 batterie faible (%2 %)</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="506"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="508"/>
         <source>Could not create the diagnostics folder.</source>
         <translation>Impossible de créer le dossier de diagnostic.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="516"/>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="523"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="518"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="525"/>
         <source>Could not write the report: %1</source>
         <translation>Impossible d&apos;écrire le rapport : %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="528"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="530"/>
         <source>Diagnostic report saved</source>
         <translation>Rapport de diagnostic enregistré</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="550"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="552"/>
         <source>Backup failed, see the log for details.</source>
         <translation>La sauvegarde a échoué, voir le journal pour les détails.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="553"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="555"/>
         <source>Settings backed up</source>
         <translation>Réglages sauvegardés</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="570"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="572"/>
         <source>Automatic</source>
         <translation>Automatique</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="571"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="573"/>
         <source>Before profile</source>
         <translation>Avant le profil</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="572"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="574"/>
         <source>Before reset</source>
         <translation>Avant la réinitialisation</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="573"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="575"/>
+        <source>Before restore</source>
+        <translation>Avant restauration</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="576"/>
         <source>Manual</source>
         <translation>Manuelle</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="595"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="602"/>
         <source>Restore scheduled for the next start</source>
         <translation>Restauration prévue au prochain démarrage</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="596"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="603"/>
         <source>This backup can&apos;t be read.</source>
         <translation>Cette sauvegarde est illisible.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="606"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="613"/>
         <source>Reset scheduled for the next start</source>
         <translation>Réinitialisation prévue au prochain démarrage</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="607"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="614"/>
         <source>Unknown settings section.</source>
         <translation>Section de réglages inconnue.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="616"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="623"/>
         <source>Scheduled maintenance cancelled</source>
         <translation>Maintenance prévue annulée</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="789"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="796"/>
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="790"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="797"/>
         <source>Playspace &amp; motion</source>
         <translation>Espace de jeu et mouvement</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="791"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="798"/>
         <source>Rotation</source>
         <translation>Rotation</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="792"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="799"/>
         <source>Chaperone</source>
         <translation>Chaperone</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="793"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="800"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="794"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="801"/>
         <source>Display color &amp; brightness</source>
         <translation>Couleur et luminosité de l&apos;affichage</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="795"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="802"/>
         <source>Utilities</source>
         <translation>Utilitaires</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="796"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="803"/>
         <source>Keyboard shortcuts</source>
         <translation>Raccourcis clavier</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="797"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="804"/>
         <source>SteamVR bindings</source>
         <translation>Liaisons SteamVR</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="798"/>
+        <location filename="../src/tabcontrollers/DiagnosticsTabController.cpp" line="805"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
@@ -5762,28 +5790,28 @@
 <context>
     <name>advsettings::OverlayController</name>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="169"/>
-        <location filename="../src/overlaycontroller.cpp" line="550"/>
+        <location filename="../src/main.cpp" line="105"/>
+        <location filename="../src/overlaycontroller.cpp" line="548"/>
         <source>OpenVR Advanced Settings Overlay</source>
         <translation>Overlay OpenVR Advanced Settings</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="170"/>
+        <location filename="../src/main.cpp" line="107"/>
         <source>Is OpenVR running?</source>
         <translation>OpenVR est-il en cours d&apos;exécution&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="551"/>
+        <location filename="../src/overlaycontroller.cpp" line="549"/>
         <source>Another instance is already running.</source>
         <translation>Une autre instance est déjà en cours d&apos;exécution.</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="1673"/>
+        <location filename="../src/overlaycontroller.cpp" line="1674"/>
         <source>The headset doesn&apos;t support the requested refresh rate.</source>
         <translation>Le casque ne prend pas en charge la fréquence de rafraîchissement demandée.</translation>
     </message>
     <message>
-        <location filename="../src/overlaycontroller.cpp" line="2187"/>
+        <location filename="../src/overlaycontroller.cpp" line="2188"/>
         <source>Newer version (%1.%2.%3) available.</source>
         <translation>Nouvelle version (%1.%2.%3) disponible.</translation>
     </message>
@@ -5834,393 +5862,409 @@
 <context>
     <name>advsettings::ProfilesTabController</name>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="91"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="93"/>
         <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="100"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="109"/>
         <source>Profiles could not be saved.</source>
         <translation>Les profils n&apos;ont pas pu être enregistrés.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="134"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="143"/>
         <source>Rendering</source>
         <translation>Rendu</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="135"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="144"/>
         <source>Refresh rate</source>
         <translation>Fréquence de rafraîchissement</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="136"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="145"/>
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="137"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="146"/>
         <source>Chaperone</source>
         <translation>Chaperone</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="138"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="147"/>
         <source>Locomotion</source>
         <translation>Déplacement</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="140"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="149"/>
         <source>Linked tab profiles</source>
         <translation>Profils d&apos;onglets liés</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="226"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="235"/>
         <source>Give the profile a name.</source>
         <translation>Donne un nom au profil.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="231"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="240"/>
         <source>Choose at least one section to save.</source>
         <translation>Choisis au moins une section à enregistrer.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="258"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="267"/>
         <source>Profile &quot;%1&quot; created</source>
         <translation>Profil « %1 » créé</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="288"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="297"/>
         <source>Profile updated from the current settings</source>
         <translation>Profil mis à jour avec les réglages actuels</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="339"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="348"/>
         <source>%1 (copy)</source>
         <translation>%1 (copie)</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="350"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="359"/>
         <source>Profile duplicated</source>
         <translation>Profil dupliqué</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="375"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="384"/>
         <source>Profile deleted</source>
         <translation>Profil supprimé</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="433"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="442"/>
         <source>Profile not found.</source>
         <translation>Profil introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="563"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="572"/>
         <source>&quot;%1&quot; applied, %2 setting(s) not supported here were skipped</source>
         <translation>« %1 » appliqué, %2 réglage(s) non pris en charge ici ont été ignorés</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="571"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="580"/>
         <source>&quot;%1&quot; applied</source>
         <translation>« %1 » appliqué</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="594"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="603"/>
         <source>Could not create %1</source>
         <translation>Impossible de créer %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="604"/>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="610"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="613"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="619"/>
         <source>Export failed: %1</source>
         <translation>L&apos;export a échoué : %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="614"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="623"/>
         <source>Exported to Documents/OVR Advanced Settings/Profiles</source>
         <translation>Exporté dans Documents/OVR Advanced Settings/Profiles</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="651"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="662"/>
         <source>Could not read %1</source>
         <translation>Impossible de lire %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="658"/>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="664"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="669"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="675"/>
         <source>%1 is not a valid profile</source>
         <translation>%1 n&apos;est pas un profil valide</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="677"/>
+        <location filename="../src/tabcontrollers/ProfilesTabController.cpp" line="688"/>
         <source>Imported &quot;%1&quot;</source>
         <translation>« %1 » importé</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="489"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="501"/>
         <source>Gaming</source>
         <translation>Jeu</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="491"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="503"/>
         <source>Highest refresh rate the headset offers, native resolution and motion smoothing as a safety net.</source>
         <translation>La fréquence de rafraîchissement la plus haute du casque, la résolution native et le motion smoothing en filet de sécurité.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="509"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="521"/>
         <source>Simulation</source>
         <translation>Simulation</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="511"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="523"/>
         <source>Sharper cockpit instruments with a higher render resolution, motion smoothing on, discreet chaperone for seated play.</source>
         <translation>Instruments de cockpit plus nets avec une résolution de rendu plus haute, motion smoothing activé, chaperone discret pour jouer assis.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="529"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="541"/>
         <source>VRChat &amp; social</source>
         <translation>VRChat et social</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="531"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="543"/>
         <source>Native resolution for crowded worlds, motion smoothing on, comfortable smooth turning for long sessions.</source>
         <translation>Résolution native pour les mondes bondés, motion smoothing activé, rotation fluide confortable pour les longues sessions.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="547"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="559"/>
         <source>General use</source>
         <translation>Usage général</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/V2Logic.cpp" line="549"/>
+        <location filename="../src/tabcontrollers/V2Logic.cpp" line="561"/>
         <source>Lets SteamVR pick the render resolution for your GPU, with motion smoothing on. A safe default for everything.</source>
         <translation>Laisse SteamVR choisir la résolution de rendu selon ton GPU, avec le motion smoothing activé. Un réglage sûr pour tout.</translation>
     </message>
 </context>
 <context>
+    <name>advsettings::SteamVRTabController</name>
+    <message>
+        <location filename="../src/tabcontrollers/SteamVRTabController.cpp" line="542"/>
+        <location filename="../src/tabcontrollers/SteamVRTabController.cpp" line="1066"/>
+        <location filename="../src/tabcontrollers/SteamVRTabController.cpp" line="1089"/>
+        <source>No game is running.</source>
+        <translation>Aucun jeu n&apos;est lancé.</translation>
+    </message>
+    <message>
+        <location filename="../src/tabcontrollers/SteamVRTabController.cpp" line="588"/>
+        <source>SteamVR could not be restarted.</source>
+        <translation>SteamVR n&apos;a pas pu être redémarré.</translation>
+    </message>
+</context>
+<context>
     <name>advsettings::VRChatTabController</name>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="235"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="255"/>
         <source>Simulation done, nothing was written. Settings that would change: %1</source>
         <translation>Simulation terminée, rien n&apos;a été écrit. Réglages qui changeraient : %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="260"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="281"/>
         <source>Applied: %1. Not applied: %2, see the log.</source>
         <translation>Appliqués : %1. Non appliqués : %2, voir le journal.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="267"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="288"/>
         <source>Applied: %1. The SteamVR settings wait for SteamVR to close.</source>
         <translation>Appliqués : %1. Les réglages SteamVR attendent la fermeture de SteamVR.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="275"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="296"/>
         <source>Applied and checked: %1</source>
         <translation>Appliqués et vérifiés : %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="276"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="297"/>
         <source>Everything was already set.</source>
         <translation>Tout était déjà réglé.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="311"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="334"/>
         <source>This was already set before you used this page, so there is no earlier value to go back to.</source>
         <translation>C&apos;était déjà réglé avant que tu utilises cette page, il n&apos;y a donc pas de valeur antérieure à remettre.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="359"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="380"/>
         <source>Previous values are back.</source>
         <translation>Les valeurs précédentes sont revenues.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="363"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="384"/>
         <source>The SteamVR settings wait for SteamVR to close.</source>
         <translation>Les réglages SteamVR attendent la fermeture de SteamVR.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="369"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="391"/>
         <source>Not restored: %1, see the log.</source>
         <translation>Non restaurés : %1, voir le journal.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="384"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="405"/>
         <source>Shader cache cleared.</source>
         <translation>Cache de shaders vidé.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="405"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="443"/>
         <source>The waiting step couldn&apos;t be started.</source>
         <translation>L&apos;étape d&apos;attente n&apos;a pas pu être lancée.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="413"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="451"/>
         <source>SteamVR is closing. Its settings are written right after.</source>
         <translation>SteamVR se ferme. Ses réglages sont écrits juste après.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="419"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="457"/>
         <source>Close SteamVR yourself within ten minutes. Its settings are written right after.</source>
         <translation>Ferme SteamVR toi-même dans les dix minutes. Ses réglages sont écrits juste après.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="454"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="492"/>
         <source>High priority for VRChat</source>
         <translation>Priorité haute pour VRChat</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="459"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="497"/>
         <source>VRChat now runs with high priority.</source>
         <translation>VRChat tourne maintenant en priorité haute.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="460"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="498"/>
         <source>Refused, probably by Easy Anti-Cheat. Use the launch option of VRChat instead. %1</source>
         <translation>Refusé, probablement par Easy Anti-Cheat. Utilise plutôt l&apos;option de lancement de VRChat. %1</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="555"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="592"/>
         <source>Copied.</source>
         <translation>Copié.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="615"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="652"/>
         <source>Not found</source>
         <translation>Introuvable</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="616"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="653"/>
         <source>Windows</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="617"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="654"/>
         <source>%1, build %2</source>
         <translation>%1, build %2</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="618"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="655"/>
         <source>Administrator rights</source>
         <translation>Droits administrateur</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="619"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="656"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="620"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="657"/>
         <source>Asked when a setting needs them</source>
         <translation>Demandés quand un réglage en a besoin</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="621"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="658"/>
         <source>Power plan</source>
         <translation>Mode d&apos;alimentation</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="622"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="659"/>
         <source>Processor</source>
         <translation>Processeur</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="623"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="660"/>
         <source>%1, %2 cores, %3 threads</source>
         <translation>%1, %2 cœurs, %3 threads</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="630"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="666"/>
         <source>Integrated graphics</source>
         <translation>Puce graphique intégrée</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="631"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="667"/>
         <source>Graphics card</source>
         <translation>Carte graphique</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="632"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="668"/>
         <source>%1, driver %2</source>
         <translation>%1, pilote %2</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="635"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="670"/>
         <source>Memory</source>
         <translation>Mémoire</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="636"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="671"/>
         <source>%1 GB, %2 % used</source>
         <translation>%1 Go, %2 % utilisés</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="640"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="675"/>
         <source>Network</source>
         <translation>Réseau</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="641"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="676"/>
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="642"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="677"/>
         <source>Ethernet</source>
         <translation>Ethernet</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="643"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="678"/>
         <source>Not connected</source>
         <translation>Non connecté</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="677"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="711"/>
         <source>This PC is on Wi-Fi</source>
         <translation>Ce PC est en Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="678"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="712"/>
         <source>Connect the PC to the router with an Ethernet cable. Only the headset should use Wi-Fi.</source>
         <translation>Branche le PC au routeur avec un câble Ethernet. Seul le casque doit être en Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="690"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="724"/>
         <source>%1 (%2 %)</source>
         <translation>%1 (%2 %)</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="694"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="728"/>
         <source>Other programs use %1 % of the processor</source>
         <translation>D&apos;autres programmes utilisent %1 % du processeur</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="696"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="730"/>
         <source>Mostly %1. Close what you don&apos;t need while playing.</source>
         <translation>Surtout %1. Ferme ce dont tu n&apos;as pas besoin pendant que tu joues.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="702"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="736"/>
         <source>%1 % of the memory is in use</source>
         <translation>%1 % de la mémoire est utilisée</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="704"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="738"/>
         <source>VRChat stutters when Windows starts moving memory to the disk. Close programs or browser tabs.</source>
         <translation>VRChat saccade quand Windows commence à déplacer la mémoire vers le disque. Ferme des programmes ou des onglets du navigateur.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="710"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="744"/>
         <source>Integrated graphics are active</source>
         <translation>La puce graphique intégrée est active</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="711"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="745"/>
         <source>Plug your monitors into the graphics card. If nothing uses the integrated graphics, you can turn them off in the BIOS.</source>
         <translation>Branche tes écrans sur la carte graphique. Si rien n&apos;utilise la puce intégrée, tu peux la désactiver dans le BIOS.</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="718"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="752"/>
         <source>AMD chipset driver not found</source>
         <translation>Pilote chipset AMD introuvable</translation>
     </message>
     <message>
-        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="719"/>
+        <location filename="../src/tabcontrollers/VRChatTabController.cpp" line="753"/>
         <source>It handles power management and core parking on Ryzen. It can be downloaded from amd.com.</source>
         <translation>Il gère l&apos;alimentation et la mise en veille des cœurs sur Ryzen. Il se télécharge sur amd.com.</translation>
     </message>
