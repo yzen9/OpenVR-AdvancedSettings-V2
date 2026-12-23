@@ -40,6 +40,20 @@ l'application entière. Aucune manette n'était simulée.
 
 Il y a aussi 12 soupçons (S1 à S12), non comptés comme bugs.
 
+## Suivi de la phase 2
+
+Les 37 bugs confirmés et S1 sont corrigés sur `dev/2.2.0`. Les numéros de ligne
+de ce rapport sont ceux de la 2.1.0. S2 à S12 restent ouverts.
+
+| Contrôle | Bugs |
+| --- | --- |
+| Test automatique de la règle corrigée (`tst_regressions`) | A1, A4, A5 (choix du périphérique), B1 (script de CI), B3, B6, B8 (table des touches), B10, C4, C15 |
+| Vérifié en lançant l'application ou un petit programme (Linux, faux SteamVR) | A1, A2, A6, B2, B3, B4, B5, B13, C13 |
+| Compilé et relu seulement | A3, B7, B9, B11, B12, C1 à C3, C5 à C12, C14, C16 à C18 |
+
+Pour A3, A5, B8, B12 et C12, le code propre à Windows n'a été exécuté sur aucun
+vrai PC.
+
 ## Bugs confirmés
 
 ### Gravité haute
